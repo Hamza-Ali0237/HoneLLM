@@ -1,0 +1,179 @@
+# Evaluation plan
+
+Written and committed before any model was run on anything. Every results file records the commit of the last change to this file, `prompts/` or `data/`.
+
+## Question
+
+Qwen3-1.7B is a small general model. Qwen2.5-Coder-1.5B-Instruct is a code model of similar size. How much of the gap between them does a LoRA fine-tune close, when it is trained only on the general model's own answers that passed real tests? And how much does a repair loop add, which shows the model what failed and lets it try again?
+
+A tie or a loss is a valid outcome and is published the same way as a win.
+
+## Conditions
+
+| | Model | Repair loop |
+| --- | --- | --- |
+| A | base | no |
+| B | base | up to 3 repairs |
+| C | fine-tune | no |
+| D | fine-tune | up to 3 repairs |
+| E | reference | no |
+| F | reference | up to 3 repairs |
+
+- Base: `Qwen/Qwen3-1.7B` at revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`.
+- Fine-tune: the base with one LoRA adapter, trained as described below.
+- Reference: `Qwen/Qwen2.5-Coder-1.5B-Instruct` at revision `2e1fd397ee46e1388853d2af2c993145b0f1098a`. It is a yardstick. It was pretrained on far more code, so D against E is not a like-for-like comparison, and any text that shows both says so.
+
+Two control runs, B0 and D0, are secondary: the base and the fine-tune get up to 3 new samples of the same prompt, without being told what failed. They show whether the loop helps because the model reads the failure or only because it gets more tries.
+
+## Problems
+
+| Set | Problems | Used for |
+| --- | --- | --- |
+| HumanEval+ and MBPP+, pooled | 164 + 378 = 542 | the primary result |
+| Validation, held out of the training source | 200 | every choice made along the way |
+| Invented for this project | 60 | secondary, reported separately |
+
+The files and their checksums are in `data/manifest.json` and `data/invented.sha256.json`. The invented set is checked by the author before the first validation or test run. A change to it is an entry in the change log.
+
+### Which examples are visible
+
+The model and the repair loop see the visible examples and nothing else. The hidden tests are used once, on the final answer.
+
+- **HumanEval+**: every place in the docstring of the asked function where `name(...)` is followed by a separator (`==`, `=`, `=>`, `==>`, `->`, `➞`, "returns", "should return", or the line break after a `>>>` line) and then a Python literal. The parser is `examples` in `src/honellm/problems.py`. An example that the benchmark's own solution does not satisfy is dropped. This gives visible examples for 137 of 164 problems.
+- **MBPP+**: the asserts that MBPP itself lists for the task, 3 to 7 per problem. All 378 have them.
+- **Validation**: the first 3 asserts. **Invented**: the 3 written into the problem.
+- A problem without visible examples gets no repair and counts with its first answer in B, D and F.
+
+The full tests include the visible ones, as in the published benchmarks.
+
+### Known faults in the benchmarks
+
+- HumanEval/32: the published script swaps two arguments, so no answer can pass. The check is corrected in `problems.py`, and 4 of its 886 inputs are skipped because the published expected value is wrong. The benchmark's own solution still fails on 2 of the others.
+- Before the first test run, the benchmarks' own solutions are run on the scoring machine. Problems they fail are listed in the results. They stay in the 542 and count like any other, for every condition.
+- MBPP/737, MBPP/787 and MBPP/794 accept an answer that always returns `None`. They stay in too.
+
+## Decoding
+
+- Greedy decoding (temperature 0), repetition penalty 1.0 for every model, also when sampling. The reference model's own default of 1.1 is not used.
+- Thinking mode off for the base and the fine-tune (`enable_thinking=False`).
+- At most 768 new tokens. Generation stops at the model's end-of-turn tokens and has no other stop rule. The share of answers that reach the limit is reported.
+- Each model's own chat template, one user message, no system message from us.
+- Weights in float16, one engine and one version for all conditions.
+- The prompts are `prompts/solve.txt` and `prompts/repair.txt`, the same for every model. `solve_message` in `src/honellm/prompts.py` adds the visible examples below the task, except for HumanEval+, where they are already in the docstring.
+- The code is the first Python block of the answer. If the block is never closed, everything after its start counts. Without any block, the whole answer counts. The imports and helper functions that a prompt already contains are put in front of the answer.
+- Controls B0 and D0 sample at temperature 0.7, top-p 0.8, top-k 20 with seed 13.
+
+## Repair loop
+
+1. The first answer is the greedy one, so B starts from the answers of A, D from C and F from E.
+2. The code runs on the visible examples. If all pass, the loop stops.
+3. Otherwise the model sees the task, its latest code and the feedback, and answers again. Earlier attempts are not shown. This happens at most 3 times, so there are at most 4 answers.
+4. The final answer is the first one that passes all visible examples. If none does, it is the one that passes the most, and the earliest of those.
+
+Feedback, built by `feedback` in `prompts.py`: at most 3 failed examples, each with the assert, and what the function returned, or the error, or that it ran out of time. Each quoted part is cut at 300 characters and the whole at 1,200. If the code fails before any example runs, only that error is shown.
+
+## Running the answers
+
+In the sandbox described in [docs/SANDBOX.md](docs/SANDBOX.md), on Linux, one machine for all conditions. Limits: 10 seconds for the visible examples, 60 seconds for the full tests, 4 GB of memory, with numpy available because the published test scripts need it. A pass means that every test passed and the run reached its end. Everything else is a fail, including timeouts and answers without code.
+
+## Measures
+
+- **Primary: pass@1**, the share of problems whose final answer passes all tests. Always given as a count, a total, a percentage and a 95% Wilson interval.
+- **Paired comparisons**: the difference in points, a 95% bootstrap interval (10,000 resamples of problems, drawn within each benchmark, seed 13) and an exact McNemar p-value.
+
+The code is `src/honellm/metrics.py`.
+
+## Primary comparisons
+
+On the 542 pooled problems:
+
+1. **C against A**: does the fine-tune help? This is the headline.
+2. **B against A**: does the loop help the base?
+3. **D against C**: does the loop help the fine-tune?
+
+The McNemar p-values of these three are reported with Holm's correction. The verdict comes from the interval and the rule below, not from the p-value.
+
+Everything else is secondary and gets no verdict in the headline: F against E, D against B, C and D against E, D against D0, B against B0, HumanEval+ and MBPP+ separately, the invented set, passes by attempt, tokens and seconds per problem.
+
+## Decision rules
+
+For each primary comparison:
+
+- **Win**: at least 3 points higher, and the whole 95% interval above 0.
+- **Loss**: the whole interval below 0.
+- **Tie**: anything else, including a gain that is real but smaller than 3 points.
+
+If C against A is a tie, the headline says that the fine-tune did not show a gain.
+
+**Gap closed** is (C - A) / (E - A) with a bootstrap interval. It is reported only if E is at least 5 points above A with the whole interval above 0. Otherwise the statement is that there was no clear gap to close.
+
+"Reading the failure helps" is claimed only if D also beats D0 by the win rule.
+
+### What 542 problems can show
+
+| Problems | Smallest difference found 8 times in 10, if 15 / 25 / 35% of the outcomes change |
+| --- | --- |
+| 542 | 4.7 / 6.0 / 7.1 points |
+| 164 | 8.5 / 10.9 / 12.9 points |
+| 60 | 14 / 18 / 21 points |
+
+So only a difference of roughly 5 to 7 points is found reliably. Training on the model's own answers may well gain less, and **a tie is a likely and legitimate outcome**. The invented set shows a direction at best and never decides anything.
+
+## Retention check
+
+IFEval, 541 prompts at revision `966cd89545d6b6acfd7638bc708b98261ca58e84`, scored by its own rules without a judge model: the share of prompts with every instruction followed (strict). Greedy, thinking off, at most 1,280 new tokens. It is run for A and for C after the test runs. General ability counts as **retained** if the lower end of the paired 95% interval of C minus A is above -5 points. If not, the model card says so at the top.
+
+## Training
+
+A starting point. Only the validation set may be used to change it, and only as written here.
+
+- **Problems**: the first 6,000 of the training pool, in file order.
+- **Samples**: 8 per problem from the base model, temperature 0.7, top-p 0.8, top-k 20, at most 768 tokens, same prompt as in the evaluation.
+- **Kept**: answers that pass all asserts of their problem in the sandbox and did not hit the token limit. Up to 2 per problem that differ as programs (compared as syntax trees), the first ones in sample order. Problems that all 8 samples solve give only 1.
+- No solution from any other model is used.
+- **LoRA**: rank 16, alpha 32, dropout 0.05, on the attention and feed-forward projections. float16 weights, adapter in float32, loss on the answer only.
+- **Optimizer**: AdamW, learning rate 2e-4, weight decay 0.01, warm-up over 5% of the steps, gradient norm cut at 1.0, batch size 16, 2 epochs, seed 13.
+- **Choice**: the adapter after epoch 1 or after epoch 2, whichever has the higher pass@1 on the validation set, and the earlier one if equal. If both are below the base model there, one more run with learning rate 1e-4 is allowed, and then the better of the two runs is used. Every run is reported.
+
+## Overlap with the training data
+
+The training pool comes from the generic part of OpenCodeInstruct. A problem is removed if it shares a run of 10 words with an evaluation problem (8 words for the invented set), contains half of its 5-word runs, uses the same function name, or if its stored solution passes the asserts of one of the 5 most similar evaluation problems. Every flag counts, also the false alarms. [docs/DATA.md](docs/DATA.md) has every step.
+
+| Checked against | Problems checked | Flagged and removed by text rules |
+| --- | --- | --- |
+| HumanEval, HumanEval+, MBPP (all splits), MBPP+ | 32,444 | 4,308 |
+| Invented set | 28,136 | 2 |
+| Validation set | 27,898 | 16,560 |
+
+Of the 10,130 problems that were left with usable asserts, the behaviour check removed another 1,634. **8,496 problems remain** as the training pool, and 200 are the validation set. No split of MBPP is used for training.
+
+In a sample of 50 pool problems read by hand, 3 were close in topic to a benchmark problem but asked for something different in detail.
+
+The honest wording is "no training problem matches an evaluation problem under these checks". It does not mean that there is no overlap in meaning. It also says nothing about what the models saw in pretraining: HumanEval and MBPP are public since 2021, and all three models may know them. Only the invented set is certain to be unseen.
+
+## When to stop
+
+1. **No gap.** Before generation, A and E are run on the validation set. If E is not at least 5 points ahead, stop and rethink the question. With 200 problems this is a coarse check. It uses the validation set so that the test set stays untouched until the end.
+2. **Too few examples.** After the first 500 problems: stop if fewer than 50% of them have a verified answer, or if the projection for 6,000 problems is below 3,000 training examples. **3,000 is the minimum for training.**
+3. **Bad tests.** 50 verified answers are read by hand. If more than 10% are wrong for their problem, fix the filter first.
+4. **Time.** If generation projects to more than 15 GPU hours, cut problems, not samples, but not below the minimum of point 2.
+5. **Training.** If validation pass@1 stays below the base after the second run described above, stop training and report it.
+
+## Order
+
+Validation runs of A and E, generation, training, choice on validation, then the test sets once for all conditions, then the retention check. No test result is looked at before the adapter is chosen. Nothing is chosen, edited or rerun because of a test result. A run that crashes is continued or restarted with the same settings.
+
+## Limits known in advance
+
+- One training run with one seed. Variation between runs is not measured.
+- The training problems and their asserts were written by larger Qwen models, and some asserts may be wrong.
+- The validation set comes from the same source as the training problems. Its scores say little about the benchmarks and are only used for choices.
+- The base model is from 2025. Newer small models score higher.
+- Only short, function-level Python in English.
+- The app will serve a quantized version. These results do not cover it.
+
+## Change log
+
+Changes after the first commit of this plan and before the first validation or test run are listed here, each in its own commit. After that run, differences go to `DEVIATIONS.md` and this file stays as it is.
+
+None.
