@@ -138,15 +138,37 @@ IFEval, 541 prompts at revision `966cd89545d6b6acfd7638bc708b98261ca58e84`, scor
 
 ## Training
 
-A starting point. Only the validation set may be used to change it, and only as written here.
+Only the validation set may be used to choose between runs, and only as written here.
 
-- **Problems**: the first 6,000 of the training pool, in file order.
-- **Samples**: 8 per problem from the base model, temperature 0.7, top-p 0.8, top-k 20, at most 768 tokens, same prompt as in the evaluation.
-- **Kept**: answers that pass all asserts of their problem in the sandbox and did not hit the token limit. Up to 2 per problem that differ as programs (compared as syntax trees), the first ones in sample order. Problems that all 8 samples solve give only 1.
-- No solution from any other model is used.
+### Samples
+
+- **Problems**: all 8,496 of the training pool. Prompt, temperature 0.7, top-p 0.8, top-k 20 and the limit of 768 tokens as in the evaluation. No solution from any other model is used.
+- **Stage 1**: 8 samples for every problem.
+- **Stage 2**: 32 more samples for every problem that at most 4 of the first 8 solve. This is where the model has something to learn.
+- A sample is **verified** if it passes all asserts of its problem in the sandbox and did not hit the token limit. Every sample that is kept is run a second time on another machine with `sandbox-exec`, and dropped if the two runs disagree.
+
+### Examples
+
+- Up to **4** examples from a problem that at least one of the first 8 samples fails. Exactly **1** from a problem that all 8 solve.
+- They must be different programs. Samples are taken in order, and one is skipped if its syntax tree without docstrings shares 90% or more of its code tokens with an example already taken.
+- Answers over 400 tokens are left out.
+- At most **6,000** examples. Problems that are not always solved come first: one example from each, then a second from each, and so on. Problems that are always solved fill the rest, in file order.
+- The training answer is the extracted code in one Python block, the form the prompt asks for.
+- The finished set is checked against all test problems, the invented problems and the validation set again, with the four overlap rules, using the kept answers themselves for the fourth. Every hit is removed.
+
+The code is `src/honellm/training_set.py`.
+
+### Runs
+
 - **LoRA**: rank 16, alpha 32, dropout 0.05, on the attention and feed-forward projections. float16 weights, adapter in float32, loss on the answer only.
-- **Optimizer**: AdamW, learning rate 2e-4, weight decay 0.01, warm-up over 5% of the steps, gradient norm cut at 1.0, batch size 16, 2 epochs, seed 13.
-- **Choice**: the adapter after epoch 1 or after epoch 2, whichever has the higher pass@1 on the validation set, and the earlier one if equal. If both are below the base model there, one more run with learning rate 1e-4 is allowed, and then the better of the two runs is used. Every run is reported.
+- **Optimizer**: AdamW, weight decay 0.01, warm-up over 5% of the steps and then a linear decrease to 0, gradient norm cut at 1.0, batch size 16, 2 epochs, seed 13.
+- At most three configurations:
+  1. learning rate 2e-4
+  2. learning rate 1e-4
+  3. learning rate 2e-4, only examples from problems that are not always solved
+- **Choice**: the candidates are the adapters after epoch 1 and epoch 2 of each configuration. The one with the highest pass@1 of the first answer on the validation set is used. If equal, the one with the lower validation loss, then the earlier epoch, then the lower configuration number. Validation loss is the mean loss per answer token on the base model's own verified answers to the validation problems, chosen by the rules above from 8 samples each. These answers are never trained on.
+- Every configuration is reported, also the rejected ones. Picking the best of six candidates on 200 problems flatters the winner's validation score, so that score is not a result.
+- For the evaluation the adapter is merged into the float16 weights, so all models run in the same way.
 
 ## Overlap with the training data
 
@@ -167,14 +189,15 @@ The honest wording is "no training problem matches an evaluation problem under t
 ## When to stop
 
 1. **No gap.** Before generation, A and E are run on the validation set. If E is not at least 5 points ahead, stop and rethink the question. With 200 problems this is a coarse check. It uses the validation set so that the test set stays untouched until the end.
-2. **Too few examples.** After the first 500 problems: stop if fewer than 50% of them have a verified answer, or if the projection for 6,000 problems is below 3,000 training examples. **3,000 is the minimum for training.**
+2. **Too few examples.** Measured on the first 500 problems as soon as stage 1 is checked, and again on the whole pool after stage 2. Stop if fewer than 50% of the problems have a verified answer, or if fewer than 3,000 examples are projected for the whole pool. **3,000 is the minimum for training.**
+   **Too few that teach anything.** Stop after stage 2 if fewer than 1,000 examples come from problems that are not always solved.
 3. **Bad tests.** 50 verified answers are read by hand. If more than 10% are wrong for their problem, fix the filter first.
 4. **Time.** If generation projects to more than 15 GPU hours, cut problems, not samples, but not below the minimum of point 2.
-5. **Training.** If validation pass@1 stays below the base after the second run described above, stop training and report it.
+5. **Training.** If no candidate reaches the base model's pass@1 on the validation set, training stops there and this is reported.
 
 ## Order
 
-Validation runs of A and E, generation, training, choice on validation, then the test sets once for all conditions, then the retention check. No test result is looked at before the adapter is chosen. Nothing is chosen, edited or rerun because of a test result. A run that crashes is continued or restarted with the same settings.
+Validation runs of A and E, then of B, B0 and F to check the loop from end to end, generation, training, choice on validation, validation runs of C, D and D0 with the chosen adapter, then the test sets once for all conditions, then the retention check. No test result is looked at before the adapter is chosen. Nothing is chosen, edited or rerun because of a test result. A run that crashes is continued or restarted with the same settings.
 
 ## Limits known in advance
 
@@ -192,3 +215,4 @@ Changes after the first commit of this plan and before the first validation or t
 1. **24 December 2026, sandbox layer and engine.** A small pilot on 40 training problems, with no validation or test problem, showed that the Linux machine used for the runs blocks both `bwrap` and `unshare`. The plan assumed that one of them would work there. Answers are therefore scored with the time and memory limits only, on a throwaway machine without credentials and with network access switched off. This does not change what counts as a pass: the pilot's first 160 answers got the same verdicts there and on a Mac with `sandbox-exec`. The engine for all conditions is vLLM 0.35.0 with torch 2.14.0, which the pilot showed to work on a T4.
 2. **24 December 2026, faulty benchmark problems.** The plan kept three problems whose own solution fails or is slow and counted them for everybody. They are now treated by the rule under "Known faults in the benchmarks", which was applied to the results of the benchmarks' own solutions on Linux. HumanEval/32 is excluded, the check of MBPP/590 is corrected, and two slow problems get a longer time limit. The primary set shrinks from 542 to 541 problems. No model had been run on any of them.
 3. **24 December 2026, invented problems audited and frozen.** Every prompt was searched for on the web. 10 problems were close to published tasks and were replaced by new ones of the same topic and level. The prompts of the other 50 were made more precise, so that the text alone decides every hidden test; their tests, examples and solutions did not change. All 60 reference solutions pass, all 180 wrong solutions fail, and no prompt shares 8 words in a row with a benchmark, the training pool or the validation set. The training pool and the validation set were checked again with all four overlap rules against the new version, without a hit. The checksum of the frozen file is `614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd`. No model had been run on any version.
+4. **24 December 2026, choice of training examples.** The pilot showed that the base model solves most problems either always or never: of 40 problems, all 4 samples solved 22 and none solved 14. Examples from always solved problems teach little. The plan now uses the whole pool instead of 6,000 problems, spends extra samples on the problems the model rarely solves, prefers their answers, and adds a second stop rule for them. The training choice is spelled out in full, with at most three configurations instead of two. The learning setup itself did not change. This was written before any validation run, any generation beyond the pilot and any training.
