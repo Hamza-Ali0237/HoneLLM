@@ -16,7 +16,8 @@ from honellm.prompts import MAX_NEW_TOKENS, solve_message
 
 MODEL = "Qwen/Qwen3-1.7B"
 REVISION = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
-SAMPLING = {"temperature": 0.7, "top_p": 0.8, "top_k": 20}  # the model card's values without thinking
+# the model card's values without thinking, and no repetition penalty for any model
+SAMPLING = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "repetition_penalty": 1.0}
 SEED = 13
 
 
