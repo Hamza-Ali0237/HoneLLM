@@ -176,4 +176,4 @@ Validation runs of A and E, generation, training, choice on validation, then the
 
 Changes after the first commit of this plan and before the first validation or test run are listed here, each in its own commit. After that run, differences go to `DEVIATIONS.md` and this file stays as it is.
 
-None.
+1. **24 December 2026, sandbox layer and engine.** A small pilot on 40 training problems, with no validation or test problem, showed that the Linux machine used for the runs blocks both `bwrap` and `unshare`. The plan assumed that one of them would work there. Answers are therefore scored with the time and memory limits only, on a throwaway machine without credentials and with network access switched off. This does not change what counts as a pass: the pilot's first 160 answers got the same verdicts there and on a Mac with `sandbox-exec`. The engine for all conditions is vLLM 0.35.0 with torch 2.14.0, which the pilot showed to work on a T4.
