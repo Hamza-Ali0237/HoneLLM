@@ -1,17 +1,17 @@
 import pytest
 
-from honellm.flaky import chance_in, check
+from honellm.flaky import chance_in, check, reasons
 
 
 def flags(code, *tests):
     job = {"id": "x", "group": "pool", "code": code, "tests": list(tests), "seconds": 10, "memory": 1024}
-    return check(job)["reasons"]
+    return reasons(job, check(job))
 
 
 @pytest.mark.parametrize("code, test, reasons", [
     ("def f(x): return x + 1", "assert f(1) == 2", []),
     ("import random\ndef f(): return random.random()", "assert 0 <= f() < 1", []),
-    ("import random\ndef f(): return random.random()", "assert f() == 0.5", []),  # fails every time
+    ("import random\ndef f(): return random.random()", "assert f() == 0.5", ["passed before, fails now"]),
     ("import os\ndef f(): return os.urandom(1)[0] % 2", "assert [f() for _ in range(3)] == [0, 0, 1]", None),
     ("def f(): return list({'a', 'b', 'c', 'd', 'e'})", "assert f()[0] in 'abc'", None),
     ("from datetime import date\ndef f(y): return date.today().year - y", "assert f(2000) < 25",

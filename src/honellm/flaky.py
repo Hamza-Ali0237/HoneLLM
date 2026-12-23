@@ -7,7 +7,8 @@ a new hash seed, a new random state and new addresses. If the solution or the as
 "date" anywhere, it is also run once at each of CLOCKS. Without these words a program cannot read the clock.
 A problem is flagged if any of these holds, and nothing else counts, least of all how a model did on it:
 
-1. the outcome of any assert differs between the runs with the real clock
+1. the outcome of any assert differs between the runs with the real clock, or a pool or validation problem
+   fails in all of them although it passed when the pool was built
 2. the outcome of any assert differs between the shifted clocks
 3. its asserts read the clock, use random values, print or index a set, or use `id` or `hash`
 
@@ -86,13 +87,19 @@ def check(job):
     real = [outcome(job["code"], job["tests"], job["seconds"], job["memory"]) for _ in range(RUNS)]
     clocks = CLOCKS if any(w in x for x in (job["code"], *job["tests"]) for w in ("time", "date")) else ()
     moved = [outcome(at(job["code"], c), job["tests"], job["seconds"], job["memory"]) for c in clocks]
-    reasons = [f"asserts use: {x}" for x in chance_in(job["tests"])]
+    return {"id": job["id"], "group": job["group"], "real clock": real, "shifted clock": moved}
+
+
+def reasons(job, runs):
+    real, moved = runs["real clock"], runs["shifted clock"]
+    found = [f"asserts use: {x}" for x in chance_in(job["tests"])]
     if any(o != real[0] for o in real):
-        reasons.append("differs between runs")
+        found.append("differs between runs")
+    elif job["group"] in SETS and real[0][0] != "passed":
+        found.append("passed before, fails now")
     if any(o != moved[0] for o in moved):
-        reasons.append("differs between clocks")
-    return {"id": job["id"], "group": job["group"], "reasons": reasons, "real clock": real,
-            "shifted clock": moved}  # fmt: skip
+        found.append("differs between clocks")
+    return found
 
 
 def jobs(raw, data):
@@ -118,7 +125,7 @@ def find(todo, cache, workers):
             f.flush()
             if n % 500 == 0:
                 print(f"checked {n}/{len(left)}", flush=True)
-    return [done[j["id"]] for j in todo]
+    return [done[j["id"]] | {"reasons": reasons(j, done[j["id"]])} for j in todo]
 
 
 def summary(results):
