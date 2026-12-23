@@ -26,7 +26,9 @@ The questions, the solutions and the tests of that dataset were written by large
 | A constant answer such as `None` or `0` passes all asserts | 10,130 | 706 |
 | Flagged by rule 4 against the benchmarks, the invented set or the validation set | **8,496** | 1,634 |
 
-The training pool is the 8,496 problems of the last row.
+**Asserts that pass or fail by chance.** These 8,496 problems and the validation set were then checked with `python -m honellm.flaky`. Every stored solution was run five times in new processes, with other hash seeds, random states and addresses, and at three other dates if it could read the clock. A problem was removed if the outcome of any assert changed, or if its asserts use the clock, random values, the order of a set, `id` or `hash`. That removed 58 problems from the pool and none from the validation set. **The training pool is the remaining 8,438 problems.** The solutions of the 541 test problems and the 60 invented problems went through the same check, and none was flagged.
+
+Five runs do not find everything: an assert that fails once in 20 runs has a good chance of passing all of them.
 
 A problem is flagged against another set if any of these holds:
 

@@ -58,7 +58,7 @@
       }
     }
   },
-  "training pool": 8496,
+  "training pool": 8438,
   "validation": 200,
   "inputs": {
     "oci_00000.parquet": {
@@ -123,7 +123,41 @@
     }
   },
   "outputs": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15"
+  },
+  "outputs before the flaky check": {
     "pool.jsonl": "f11e5da52aa1e7147264f96305e54327203538ff087a4c51ff254d0fc976bc28",
     "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15"
+  },
+  "flaky check": {
+    "runs with the real clock": 5,
+    "shifted clocks": [
+      "2019-02-28 23:59:58",
+      "2024-02-29 12:00:00",
+      "2031-12-31 08:30:00"
+    ],
+    "pool": {
+      "before": 8496,
+      "flagged and removed": 58,
+      "kept": 8438
+    },
+    "validation": {
+      "before": 200,
+      "flagged and removed": 0,
+      "kept": 200
+    },
+    "reasons": {
+      "pool": {
+        "differs between runs": 23,
+        "asserts use: clock": 26,
+        "passed before, fails now": 2,
+        "differs between clocks": 5,
+        "asserts use: random": 1,
+        "asserts use: set order": 1,
+        "asserts use: address or hash": 1
+      },
+      "validation": {}
+    }
   }
 }
