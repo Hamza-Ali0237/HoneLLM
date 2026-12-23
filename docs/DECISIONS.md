@@ -6,7 +6,7 @@ Why the project works the way it does.
 
 Pinned to revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, thinking mode off, Apache 2.0.
 
-- Published coding scores leave a visible gap to a code model of similar size, and that gap is what the project measures.
+- Published coding scores leave a visible gap to a code model of similar size, and that gap was what the project set out to measure. On the validation problems there was none, so the question changed: see [DEVIATIONS.md](../DEVIATIONS.md).
 - Training memory, GGUF conversion and local serving of this model are already known to work on small hardware.
 
 **Cost.** It is a 2025 model, and newer small models score higher on the same benchmarks: the Granite 4.0 1B and Granite 4.1 3B cards already report HumanEval+ scores at or above the code reference. With one of those there would be little gap left to close. Anyone who only wants the best small coding model should start from one of them.

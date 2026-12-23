@@ -4,9 +4,12 @@ Fine-tune a small general-purpose model to write better Python, using only its o
 
 **Small model. Real tests. Three chances to fix it.**
 
+The question is whether training on its own verified answers improves the model, and how much the repair loop adds. The original goal of closing the gap to a code model of similar size was dropped, because the base model matched that reference on the validation problems.
+
 Status: work in progress. There are no results yet.
 
 - [EVAL_PLAN.md](EVAL_PLAN.md): the questions, tests and decision rules, fixed before any model was run
+- [DEVIATIONS.md](DEVIATIONS.md): everything that differs from that plan, with reasons and numbers
 - [docs/DATA.md](docs/DATA.md): where the problems come from and how overlap is removed
 - [docs/SANDBOX.md](docs/SANDBOX.md): how model-written code is run, and what that does not protect against
 - [docs/DECISIONS.md](docs/DECISIONS.md): what was chosen and why
