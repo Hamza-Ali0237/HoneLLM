@@ -7,6 +7,7 @@ from pathlib import Path
 from honellm.problems import ROOT
 
 PLAN = ["EVAL_PLAN.md", "prompts", "data"]
+EXPORTED = ROOT / "provenance.json"
 
 
 def git(*args):
@@ -15,7 +16,12 @@ def git(*args):
 
 
 def provenance():
-    """The commit of the last change to the plan, its prompts or its data, and the code's commit."""
+    """The commit of the last change to the plan, its prompts or its data, and the code's commit.
+
+    An exported copy without git carries these values in a file.
+    """
+    if EXPORTED.exists():
+        return json.loads(EXPORTED.read_text())
     return {
         "eval_plan_commit": git("log", "-1", "--format=%H", "--", *PLAN),
         "eval_plan_modified": bool(git("status", "--porcelain", "--", *PLAN)),
@@ -24,7 +30,16 @@ def provenance():
     }
 
 
+def data_hashes():
+    """Checksums of the pool, the validation set and the invented set, as registered."""
+    data = ROOT / "data"
+    pool = json.loads((data / "manifest.json").read_text())["outputs"]
+    return pool | json.loads((data / "invented.sha256.json").read_text())
+
+
 def save_json(path, content):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({**content, "provenance": provenance()}, indent=2) + "\n")
+    path.write_text(
+        json.dumps({**content, "data": data_hashes(), "provenance": provenance()}, indent=2) + "\n"
+    )

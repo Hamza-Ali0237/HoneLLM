@@ -9,7 +9,10 @@ P = Problem("x", "Add one.", "f", ["assert f(1) == 2"], ["assert f(1) == 2", "as
 def test_only_visible_tests_reach_the_model():
     r = Result(False, "failed", 1, 0, [Failure("assert f(1) == 2", "AssertionError", "3")])
     text = str(
-        [prompts.solve_message(P), prompts.repair_messages(P, "```python\ndef f(x): return 3\n```", r)]
+        [
+            prompts.solve_message(P),
+            prompts.repair_messages(P, "```python\ndef f(x): return 3\n```", prompts.feedback(r)),
+        ]
     )
     assert "f(1) == 2" in text and "returned: 3" in text
     assert "f(5)" not in text

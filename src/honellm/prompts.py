@@ -53,10 +53,10 @@ def feedback(result):
     return cut("\n\n".join(parts) or f"The run ended with: {result.status}", FEEDBACK_LIMIT)
 
 
-def repair_messages(problem, answer, result):
+def repair_messages(problem, answer, told):
     """Only the task, the latest answer and its feedback. Earlier attempts are left out."""
     return [
         {"role": "user", "content": solve_message(problem)},
         {"role": "assistant", "content": f"```python\n{extract_code(answer)}\n```"},
-        {"role": "user", "content": REPAIR.replace("{feedback}", feedback(result))},
+        {"role": "user", "content": REPAIR.replace("{feedback}", told)},
     ]

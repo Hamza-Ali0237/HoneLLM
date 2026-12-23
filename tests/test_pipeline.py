@@ -11,11 +11,11 @@ def test_generate_and_verify(tmp_path):
     problems = load(tmp_path / "p.jsonl")
     calls = []
 
-    def model(messages, n, seeds):
+    def model(chats, n, seeds):
         calls.append(seeds)
         out = []
-        for m in messages:
-            p = next(p for p in problems if p.text in m)
+        for chat in chats:
+            p = next(p for p in problems if p.text in chat[0]["content"])
             out.append([(f"```python\n{p.solution}\n```", 10, "stop"), ("no idea", 2, "stop")][:n])
         return out
 
