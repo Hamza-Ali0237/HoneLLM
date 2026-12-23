@@ -63,11 +63,12 @@ def sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def fetch(raw):
+def fetch(raw, names=tuple(SOURCES)):
     """Download what is missing, and stop if any file is not the pinned one."""
     raw = Path(raw)
     raw.mkdir(parents=True, exist_ok=True)
-    for name, (repo, revision, path, want) in SOURCES.items():
+    for name in names:
+        repo, revision, path, want = SOURCES[name]
         if not (raw / name).exists():
             print("downloading", name, flush=True)
             part = raw / f"{name}.part"
@@ -320,6 +321,7 @@ def main():
     ap.add_argument("--raw", required=True, help="folder for the downloaded files")
     ap.add_argument("--out", required=True, help="folder for the pool, outside the repository")
     ap.add_argument("--workers", type=int, default=6)
+    sandbox.add_override(ap)
     args = ap.parse_args()
     build(args.raw, args.out, args.workers)
 

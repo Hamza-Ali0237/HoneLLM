@@ -143,7 +143,7 @@ def main():
     for r in rows:
         word = "contained" if r["contained"] else "NOT CONTAINED"
         print(f"{r['layer']:13} {r['probe']:19} {word:14} {r['status']:13} {r['detail']}")
-    control = sandbox.run("def f(x): return x + 1", ["assert f(1) == 2"])
+    control = sandbox.run("def f(x): return x + 1", ["assert f(1) == 2"], layer=layers()[0])
     print("control:", control.status, "with", control.layer)
 
 

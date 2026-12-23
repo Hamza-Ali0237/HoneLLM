@@ -33,7 +33,18 @@ A small model that means no harm but writes a loop that never ends, fills the me
 
 Many hosted Linux machines are containers themselves and block both `bwrap` and `unshare`. Then only the last column applies, so use a throwaway machine without credentials and without network access.
 
-The best layer that really works is picked by trying it. If one is missing or blocked, a warning is logged. With no layer at all the warning says `SANDBOX MISSING`, and the app must ask before it runs anything.
+The best layer that really works is picked by trying it. If one is missing or blocked, a warning is logged.
+
+## When no layer works
+
+Nothing is run. `sandbox.run` raises `NoIsolation`, and so does everything built on it. This is the default everywhere, also in the app.
+
+Running with time and memory limits only has to be asked for, in one of two ways:
+
+- the flag `--allow-no-isolation` of the command that runs code
+- the environment variable `HONELLM_ALLOW_NO_ISOLATION=1` (no other value counts)
+
+A `SANDBOX MISSING` warning is still logged, and the last column of the table applies. Use it only on a throwaway machine without network access and without credentials. The layer that was used, or `none`, is written to every result.
 
 ## How a pass is decided
 

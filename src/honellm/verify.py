@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--summary")
     ap.add_argument("--workers", type=int, default=4)
+    sandbox.add_override(ap)
     args = ap.parse_args()
     result = verify(load(args.problems), read_jsonl(args.samples), args.out, args.workers)
     print(json.dumps(result, indent=2))

@@ -1,3 +1,4 @@
+import argparse
 import logging
 import platform
 from pathlib import Path
@@ -57,13 +58,43 @@ def test_packages_are_importable_only_when_given():
     assert sandbox.run(code, ["assert True"]).status == "error"
 
 
-def test_missing_layers_are_announced(monkeypatch, caplog):
+@pytest.fixture
+def no_layer(monkeypatch):
+    """A machine where no isolation layer works, with the override unset."""
     monkeypatch.setattr(sandbox, "works", lambda layer: False)
-    sandbox.best_layer.cache_clear()
+    monkeypatch.setenv(sandbox.ALLOW, "")
+    sandbox._find_layer.cache_clear()
+    yield
+    sandbox._find_layer.cache_clear()
+
+
+def test_refuses_to_run_without_isolation(no_layer, tmp_path):
+    marker = tmp_path / "ran"
+    with pytest.raises(sandbox.NoIsolation, match="nothing was run"):
+        sandbox.run(f"open({str(marker)!r}, 'w')", ["assert True"])
+    assert not marker.exists()
+
+
+@pytest.mark.parametrize("value", ["0", "yes", "true"])
+def test_only_the_exact_override_counts(no_layer, monkeypatch, value):
+    monkeypatch.setenv(sandbox.ALLOW, value)
+    with pytest.raises(sandbox.NoIsolation):
+        sandbox.run("", ["assert True"])
+
+
+def test_override_by_variable_or_flag(no_layer, monkeypatch, caplog):
+    monkeypatch.setenv(sandbox.ALLOW, "1")
     with caplog.at_level(logging.WARNING, logger="honellm.sandbox"):
-        assert sandbox.best_layer() == "none"
-    sandbox.best_layer.cache_clear()
-    assert "SANDBOX MISSING" in caplog.text
+        r = sandbox.run("", ["assert True"])
+    assert r.passed and r.layer == "none" and "SANDBOX MISSING" in caplog.text
+    monkeypatch.setenv(sandbox.ALLOW, "")
+    parser = argparse.ArgumentParser()
+    sandbox.add_override(parser)
+    parser.parse_args([])
+    with pytest.raises(sandbox.NoIsolation):
+        sandbox.best_layer()
+    parser.parse_args(["--allow-no-isolation"])
+    assert sandbox.best_layer() == "none"
 
 
 def test_temporary_folder_is_removed():

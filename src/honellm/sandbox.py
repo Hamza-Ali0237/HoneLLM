@@ -1,8 +1,10 @@
 """Run model-written Python with the containment this platform offers.
 
 A safety measure for a research demo, not a security boundary. See docs/SANDBOX.md.
+Without a working isolation layer nothing is run, unless ALLOW is set or --allow-no-isolation is given.
 """
 
+import argparse
 import ctypes
 import json
 import logging
@@ -32,6 +34,21 @@ DRIVER = Path(__file__).with_name("_driver.py")
 PYTHON = Path(sys.executable).resolve()
 RUNTIME = sorted({str(PYTHON.parent.parent), str(Path(sys.base_prefix).resolve())})
 LAYERS = ("sandbox-exec",) if MAC else ("bwrap", "unshare")
+ALLOW = "HONELLM_ALLOW_NO_ISOLATION"  # "1" accepts time and memory limits as the only protection
+
+
+class NoIsolation(RuntimeError):
+    """No isolation layer works here, and running without one was not allowed."""
+
+
+class _Allow(argparse.Action):
+    def __call__(self, *_):
+        os.environ[ALLOW] = "1"
+
+
+def add_override(parser):
+    parser.add_argument("--allow-no-isolation", action=_Allow, nargs=0, default=argparse.SUPPRESS,
+                        help="run code even if no sandbox layer works here, see docs/SANDBOX.md")  # fmt: skip
 
 
 @dataclass
@@ -110,8 +127,19 @@ def works(layer):
         shutil.rmtree(work, ignore_errors=True)
 
 
-@lru_cache
 def best_layer():
+    layer = _find_layer()
+    if layer == "none" and os.environ.get(ALLOW) != "1":
+        raise NoIsolation(
+            f"No sandbox layer works on this machine ({', '.join(LAYERS)}), so nothing was run. On a "
+            f"throwaway machine without network and credentials, --allow-no-isolation or {ALLOW}=1 "
+            "accepts time and memory limits only. See docs/SANDBOX.md."
+        )
+    return layer
+
+
+@lru_cache
+def _find_layer():
     for layer in LAYERS:
         if works(layer):
             if layer == "unshare":
@@ -170,7 +198,8 @@ def _drain(stream, keep, into):
 def run(code, tests, timeout=5.0, memory_mb=512, packages=(), layer=None):
     """Execute `code`, then every test (a string of Python), and return a Result.
 
-    layer: None picks the best one that works here. Naming one, or "none", is for the probes.
+    layer: None picks the best one that works here and raises NoIsolation if there is none. Naming
+    one, or "none", is for the probes.
     packages: folders the tests may import from. They are readable inside the sandbox.
     """
     layer = layer or best_layer()
