@@ -35,6 +35,8 @@ A problem is flagged against another set if any of these holds:
 3. the function has the same name, ignoring case and underscores
 4. its stored solution passes the asserts of one of the 5 most similar problems of that set, by TF-IDF (for HumanEval, the first 8 inputs of the HumanEval+ script)
 
+The invented set was revised after these steps, and 10 of its problems were replaced. The pool and the validation set were then checked again with all four rules against the final version. Nothing was flagged, so both stayed the same.
+
 Every flagged problem is removed. Many flags are false alarms, and none are rescued: there are more problems than needed. Against the validation set most flags come from phrases that the source uses again and again ("write a function that takes a list of integers and returns"). So the pool contains fewer problems with standard wording than the source does.
 
 **What is left.** The nearest benchmark problem of 50 randomly chosen pool problems was read by hand. 47 are clearly different tasks. 3 are close in topic with other details: counting vowels (HumanEval/64 has a special rule for "y"), checking an e-mail address (MBPP/774 returns other values) and converting a number to binary. The rules do not catch this kind of closeness.
