@@ -130,13 +130,23 @@ def examples(prompt, entry):
 
 # --- the primary test set --------------------------------------------------------------------
 
-# The published script of HumanEval/32 swaps the arguments, so no answer can pass it, not even the
-# benchmark's own. This is the check it means to make. Four of its 886 inputs are skipped, because
-# the published expected value is not a root of the polynomial either.
-BROKEN_CHECK = (
-    "assert _poly(*candidate(*inp), inp) <= 0.0001",
-    "assert abs(_poly(*inp, exp)) > 0.0001 or abs(_poly(*inp, candidate(*inp))) <= 0.0001",
-)
+# The rule for problems whose own solution fails or is slow is in docs/DECISIONS.md.
+# HumanEval/32: the script swaps two arguments, and the published solution fails it even when fixed.
+EXCLUDED = {"HumanEval/32"}
+# MBPP/590: the script compares floats with a tolerance, but not inside a nested tuple. This hands it
+# the parts of the tuple one by one, with the script's own tolerance.
+CORRECTED = {
+    "MBPP/590": (
+        "    assertion(polar_rect(*inp), exp, 0)",
+        "    for o, e in zip(polar_rect(*inp), exp, strict=True):\n        assertion(o, e, 0)",
+    )
+}
+TIME_LIMIT = 60  # seconds for the full tests of one answer
+SLOW = {"HumanEval/139": 240, "MBPP/599": 240}  # the published solution needs over 10 seconds
+
+
+def time_limit(problem):
+    return SLOW.get(problem.id, TIME_LIMIT)
 
 
 def load_humaneval_plus(path):
@@ -144,7 +154,7 @@ def load_humaneval_plus(path):
     for r in parquet(path):
         entry, prompt = r["entry_point"], r["prompt"]
         # the published script only defines check(candidate)
-        script = r["test"].replace(*BROKEN_CHECK) + f"\ncheck({entry})\n"
+        script = r["test"] + f"\ncheck({entry})\n"
         out.append(Problem(
             id=r["task_id"], entry=entry, text=f"Complete this function.\n\n```python\n{prompt.strip()}\n```",
             preamble=prompt[: prompt.rfind(f"def {entry}")], visible=examples(prompt, entry),
@@ -164,10 +174,16 @@ def load_mbpp_plus(path):
     out = []
     for r in parquet(path):
         entry = mbpp_entry(r["code"], r["test_list"])
-        setup = "\n".join(r["test_imports"])
+        setup, id = "\n".join(r["test_imports"]), f"MBPP/{r['task_id']}"
+        script = r["test"]
+        if id in CORRECTED:
+            old, new = CORRECTED[id]
+            if script.count(old) != 1:
+                raise ValueError(f"{id}: the published script is not the expected one")
+            script = script.replace(old, new)
         out.append(Problem(
-            id=f"MBPP/{r['task_id']}", entry=entry, text=r["prompt"].strip(), preamble=setup,
-            visible=list(r["test_list"]), tests=[r["test"]], solution=r["code"],
+            id=id, entry=entry, text=r["prompt"].strip(), preamble=setup,
+            visible=list(r["test_list"]), tests=[script], solution=r["code"],
             extra={"set": "mbpp+", "about": r["prompt"]},
         ))  # fmt: skip
     return out
@@ -186,9 +202,14 @@ def keep_correct_examples(problems, run):
     return dropped
 
 
-def load_primary(raw):
-    """HumanEval+ and MBPP+ pooled: 542 problems, always in the same order."""
+def load_benchmarks(raw):
+    """All 542 problems of HumanEval+ and MBPP+, always in the same order. For the overlap checks."""
     pooled = load_humaneval_plus(Path(raw) / "heplus.parquet") + load_mbpp_plus(
         Path(raw) / "mbppplus.parquet"
     )
     return sorted(pooled, key=lambda p: (p.id.split("/")[0], int(p.id.split("/")[1])))
+
+
+def load_primary(raw):
+    """The primary test set: HumanEval+ and MBPP+ pooled, without the excluded problem. 541 problems."""
+    return [p for p in load_benchmarks(raw) if p.id not in EXCLUDED]

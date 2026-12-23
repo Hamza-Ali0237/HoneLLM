@@ -12,7 +12,7 @@ import numpy
 
 from honellm import sandbox
 from honellm.data import fetch
-from honellm.problems import load_primary
+from honellm.problems import load_primary, time_limit
 
 PACKAGES = [Path(numpy.__file__).parent.parent]  # the published scripts import numpy
 BENCHMARKS = ("heplus.parquet", "mbppplus.parquet")
@@ -22,7 +22,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", required=True)
     ap.add_argument("--only", nargs="*")
-    ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--workers", type=int, default=2)
     sandbox.add_override(ap)
     args = ap.parse_args()
@@ -30,7 +29,7 @@ def main():
     problems = [p for p in load_primary(args.raw) if not args.only or p.id in args.only]
 
     def check(p):
-        return sandbox.run(p.program(p.solution), p.tests, args.timeout, 4096, PACKAGES)
+        return sandbox.run(p.program(p.solution), p.tests, time_limit(p), 4096, PACKAGES)
 
     with ThreadPoolExecutor(args.workers) as pool:
         results = list(zip(problems, pool.map(check, problems), strict=True))

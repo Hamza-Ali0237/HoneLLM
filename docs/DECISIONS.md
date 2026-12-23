@@ -29,9 +29,19 @@ CC BY 4.0, function-level Python with ten asserts per problem, and a documented 
 
 ## Test sets
 
-- **Primary:** HumanEval+ and MBPP+ pooled, 542 problems. Each alone is too small to detect a realistic gain.
+- **Primary:** HumanEval+ and MBPP+ pooled, 541 problems. Each alone is too small to detect a realistic gain.
 - **Validation:** 200 problems held out of the training pool, used for every choice.
 - **Invented:** 60 problems written for this project. The only set certain to be unseen, and too small to decide anything.
+
+## Benchmark problems that their own solution fails
+
+A problem that nobody can pass says nothing about a model, and dropping problems freely would be a way to tune the result. So there is one rule for all models, fixed before any model ran on the test set: keep the problem as published if its own solution passes on Linux, correct the test script if that is enough and the intention is plain, and exclude the problem otherwise. [EVAL_PLAN.md](../EVAL_PLAN.md) has the exact wording.
+
+- **HumanEval/32: excluded.** The published script swaps two arguments, so no answer can pass. Corrected, it still rejects the published solution on 2 inputs that do have a root. Skipping those inputs as well would mean choosing the test by what passes.
+- **MBPP/590: corrected.** The script means to allow a difference of 0.000001 between floats, but its test for "is this a float" does not look inside a nested tuple. The last digit of one value differs between machines. The parts of the tuple are now compared one by one with the same tolerance.
+- **MBPP/599: kept, with more time.** It is right but slow, 34 seconds on Linux. It and HumanEval/139 (12 seconds) get 240 seconds instead of 60, so that a busy machine does not decide.
+
+**Final size of the primary test set: 541 problems**, 163 from HumanEval+ and 378 from MBPP+.
 
 ## What counts as a win
 

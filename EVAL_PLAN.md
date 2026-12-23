@@ -29,7 +29,7 @@ Two control runs, B0 and D0, are secondary: the base and the fine-tune get up to
 
 | Set | Problems | Used for |
 | --- | --- | --- |
-| HumanEval+ and MBPP+, pooled | 164 + 378 = 542 | the primary result |
+| HumanEval+ and MBPP+, pooled | 163 + 378 = 541 | the primary result |
 | Validation, held out of the training source | 200 | every choice made along the way |
 | Invented for this project | 60 | secondary, reported separately |
 
@@ -39,7 +39,7 @@ The files and their checksums are in `data/manifest.json` and `data/invented.sha
 
 The model and the repair loop see the visible examples and nothing else. The hidden tests are used once, on the final answer.
 
-- **HumanEval+**: every place in the docstring of the asked function where `name(...)` is followed by a separator (`==`, `=`, `=>`, `==>`, `->`, `➞`, "returns", "should return", or the line break after a `>>>` line) and then a Python literal. The parser is `examples` in `src/honellm/problems.py`. An example that the benchmark's own solution does not satisfy is dropped. This gives visible examples for 137 of 164 problems.
+- **HumanEval+**: every place in the docstring of the asked function where `name(...)` is followed by a separator (`==`, `=`, `=>`, `==>`, `->`, `➞`, "returns", "should return", or the line break after a `>>>` line) and then a Python literal. The parser is `examples` in `src/honellm/problems.py`. An example that the benchmark's own solution does not satisfy is dropped. This gives visible examples for 137 of 163 problems.
 - **MBPP+**: the asserts that MBPP itself lists for the task, 3 to 7 per problem. All 378 have them.
 - **Validation**: the first 3 asserts. **Invented**: the 3 written into the problem.
 - A problem without visible examples gets no repair and counts with its first answer in B, D and F.
@@ -48,9 +48,22 @@ The full tests include the visible ones, as in the published benchmarks.
 
 ### Known faults in the benchmarks
 
-- HumanEval/32: the published script swaps two arguments, so no answer can pass. The check is corrected in `problems.py`, and 4 of its 886 inputs are skipped because the published expected value is wrong. The benchmark's own solution still fails on 2 of the others.
-- Before the first test run, the benchmarks' own solutions are run on the scoring machine. Problems they fail are listed in the results. They stay in the 542 and count like any other, for every condition.
-- MBPP/737, MBPP/787 and MBPP/794 accept an answer that always returns `None`. They stay in too.
+One rule for all of them, applied to every model alike and before any model saw a test problem:
+
+1. The benchmark's own solution is run against the benchmark's own tests, in the sandbox on Linux. If it passes, the problem stays exactly as published.
+2. If it fails because of the test script, the script may be corrected, but only so that it does what it is plainly meant to do. Prompts, inputs and expected values are never touched. The correction counts only if the benchmark's own solution then passes every input and a wrong answer still fails.
+3. If that is not possible, the problem is excluded for all conditions.
+4. The time limit for the full tests is 60 seconds, or 240 seconds for a problem whose own solution needs more than 10 on Linux.
+
+| Problem | Finding | Result |
+| --- | --- | --- |
+| HumanEval/32 | the script swaps two arguments, and with that corrected the benchmark's own solution still misses 2 inputs that have a root | excluded |
+| MBPP/590 | the script allows a small float tolerance but does not apply it inside a nested tuple, and the last digit differs between machines | corrected: the parts of the tuple are compared one by one with the script's own tolerance |
+| MBPP/599, HumanEval/139 | pass, in 34 and 12 seconds | 240 second limit |
+
+The other 538 pass unchanged. The check is repeated on the scoring machine before the first test run (`python -m honellm.references`). A problem that fails there is listed in the results and still counts, for every condition.
+
+MBPP/737, MBPP/787 and MBPP/794 accept an answer that always returns `None`. They stay in too.
 
 ## Decoding
 
@@ -74,7 +87,7 @@ Feedback, built by `feedback` in `prompts.py`: at most 3 failed examples, each w
 
 ## Running the answers
 
-In the sandbox described in [docs/SANDBOX.md](docs/SANDBOX.md), on Linux, one machine for all conditions. Limits: 10 seconds for the visible examples, 60 seconds for the full tests, 4 GB of memory, with numpy available because the published test scripts need it. A pass means that every test passed and the run reached its end. Everything else is a fail, including timeouts and answers without code.
+In the sandbox described in [docs/SANDBOX.md](docs/SANDBOX.md), on Linux, one machine for all conditions. Limits: 10 seconds for the visible examples, 60 seconds for the full tests (240 for the two slow problems above), 4 GB of memory, with numpy available because the published test scripts need it. A pass means that every test passed and the run reached its end. Everything else is a fail, including timeouts and answers without code.
 
 ## Measures
 
@@ -85,7 +98,7 @@ The code is `src/honellm/metrics.py`.
 
 ## Primary comparisons
 
-On the 542 pooled problems:
+On the 541 pooled problems:
 
 1. **C against A**: does the fine-tune help? This is the headline.
 2. **B against A**: does the loop help the base?
@@ -109,12 +122,12 @@ If C against A is a tie, the headline says that the fine-tune did not show a gai
 
 "Reading the failure helps" is claimed only if D also beats D0 by the win rule.
 
-### What 542 problems can show
+### What 541 problems can show
 
 | Problems | Smallest difference found 8 times in 10, if 15 / 25 / 35% of the outcomes change |
 | --- | --- |
-| 542 | 4.7 / 6.0 / 7.1 points |
-| 164 | 8.5 / 10.9 / 12.9 points |
+| 541 | 4.7 / 6.0 / 7.1 points |
+| 163 | 8.5 / 10.9 / 12.9 points |
 | 60 | 14 / 18 / 21 points |
 
 So only a difference of roughly 5 to 7 points is found reliably. Training on the model's own answers may well gain less, and **a tie is a likely and legitimate outcome**. The invented set shows a direction at best and never decides anything.
@@ -177,3 +190,4 @@ Validation runs of A and E, generation, training, choice on validation, then the
 Changes after the first commit of this plan and before the first validation or test run are listed here, each in its own commit. After that run, differences go to `DEVIATIONS.md` and this file stays as it is.
 
 1. **24 December 2026, sandbox layer and engine.** A small pilot on 40 training problems, with no validation or test problem, showed that the Linux machine used for the runs blocks both `bwrap` and `unshare`. The plan assumed that one of them would work there. Answers are therefore scored with the time and memory limits only, on a throwaway machine without credentials and with network access switched off. This does not change what counts as a pass: the pilot's first 160 answers got the same verdicts there and on a Mac with `sandbox-exec`. The engine for all conditions is vLLM 0.35.0 with torch 2.14.0, which the pilot showed to work on a T4.
+2. **24 December 2026, faulty benchmark problems.** The plan kept three problems whose own solution fails or is slow and counted them for everybody. They are now treated by the rule under "Known faults in the benchmarks", which was applied to the results of the benchmarks' own solutions on Linux. HumanEval/32 is excluded, the check of MBPP/590 is corrected, and two slow problems get a longer time limit. The primary set shrinks from 542 to 541 problems. No model had been run on any of them.

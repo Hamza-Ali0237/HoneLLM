@@ -4,7 +4,15 @@ import json
 import pytest
 
 from honellm import sandbox
-from honellm.problems import INVENTED, ROOT, Problem, examples, keep_correct_examples, load_invented
+from honellm.problems import (
+    CORRECTED,
+    INVENTED,
+    ROOT,
+    Problem,
+    examples,
+    keep_correct_examples,
+    load_invented,
+)
 
 INVENTED_SET = load_invented()
 
@@ -35,6 +43,18 @@ def test_examples_in_every_format():
 
 def test_example_needs_a_separator():
     assert examples('def f(x):\n    """Calls f(1) 2 times\n    f(3)\n    4\n    """', "f") == []
+
+
+def test_corrected_check_still_rejects_wrong_answers():
+    old, new = CORRECTED["MBPP/590"]
+    script = (
+        "def assertion(out, exp, atol):\n    assert abs(out - exp) < 1e-6\n"
+        "for inp, exp in [((1,), (1.0, 2.0))]:\n"
+    )
+    assert old not in script + new
+    for body, ok in (("(1.0 + 1e-12, 2.0)", True), ("(1.1, 2.0)", False), ("(1.0,)", False)):
+        r = sandbox.run(f"def polar_rect(x): return {body}", [script + new])
+        assert r.passed == ok, body
 
 
 def test_invented_set_is_the_registered_one():

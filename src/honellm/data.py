@@ -19,7 +19,16 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from honellm import overlap, sandbox
-from honellm.problems import ROOT, Problem, dump, load_invented, load_primary, mbpp_entry, parquet, read_jsonl
+from honellm.problems import (
+    ROOT,
+    Problem,
+    dump,
+    load_benchmarks,
+    load_invented,
+    mbpp_entry,
+    parquet,
+    read_jsonl,
+)
 
 SEED = 13
 N_VAL = 200
@@ -81,7 +90,7 @@ def fetch(raw, names=tuple(SOURCES)):
 def benchmark_items(raw):
     """Every HumanEval, HumanEval+, MBPP and MBPP+ problem, for the overlap checks."""
     raw = Path(raw)
-    primary = load_primary(raw)
+    primary = load_benchmarks(raw)
     items = [
         overlap.Item(p.id, p.extra["set"], p.extra["about"], p.entry,
                      (overlap.shorten(p.tests[0]) or "") if p.id.startswith("HumanEval") else "")

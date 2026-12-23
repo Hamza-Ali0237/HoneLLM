@@ -49,4 +49,4 @@ jobs:
           sudo apt-get install -y -q bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: pip install -e '.[data]'
-      - run: python -m honellm.references --raw raw --timeout 240
+      - run: python -m honellm.references --raw raw
