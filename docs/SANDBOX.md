@@ -31,6 +31,8 @@ A small model that means no harm but writes a loop that never ends, fills the me
 
 `honellm.probes` tries each row with a harmless snippet, and the tests run the same probes. On Linux new processes are refused by a process limit, which the system does not apply to root.
 
+Many hosted Linux machines are containers themselves and block both `bwrap` and `unshare`. Then only the last column applies, so use a throwaway machine without credentials and without network access.
+
 The best layer that really works is picked by trying it. If one is missing or blocked, a warning is logged. With no layer at all the warning says `SANDBOX MISSING`, and the app must ask before it runs anything.
 
 ## How a pass is decided
