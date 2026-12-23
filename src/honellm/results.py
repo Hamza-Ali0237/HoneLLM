@@ -6,7 +6,7 @@ from pathlib import Path
 
 from honellm.problems import ROOT
 
-PLAN = ["EVAL_PLAN.md", "prompts", "data"]
+PLAN = ["EVAL_PLAN.md", "prompts"]  # the data has its own checksums
 EXPORTED = ROOT / "provenance.json"
 
 
@@ -16,7 +16,7 @@ def git(*args):
 
 
 def provenance():
-    """The commit of the last change to the plan, its prompts or its data, and the code's commit.
+    """The commit of the last change to the plan or its prompts, and the code's commit.
 
     An exported copy without git carries these values in a file.
     """
