@@ -20,6 +20,8 @@ pip install -e '.[data,dev]'
 ruff check . && pytest
 ```
 
+CI runs these on Linux. The macOS sandbox tests (`sandbox-exec`) are run locally on a Mac.
+
 ## Licence
 
 MIT for the code ([LICENSE](LICENSE)). Training problems come from [OpenCodeInstruct](https://huggingface.co/datasets/nvidia/OpenCodeInstruct) by NVIDIA (CC BY 4.0). The base model, the benchmarks and the training problems are not part of this repository and keep their own terms.

@@ -49,6 +49,10 @@ The user can supply example tests, and these drive the loop. Without any, the co
 
 Model-written code runs with resource limits plus `sandbox-exec` on macOS and `bwrap` or `unshare` on Linux. This is a safety measure for a research demo and not a security boundary. A container would isolate better but would make a terminal app much harder to start.
 
+If none of these works on a machine, nothing is run unless that is explicitly allowed. The first pilot showed that this happens on hosted machines, and a warning alone is easy to miss.
+
+CI tests the Linux layers. The `sandbox-exec` tests run locally on a Mac, because no hosted macOS runner ever picked the job up.
+
 ## Serving
 
 llama.cpp with `--cache-ram 0`. By default the server keeps finished prompts in RAM and its memory grows with every request.
