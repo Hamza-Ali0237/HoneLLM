@@ -1,0 +1,3 @@
+Write a Python function that solves the task below. Reply with one Python code block that contains the complete function and any imports it needs. Do not add explanations, examples or tests.
+
+{task}
