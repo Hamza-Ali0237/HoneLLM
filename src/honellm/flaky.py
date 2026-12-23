@@ -2,8 +2,9 @@
 
 python -m honellm.flaky --raw <raw> --data <data> --out flaky.json [--apply]    resumable
 
-Every problem's stored solution is run against its own asserts RUNS times with the real clock and once
-at each of CLOCKS, always in a new process with a new hash seed, a new random state and new addresses.
+Every problem's stored solution is run against its own asserts RUNS times, always in a new process with
+a new hash seed, a new random state and new addresses. If the solution or the asserts contain "time" or
+"date" anywhere, it is also run once at each of CLOCKS. Without these words a program cannot read the clock.
 A problem is flagged if any of these holds, and nothing else counts, least of all how a model did on it:
 
 1. the outcome of any assert differs between the runs with the real clock
@@ -83,7 +84,8 @@ def outcome(code, tests, seconds, memory):
 def check(job):
     """job: id, group, code, tests, seconds, memory"""
     real = [outcome(job["code"], job["tests"], job["seconds"], job["memory"]) for _ in range(RUNS)]
-    moved = [outcome(at(job["code"], c), job["tests"], job["seconds"], job["memory"]) for c in CLOCKS]
+    clocks = CLOCKS if any(w in x for x in (job["code"], *job["tests"]) for w in ("time", "date")) else ()
+    moved = [outcome(at(job["code"], c), job["tests"], job["seconds"], job["memory"]) for c in clocks]
     reasons = [f"asserts use: {x}" for x in chance_in(job["tests"])]
     if any(o != real[0] for o in real):
         reasons.append("differs between runs")
