@@ -3,6 +3,7 @@
 A safety measure for a research demo, not a security boundary. See docs/SANDBOX.md.
 """
 
+import ctypes
 import json
 import logging
 import os
@@ -134,10 +135,22 @@ def _limits(seconds, memory):
     return apply
 
 
+@lru_cache
+def _libproc():
+    return ctypes.CDLL("/usr/lib/libproc.dylib")
+
+
 def _group_memory(pgid):
-    out = subprocess.run(["/bin/ps", "-A", "-o", "pgid=,rss="], capture_output=True, text=True).stdout
-    rows = (line.split() for line in out.splitlines())
-    return sum(int(r[1]) for r in rows if len(r) == 2 and int(r[0]) == pgid) * 1024
+    """Resident bytes of a process group on macOS. Reading it this way costs far less than `ps`."""
+    pids = (ctypes.c_int * 256)()
+    by_group, task_info = 2, 4  # PROC_PGRP_ONLY and PROC_PIDTASKINFO in libproc.h
+    n = _libproc().proc_listpids(by_group, pgid, pids, ctypes.sizeof(pids)) // ctypes.sizeof(ctypes.c_int)
+    total = 0
+    for pid in pids[:n]:
+        info = (ctypes.c_uint64 * 12)()  # struct proc_taskinfo, resident size comes second
+        if pid and _libproc().proc_pidinfo(pid, task_info, 0, info, ctypes.sizeof(info)) > 0:
+            total += info[1]
+    return total
 
 
 def _kill(pgid):
@@ -196,7 +209,7 @@ def run(code, tests, timeout=5.0, memory_mb=512, packages=(), layer=None):
             elif MAC and _group_memory(p.pid) > memory_mb * MB:
                 reason = "memory limit"
             else:
-                time.sleep(0.02)
+                time.sleep(0.01)
         _kill(p.pid)  # also any stragglers left in the group
         p.wait()
         for t in readers:

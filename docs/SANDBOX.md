@@ -40,7 +40,7 @@ The exit code is never trusted. The tests and a random token made for that run g
 ## Limits that stay open
 
 - **Code that sets out to cheat can.** The answer and its tests share one Python process, so an answer that inspects the interpreter can find the token or the tests, and one that returns an object equal to everything passes `==`. This design stops accidents, not a deliberate cheat.
-- macOS does not enforce a memory limit on a process, so the group's memory is polled. It can pass the limit for a few tens of milliseconds.
+- macOS does not enforce a memory limit on a process, so the group's memory is polled. It can pass the limit for about 10 milliseconds before the run is killed.
 - On macOS, files outside the home folder, `/Volumes` and the temporary folders can still be read, for example `/etc` and `/Applications`.
 - Apple marks `sandbox-exec` as deprecated. A later macOS may remove it, and the fallback is then "no layer".
 - `unshare` leaves files unprotected.
