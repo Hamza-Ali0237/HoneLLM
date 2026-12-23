@@ -1,0 +1,58 @@
+# Decisions
+
+Why the project works the way it does.
+
+## Base model: Qwen3-1.7B
+
+Pinned to revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, thinking mode off, Apache 2.0.
+
+- Published coding scores leave a visible gap to a code model of similar size, and that gap is what the project measures.
+- Training memory, GGUF conversion and local serving of this model are already known to work on small hardware.
+
+**Cost.** It is a 2025 model, and newer small models score higher on the same benchmarks: the Granite 4.0 1B and Granite 4.1 3B cards already report HumanEval+ scores at or above the code reference. With one of those there would be little gap left to close. Anyone who only wants the best small coding model should start from one of them.
+
+## Reference: Qwen2.5-Coder-1.5B-Instruct
+
+Same family, close in size, Apache 2.0. It is a yardstick, not a competitor: it was pretrained on far more code. The 3B version has a research-only licence and is not used.
+
+## Only the base model's own passing code is used for training
+
+The base model writes several answers per problem, the answers are run against the problem's asserts, and only passing ones are kept. No solution written by any other model is trained on, including the solutions that ship with the problem set. That keeps the claim simple: the model learns from its own verified work.
+
+**Cost.** Problems the model never solves contribute nothing, so the gain is probably smaller than it would be with a stronger teacher.
+
+The problems and asserts themselves were written by larger Qwen models (see [DATA.md](DATA.md)). The solutions stored with them are run for two checks only: that the asserts can be passed at all, and that the problem is not a benchmark problem in other words.
+
+## Problems and asserts: OpenCodeInstruct, generic part
+
+CC BY 4.0, function-level Python with ten asserts per problem, and a documented method. The `algorithmic` part is left out because it was seeded from contest sites with unclear terms. MBPP's own train split is not used at all, because MBPP+ mixes tasks from every MBPP split.
+
+## Test sets
+
+- **Primary:** HumanEval+ and MBPP+ pooled, 542 problems. Each alone is too small to detect a realistic gain.
+- **Validation:** 200 problems held out of the training pool, used for every choice.
+- **Invented:** 60 problems written for this project. The only set certain to be unseen, and too small to decide anything.
+
+## What counts as a win
+
+At least 3 points with the whole 95 percent interval above 0. A tie or a loss is reported the same way a win would be.
+
+## The repair loop sees only visible examples
+
+If the loop saw the hidden tests, part of its gain would be the tests leaking. It gets the examples a user would see in the prompt, and nothing else. "Three chances to fix it" means one first answer and up to three repairs.
+
+## Tests in the app
+
+The user can supply example tests, and these drive the loop. Without any, the code is run once and the result is marked "not verified". Tests written by the model are labelled "self-written, unverified", because a small model often writes wrong tests.
+
+## Sandbox
+
+Model-written code runs with resource limits plus `sandbox-exec` on macOS and `bwrap` or `unshare` on Linux. This is a safety measure for a research demo and not a security boundary. A container would isolate better but would make a terminal app much harder to start.
+
+## Serving
+
+llama.cpp with `--cache-ram 0`. By default the server keeps finished prompts in RAM and its memory grows with every request.
+
+## Code licence: MIT
+
+Short, permissive and compatible with the licences of the models and data used.
