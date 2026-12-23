@@ -171,12 +171,6 @@ def run(code, tests, timeout=5.0, memory_mb=512, packages=(), layer=None):
     # Linux only: fork is refused by the profile on macOS, and root is exempt from this limit
     job = {"token": token, "code": code, "tests": list(tests), "packages": packages}
     job["no_new_processes"] = not MAC
-        "token": token,
-        "code": code,
-        "tests": list(tests),
-        "packages": packages,
-        "no_new_processes": not MAC,
-    }
     start = time.monotonic()
     out, report, reason = [], [], None
     try:
