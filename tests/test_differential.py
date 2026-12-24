@@ -1,6 +1,7 @@
 import pytest
 
-from honellm.differential import compare, inputs
+from honellm.differential import check_all, compare, inputs
+from honellm.problems import Problem, read_jsonl
 
 ADD = "def f(a, b): return a + b"
 
@@ -55,3 +56,12 @@ def test_inputs_are_fixed_and_change_only_the_arguments():
     for wanted in ("''", "'AB'", "'ba'", "[]", "[-2, 1]", "[2, -2]", "[1, 2]", "k=False"):
         assert any(wanted in x for x in found), wanted
     assert not any("7" in x and "'ab'," in x and "[1, -2]" in x for x in found)
+
+
+def test_results_are_kept(tmp_path):
+    p = Problem(id="p", text="", entry="f", visible=[], tests=["assert f(1, 2) == 3"])
+    rows = [{"id": "p", "answer": f"```python\n{code}\n```"} for code in (ADD, "def f(a, b): return 3")]
+    found = check_all(rows, [p], {"p": ADD}, tmp_path / "cache", 2)
+    assert [x["status"] for x in found] == ["agrees", "differs"]
+    assert check_all(rows, [p], {"p": "not used again"}, tmp_path / "cache", 2) == found
+    assert len(read_jsonl(tmp_path / "cache")) == 2

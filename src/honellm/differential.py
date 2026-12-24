@@ -36,7 +36,7 @@ import json
 import random
 import string
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy
@@ -212,18 +212,20 @@ def compare(problem_id, tests, entry, solution, answer):
     return {"status": status, "inputs": len(todo), "used": used, "differing": len(bad), "example": bad[:1]}
 
 
+def _one(job):
+    row, p, solution = job
+    return {"id": p.id, "answer": row["answer"],
+            **compare(p.id, p.tests, p.entry, solution, extract_code(row["answer"]))}  # fmt: skip
+
+
 def check_all(rows, problems, solutions, cache, workers=5):
     problems = {p.id: p for p in problems}
     done = {(r["id"], r["answer"]): r for r in read_cache(cache)}
 
-    def one(row):
-        p = problems[row["id"]]
-        found = compare(p.id, p.tests, p.entry, solutions[p.id], extract_code(row["answer"]))
-        return {"id": p.id, "answer": row["answer"], **found}
-
-    todo = [r for r in rows if (r["id"], r["answer"]) not in done]
-    with ThreadPoolExecutor(workers) as pool, open(cache, "a") as f:
-        for n, r in enumerate(pool.map(one, todo), 1):
+    todo = [(r, problems[r["id"]], solutions[r["id"]]) for r in rows if (r["id"], r["answer"]) not in done]
+    # building the inputs takes processor time too, so threads would wait for each other
+    with ProcessPoolExecutor(workers) as pool, open(cache, "a") as f:
+        for n, r in enumerate(pool.map(_one, todo), 1):
             done[r["id"], r["answer"]] = r
             f.write(json.dumps(r) + "\n")
             f.flush()

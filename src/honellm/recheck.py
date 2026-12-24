@@ -94,7 +94,8 @@ def recheck(rows, problems, groups, cache, workers=5):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--train", required=True)
-    ap.add_argument("--summary", help="counts of the selection, copied into the manifest")
+    ap.add_argument("--summary", nargs="*", default=[], metavar="NAME=FILE",
+                    help="counts of earlier steps, copied into the manifest")  # fmt: skip
     ap.add_argument("--data", required=True, help="folder with pool.jsonl and validation.jsonl")
     ap.add_argument("--raw", required=True)
     ap.add_argument("--out", required=True)
@@ -113,7 +114,7 @@ def main():
     per = Counter(r["id"] for r in kept)
     learn = sum(not r["always solved"] for r in kept)
     manifest = {
-        "selection": json.loads(Path(args.summary).read_text()) if args.summary else None,
+        **{name: json.loads(Path(f).read_text()) for name, f in (s.split("=", 1) for s in args.summary)},
         "second check": counts,
         "final": {
             "examples": len(kept), "problems": len(per),
