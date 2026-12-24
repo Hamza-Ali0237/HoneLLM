@@ -132,3 +132,11 @@ The f16 file runs in the same program with the same prompts and stays close to f
 **Choice.** The rule was fixed before the probe: take the smallest file whose share of same code is within 10 points of the f16 file, run it on all 200 and apply the same threshold. Only f16 qualified. It passed 144 of 200, a difference of -1.0 points (95% interval -2.5 to 0.0), with the same code on 195 and the same verdict on 198. **The app serves the f16 file.** The cost is speed: 5.6 tokens per second, a median of 18.5 seconds per answer and 95 seconds for the slowest.
 
 Q8_0 missed the rule by 3 answers and was not run on all 200, so nothing is claimed about it there. No test problem was used. All numbers are in `results/quantized_files.json`.
+
+## Corrections to the entries above
+
+The entries themselves are left as they were written.
+
+**25 December 2026, gate interval.** Entries 1 and 2 give the 95% interval of E minus A on validation as -9.5 to +3.0. The saved result file, `results/validation/E_vs_A.json`, says -10.0 to +2.5. The saved file counts. The difference is still -3.5 points, and the verdict is unchanged: the gate failed.
+
+**25 December 2026, "by hand".** Where the plan's rule in entry 3 says "by hand", the 50 answers were read one by one in the work sessions, not by me.
