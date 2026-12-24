@@ -30,11 +30,12 @@ def source(model, weights=None):
 
 
 class VLLM:
-    def __init__(self, model="base", weights=None):
+    def __init__(self, model="base", weights=None, max_tokens=MAX_NEW_TOKENS):
         from vllm import LLM
 
         name, revision = source(model, weights)
 
+        self.max_tokens = max_tokens
         # float16: the T4 has no native bfloat16
         self.llm = LLM(name, revision=revision, tokenizer_revision=revision, dtype="float16", seed=SEED,
                        max_model_len=4096, gpu_memory_utilization=0.9)  # fmt: skip
@@ -43,7 +44,7 @@ class VLLM:
         from vllm import SamplingParams
 
         how = [SAMPLING | {"n": n, "seed": s} for s in seeds] if seeds else [GREEDY] * len(chats)
-        params = [SamplingParams(max_tokens=MAX_NEW_TOKENS, **h) for h in how]
+        params = [SamplingParams(max_tokens=self.max_tokens, **h) for h in how]
         outs = self.llm.chat(chats, params, chat_template_kwargs={"enable_thinking": False})
         return [[(c.text, len(c.token_ids), c.finish_reason) for c in o.outputs] for o in outs]
 

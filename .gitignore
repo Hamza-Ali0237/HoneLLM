@@ -10,18 +10,20 @@ dist/
 .pytest_cache/
 .ruff_cache/
 
-# Data, weights and results stay outside the repository
+# Data, weights and raw outputs stay outside the repository
 *.parquet
 *.jsonl
 *.safetensors
 *.gguf
 *.pt
 *.bin
-/results/
 /outputs/
 /provenance.json
 
 # The invented problems are small and ours
 !data/invented.jsonl
+
+# One verdict per problem, without the answers
+!results/**/verdicts.jsonl
 
 .DS_Store

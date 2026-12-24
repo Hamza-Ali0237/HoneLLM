@@ -58,13 +58,18 @@ def answer(problems, backend, path, kind="first", before=(), workers=4):
         else:
             chats = [ask(p) for p in todo]
         seeds = [SEED * 1_000_000 + 100 * place[p.id] + attempt for p in todo] if kind == "retry" else None
+        start = time.monotonic()
         outs = [o[0] for o in backend(chats, 1, seeds)]
+        seconds = round(time.monotonic() - start, 1)
         jobs = [(p, attempt, o) for p, o in zip(todo, outs, strict=True)]
         with ThreadPoolExecutor(workers) as pool, open(path, "a") as f:
             for row in pool.map(judge, jobs):
                 history[row["id"]].append(row)
                 f.write(json.dumps(row) + "\n")
-        print(f"{kind}: attempt {attempt}, {len(todo)} answers", flush=True)
+        with open(Path(path).with_name("rounds.jsonl"), "a") as f:
+            f.write(json.dumps({"kind": kind, "attempt": attempt, "answers": len(todo),
+                                "tokens": sum(o[1] for o in outs), "seconds": seconds}) + "\n")  # fmt: skip
+        print(f"{kind}: attempt {attempt}, {len(todo)} answers in {seconds} s", flush=True)
     return history
 
 
