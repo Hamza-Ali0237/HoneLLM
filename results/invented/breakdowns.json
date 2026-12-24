@@ -1,0 +1,282 @@
+{
+  "note": "Exploratory. Not planned as tests of anything, no verdicts, no correction.",
+  "by part": {
+    "visible examples": {
+      "A": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "B": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "B0": {
+        "passed": 15,
+        "n": 60,
+        "pass@1": 0.25,
+        "ci95": [
+          0.15776522471268753,
+          0.3723207018044261
+        ]
+      },
+      "C": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "D": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "D0": {
+        "passed": 18,
+        "n": 60,
+        "pass@1": 0.3,
+        "ci95": [
+          0.1989816607185344,
+          0.4250870804951564
+        ]
+      },
+      "E": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "F": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    },
+    "invented": {
+      "A": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "B": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "B0": {
+        "passed": 15,
+        "n": 60,
+        "pass@1": 0.25,
+        "ci95": [
+          0.15776522471268753,
+          0.3723207018044261
+        ]
+      },
+      "C": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "D": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "D0": {
+        "passed": 18,
+        "n": 60,
+        "pass@1": 0.3,
+        "ci95": [
+          0.1989816607185344,
+          0.4250870804951564
+        ]
+      },
+      "E": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      },
+      "F": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    }
+  },
+  "first answers that fail a visible example and pass the full tests": {
+    "A": [],
+    "C": [],
+    "E": []
+  },
+  "loop": {
+    "B": {
+      "problems that entered the loop": 43,
+      "of those, final answer passes all visible examples": 0,
+      "of those, final answer passes the full tests": 0,
+      "fixed on repair": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "exception in an example": {
+          "same code again": 13,
+          "still fails": 4
+        },
+        "timeout": {
+          "same code again": 10,
+          "still fails": 1
+        },
+        "wrong value": {
+          "same code again": 86,
+          "still fails": 15
+        }
+      }
+    },
+    "D": {
+      "problems that entered the loop": 43,
+      "of those, final answer passes all visible examples": 0,
+      "of those, final answer passes the full tests": 0,
+      "fixed on repair": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "exception in an example": {
+          "same code again": 4,
+          "still fails": 5
+        },
+        "timeout": {
+          "same code again": 11,
+          "still fails": 3
+        },
+        "wrong value": {
+          "same code again": 90,
+          "still fails": 16
+        }
+      }
+    },
+    "F": {
+      "problems that entered the loop": 43,
+      "of those, final answer passes all visible examples": 0,
+      "of those, final answer passes the full tests": 0,
+      "fixed on repair": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "exception in an example": {
+          "same code again": 11,
+          "still fails": 1
+        },
+        "timeout": {
+          "same code again": 3,
+          "still fails": 1
+        },
+        "wrong value": {
+          "same code again": 106,
+          "still fails": 7
+        }
+      }
+    }
+  },
+  "retries": {
+    "B0": {
+      "fixed on retry": {
+        "2": 1
+      }
+    },
+    "D0": {
+      "fixed on retry": {
+        "2": 4
+      }
+    }
+  },
+  "first answers of base and fine-tune": {
+    "same text": 26,
+    "same code": 26,
+    "n": 60
+  },
+  "only one of two conditions passes": {
+    "C and A": {
+      "only C": [],
+      "only A": []
+    },
+    "B and A": {
+      "only B": [],
+      "only A": []
+    },
+    "D and C": {
+      "only D": [],
+      "only C": []
+    },
+    "D and B": {
+      "only D": [],
+      "only B": []
+    }
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "06e32b320e59a5af47a07bfb18eae1a002130a3f",
+    "code_modified": true
+  }
+}

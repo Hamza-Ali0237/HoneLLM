@@ -61,11 +61,22 @@ def gap_closed(a, c, e, groups):
     """(C - A) / (E - A), only if the reference is clearly ahead of the base."""
     gap = compare(e, a, groups)
     if gap["difference"] < GAP or gap["ci95"][0] <= 0:
-        return {"reported": False, "statement": "there was no clear gap to close"}
+        return {"kind": "exploratory", "reported": False, "statement": "there was no clear gap to close"}
     means = bootstrap_means([a, c, e], groups)
     share = (means[:, 1] - means[:, 0]) / (means[:, 2] - means[:, 0])
-    return {"reported": True, "share": (sum(c) - sum(a)) / (sum(e) - sum(a)),
+    return {"kind": "exploratory", "reported": True, "share": (sum(c) - sum(a)) / (sum(e) - sum(a)),
             "ci95": [float(x) for x in np.percentile(share, [2.5, 97.5])]}  # fmt: skip
+
+
+def reading(r):
+    """What the interval shows, in words. The verdict comes from the plan's rule alone."""
+    (low, high), points = r["ci95"], abs(100 * r["difference"])
+    if low <= 0 <= high:
+        return "no measurable difference, the interval includes 0"
+    side = "gain" if low > 0 else "loss"
+    if side == "gain" and r["difference"] < MARGIN:
+        return f"a measurable gain of {points:.1f} points, below the pre-registered bar of 3"
+    return f"a measurable {side} of {points:.1f} points"
 
 
 def kind_of(told):
@@ -76,7 +87,7 @@ def kind_of(told):
         return "timeout"
     if "\nError: " in told and "Your function returned" not in told:
         return "exception in an example"
-    return "wrong value" if "Your function returned" in told else "other"
+    return "wrong value" if "Your function returned" in told else "failed example without a value shown"
 
 
 def loop_details(problems, history, first, last):
@@ -117,6 +128,9 @@ def breakdowns(problems, runs, passed):
         "note": "Exploratory. Not planned as tests of anything, no verdicts, no correction.",
         "by part": {k: {c: rate(sum(v[i] for i in part), len(part)) for c, v in passed.items()}
                     for k, part in parts.items() if part},
+        "first answers that fail a visible example and pass the full tests": {
+            c: [i for i in ids if passed[c][i] and runs[CONDITIONS[c][0]]["first"][i][0].get("ok") is False]
+            for c in ("A", "C", "E")},
         "loop": {c: loop_details(problems, runs[CONDITIONS[c][0]][CONDITIONS[c][1]],
                                  passed[CONDITIONS_FIRST[c]], passed[c])
                  for c in ("B", "D", "F")},
@@ -165,7 +179,10 @@ def report(problems, dirs, out, about):
         r = {"a_condition": x, "b_condition": y, "kind": "secondary", **r}
         if (x, y) in adjusted:
             r |= {"kind": "primary", "mcnemar_p_holm": adjusted[x, y]}
-        save_json(out / f"{x}_vs_{y}.json", {**r, "smallest win": MARGIN, **about})
+        save_json(
+            out / f"{x}_vs_{y}.json",
+            {**r, "smallest win": MARGIN, "what the interval shows": reading(r), **about},
+        )
     save_json(out / "gap_closed.json", gap_closed(values["A"], values["C"], values["E"], groups))
     save_json(out / "breakdowns.json", breakdowns(problems, runs, passed))
     return passed, found, adjusted

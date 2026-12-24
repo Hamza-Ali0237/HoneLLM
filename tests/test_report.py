@@ -8,7 +8,7 @@ from test_evaluate import BAD, GOOD, HALF, OVERFIT, Model, problem
 from honellm import retention
 from honellm.evaluate import evaluate
 from honellm.problems import read_jsonl
-from honellm.report import gap_closed, kind_of, report
+from honellm.report import gap_closed, kind_of, reading, report
 from honellm.rescore import rescore
 
 
@@ -52,6 +52,15 @@ def test_gap_and_feedback_kinds():
     assert got["reported"] and got["share"] == 0.5
     assert kind_of("This example fails:\nassert f(1)\nError: KeyError: 1") == "exception in an example"
     assert kind_of("This example fails:\nassert f(1) == 2\nYour function returned: 3") == "wrong value"
+
+
+def test_reading_of_an_interval():
+    assert reading({"difference": 0.022, "ci95": [0.011, 0.035]}).endswith(
+        "below the pre-registered bar of 3"
+    )
+    assert reading({"difference": 0.05, "ci95": [0.01, 0.09]}) == "a measurable gain of 5.0 points"
+    assert reading({"difference": -0.05, "ci95": [-0.09, -0.01]}) == "a measurable loss of 5.0 points"
+    assert reading({"difference": 0.05, "ci95": [0.0, 0.1]}).startswith("no measurable difference")
 
 
 def test_retention(tmp_path, monkeypatch):

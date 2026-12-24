@@ -1,0 +1,245 @@
+{
+  "note": "Exploratory. Not planned as tests of anything, no verdicts, no correction.",
+  "by part": {
+    "visible examples": {
+      "A": {
+        "passed": 145,
+        "n": 200,
+        "pass@1": 0.725,
+        "ci95": [
+          0.6593166058798846,
+          0.7822029971190819
+        ]
+      },
+      "B": {
+        "passed": 154,
+        "n": 200,
+        "pass@1": 0.77,
+        "ci95": [
+          0.7069169558159164,
+          0.8229065677828437
+        ]
+      },
+      "B0": {
+        "passed": 150,
+        "n": 200,
+        "pass@1": 0.75,
+        "ci95": [
+          0.6856590163422495,
+          0.8049183203232689
+        ]
+      },
+      "C": {
+        "passed": 146,
+        "n": 200,
+        "pass@1": 0.73,
+        "ci95": [
+          0.6645656474709799,
+          0.786765502261297
+        ]
+      },
+      "D": {
+        "passed": 154,
+        "n": 200,
+        "pass@1": 0.77,
+        "ci95": [
+          0.7069169558159164,
+          0.8229065677828437
+        ]
+      },
+      "D0": {
+        "passed": 150,
+        "n": 200,
+        "pass@1": 0.75,
+        "ci95": [
+          0.6856590163422495,
+          0.8049183203232689
+        ]
+      },
+      "E": {
+        "passed": 138,
+        "n": 200,
+        "pass@1": 0.69,
+        "ci95": [
+          0.6228282237882907,
+          0.7500105520775033
+        ]
+      },
+      "F": {
+        "passed": 140,
+        "n": 200,
+        "pass@1": 0.7,
+        "ci95": [
+          0.6332093157249852,
+          0.7592525536074295
+        ]
+      }
+    }
+  },
+  "first answers that fail a visible example and pass the full tests": {
+    "A": [],
+    "C": [],
+    "E": []
+  },
+  "loop": {
+    "B": {
+      "problems that entered the loop": 45,
+      "of those, final answer passes all visible examples": 10,
+      "of those, final answer passes the full tests": 9,
+      "fixed on repair": {
+        "1": 8,
+        "2": 1,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "error before any example": {
+          "same code again": 3
+        },
+        "exception in an example": {
+          "all examples pass": 2,
+          "same code again": 18,
+          "still fails": 8
+        },
+        "wrong value": {
+          "all examples pass": 8,
+          "same code again": 62,
+          "still fails": 15
+        }
+      }
+    },
+    "D": {
+      "problems that entered the loop": 45,
+      "of those, final answer passes all visible examples": 9,
+      "of those, final answer passes the full tests": 8,
+      "fixed on repair": {
+        "1": 7,
+        "2": 1,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "error before any example": {
+          "same code again": 3
+        },
+        "exception in an example": {
+          "same code again": 20,
+          "still fails": 7
+        },
+        "wrong value": {
+          "all examples pass": 9,
+          "same code again": 71,
+          "still fails": 9
+        }
+      }
+    },
+    "F": {
+      "problems that entered the loop": 42,
+      "of those, final answer passes all visible examples": 4,
+      "of those, final answer passes the full tests": 2,
+      "fixed on repair": {
+        "1": 2,
+        "2": 0,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "error before any example": {
+          "same code again": 3
+        },
+        "exception in an example": {
+          "all examples pass": 3,
+          "same code again": 10,
+          "still fails": 2
+        },
+        "timeout": {
+          "same code again": 3
+        },
+        "wrong value": {
+          "all examples pass": 1,
+          "same code again": 91,
+          "still fails": 5
+        }
+      }
+    }
+  },
+  "retries": {
+    "B0": {
+      "fixed on retry": {
+        "1": 1,
+        "3": 4
+      }
+    },
+    "D0": {
+      "fixed on retry": {
+        "2": 3,
+        "3": 1
+      }
+    }
+  },
+  "first answers of base and fine-tune": {
+    "same text": 150,
+    "same code": 151,
+    "n": 200
+  },
+  "only one of two conditions passes": {
+    "C and A": {
+      "only C": [
+        "2d6422e1142197d1e98d5eff9bdb6363",
+        "d9ab46f6350095fc501580a2cb443fad"
+      ],
+      "only A": [
+        "abaabed8d5521229a646a27d4bc58680"
+      ]
+    },
+    "B and A": {
+      "only B": [
+        "931e5a7e632bece801c6ae4fe93dbb49",
+        "d9ab46f6350095fc501580a2cb443fad",
+        "e3b054694357c7af1399872015c18444",
+        "bdfe1f04437ca1c1a2cb4ec75f2de05c",
+        "03f1f9ec76e65e2bdf864132b6735219",
+        "a28aa14f63e0a533f39c7a2709d09b3e",
+        "fcbe6a7def8de462af704dfb6c172f18",
+        "9b35c1db64e8a277d0be125e13ce45cb",
+        "f6e73dc533529ed5a2df83506ef5406b"
+      ],
+      "only A": []
+    },
+    "D and C": {
+      "only D": [
+        "931e5a7e632bece801c6ae4fe93dbb49",
+        "bdfe1f04437ca1c1a2cb4ec75f2de05c",
+        "03f1f9ec76e65e2bdf864132b6735219",
+        "a28aa14f63e0a533f39c7a2709d09b3e",
+        "fcbe6a7def8de462af704dfb6c172f18",
+        "9b35c1db64e8a277d0be125e13ce45cb",
+        "f6e73dc533529ed5a2df83506ef5406b",
+        "a0bce12854e7651854fcdb6ba199c0b2"
+      ],
+      "only C": []
+    },
+    "D and B": {
+      "only D": [
+        "2d6422e1142197d1e98d5eff9bdb6363",
+        "a0bce12854e7651854fcdb6ba199c0b2"
+      ],
+      "only B": [
+        "abaabed8d5521229a646a27d4bc58680",
+        "e3b054694357c7af1399872015c18444"
+      ]
+    }
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "06e32b320e59a5af47a07bfb18eae1a002130a3f",
+    "code_modified": true
+  }
+}

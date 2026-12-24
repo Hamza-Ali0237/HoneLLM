@@ -1,0 +1,94 @@
+{
+  "condition": "A",
+  "model": "base",
+  "answers from": "first",
+  "weights": [
+    "Qwen/Qwen3-1.7B",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  ],
+  "passed": 291,
+  "n": 541,
+  "pass@1": 0.5378927911275416,
+  "ci95": [
+    0.4957615879125331,
+    0.5794896605592404
+  ],
+  "answers": 541,
+  "tokens": 32247,
+  "hit the token cap": 0,
+  "all visible examples passed": 326,
+  "passes by attempt": {
+    "0": 291
+  },
+  "status": {
+    "passed": 291,
+    "failed": 247,
+    "timeout": 1,
+    "error": 2
+  },
+  "tokens per problem": 59.6,
+  "seconds per problem in batches": 0.086,
+  "isolation while scoring": {
+    "none": 1056
+  },
+  "evaluated with": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "6b2234763cbac3ffce4b3173c4eb4049d15f71e8",
+    "code_modified": false
+  },
+  "problems": {
+    "file": "primary.jsonl",
+    "sha256": "bf07a32f49f6a49a057c2b2ae65982ee237c2f693af01dfaec58a57be9407ec9",
+    "n": 541
+  },
+  "second scoring": {
+    "different answers run again": {
+      "visible": 1385,
+      "full": 1167
+    },
+    "layers": {
+      "sandbox-exec": 2552
+    },
+    "verdicts that differ": [
+      {
+        "tests": "full",
+        "id": "MBPP/392",
+        "code": "9c69c3da3e3d512e7791195df1c05f7e89ddb45feaf69db7c1cc6b2758855717",
+        "passed": false,
+        "status": "timeout",
+        "seconds": 60.008,
+        "layer": "sandbox-exec",
+        "first machine": [
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  "frozen inputs": {
+    "sha256": "5df3fc3f9f0562577aaf7c978dad235f41a2cbe315496cd879cdab61ceab37a7",
+    "adapter": {
+      "run": 2,
+      "epoch": 2,
+      "sha256": {
+        "adapter_config.json": "9f4b894e9e96ab85ba15e33fbcff49e8de87799dfa7d1911be2d8adaf6f93c3e",
+        "adapter_model.safetensors": "23dceaf756d3dad9b7ae20345ef13428a6eba1518900fac18d3410e6b24e64a6"
+      },
+      "trained on": "6f5c5c3de7c25aa285a5467b40bfb2293ec60bc224be45a62f462eaba638ea42",
+      "examples": 4610
+    }
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "06e32b320e59a5af47a07bfb18eae1a002130a3f",
+    "code_modified": true
+  }
+}
