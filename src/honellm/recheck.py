@@ -17,7 +17,7 @@ import numpy
 
 from honellm import overlap, sandbox
 from honellm.data import INVENTED_GRAM, as_items, benchmark_items, sha256
-from honellm.problems import ROOT, load, load_invented, read_jsonl, write_jsonl
+from honellm.problems import ROOT, load, load_invented, read_cache, read_jsonl, write_jsonl
 from honellm.prompts import extract_code
 from honellm.results import provenance
 
@@ -56,7 +56,7 @@ def recheck(rows, problems, groups, cache, workers=5):
         for i, found in zip(ids, overlap.nearest(texts, items), strict=True):
             near[i] += found
     cache = Path(cache)
-    done = {(r["id"], r["answer"]): r for r in read_jsonl(cache)} if cache.exists() else {}
+    done = {(r["id"], r["answer"]): r for r in read_cache(cache)}
 
     def check(row):
         p, code = problems[row["id"]], extract_code(row["answer"])

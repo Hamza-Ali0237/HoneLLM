@@ -11,7 +11,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from honellm.problems import load, read_jsonl
+from honellm.problems import load, read_cache
 from honellm.prompts import MAX_NEW_TOKENS, solve_message
 
 MODELS = {
@@ -102,7 +102,7 @@ def generate(problems, out, n, backend, chunk=500, first=0, part=(0, 1)):
     part: (k, m) takes every m-th problem from the k-th on, for several GPUs.
     """
     out = Path(out)
-    have = Counter(r["id"] for r in read_jsonl(out)) if out.exists() else Counter()
+    have = Counter(r["id"] for r in read_cache(out))
     # the seed belongs to the problem's place in the file, so resuming does not change it
     seeded = [(p, SEED * 1_000_000 + 100 * i + first) for i, p in enumerate(problems)]
     todo = [(p, s) for p, s in seeded[part[0] :: part[1]] if have[p.id] < n]

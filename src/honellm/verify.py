@@ -11,7 +11,7 @@ from pathlib import Path
 
 from honellm import sandbox
 from honellm.metrics import wilson
-from honellm.problems import load, read_jsonl
+from honellm.problems import load, read_cache, read_jsonl
 from honellm.prompts import extract_code
 
 
@@ -25,7 +25,7 @@ def check(problem, sample):
 
 def verify(problems, samples, out, workers=4):
     problems, out = {p.id: p for p in problems}, Path(out)
-    done = {(r["id"], r["sample"]) for r in read_jsonl(out)} if out.exists() else set()
+    done = {(r["id"], r["sample"]) for r in read_cache(out)}
     todo = [s for s in samples if (s["id"], s["sample"]) not in done]
     out.parent.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(workers) as pool, open(out, "a") as f:

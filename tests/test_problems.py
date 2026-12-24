@@ -12,6 +12,7 @@ from honellm.problems import (
     examples,
     keep_correct_examples,
     load_invented,
+    read_cache,
 )
 
 INVENTED_SET = load_invented()
@@ -73,3 +74,11 @@ def test_invented_problem(problem):
     assert r.passed, r
     for wrong in problem.extra["wrong"]:
         assert not sandbox.run(wrong, problem.tests, timeout=2).passed, wrong
+
+
+def test_a_line_cut_off_by_a_power_loss_is_removed(tmp_path):
+    f = tmp_path / "x.jsonl"
+    assert read_cache(f) == []
+    f.write_text('{"id": 1}\n{"id": 2}\n{"id": 3, "te')
+    assert read_cache(f) == [{"id": 1}, {"id": 2}]
+    assert f.read_text() == '{"id": 1}\n{"id": 2}\n'

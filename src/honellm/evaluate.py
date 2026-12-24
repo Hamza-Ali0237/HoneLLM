@@ -21,7 +21,7 @@ from honellm import sandbox
 from honellm.data import sha256
 from honellm.generate import BACKENDS, GREEDY, MODELS, SAMPLING, SEED, ask
 from honellm.metrics import wilson
-from honellm.problems import load, read_jsonl, time_limit
+from honellm.problems import load, read_cache, time_limit
 from honellm.prompts import MAX_REPAIRS, extract_code, feedback, repair_messages
 from honellm.results import save_json
 
@@ -30,14 +30,10 @@ PACKAGES = [Path(numpy.__file__).parent.parent]
 LOOPS = ("feedback", "retry")
 
 
-def old_rows(path):
-    return read_jsonl(path) if Path(path).exists() else []
-
-
 def answer(problems, backend, path, kind="first", before=(), workers=4):
     """Rows of all attempts of one kind, appended to `path` round by round. before: first answers."""
     history = defaultdict(list)
-    for r in [*before, *old_rows(path)]:
+    for r in [*before, *read_cache(path)]:
         history[r["id"]].append(r)
     place = {p.id: i for i, p in enumerate(problems)}
 
@@ -83,7 +79,7 @@ def score(problems, texts, path, workers=4):
     def key(p):
         return p.id, hashlib.sha256(extract_code(texts[p.id]).encode()).hexdigest()
 
-    done = {(r["id"], r["code"]): r for r in old_rows(path)}
+    done = {(r["id"], r["code"]): r for r in read_cache(path)}
 
     def check(p):
         code = p.program(extract_code(texts[p.id]))

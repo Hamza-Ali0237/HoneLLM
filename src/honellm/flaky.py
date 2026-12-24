@@ -29,7 +29,7 @@ import numpy
 
 from honellm import sandbox
 from honellm.data import MANIFEST, candidates, sha256
-from honellm.problems import dump, load, load_invented, load_primary, read_jsonl, time_limit
+from honellm.problems import dump, load, load_invented, load_primary, read_cache, time_limit
 
 RUNS = 5
 CLOCKS = "2019-02-28 23:59:58", "2024-02-29 12:00:00", "2031-12-31 08:30:00"
@@ -116,7 +116,7 @@ def jobs(raw, data):
 
 def find(todo, cache, workers):
     cache = Path(cache)
-    done = {r["id"]: r for r in read_jsonl(cache)} if cache.exists() else {}
+    done = {r["id"]: r for r in read_cache(cache)}
     left = [j for j in todo if j["id"] not in done]
     with ThreadPoolExecutor(workers) as pool, open(cache, "a") as f:
         for n, r in enumerate(pool.map(check, left), 1):
