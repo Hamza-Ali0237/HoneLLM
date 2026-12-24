@@ -216,6 +216,15 @@ def test_small_windows(size, small):
     drive([GOOD], steps, size=size)
 
 
+def test_long_lines_keep_their_indent():
+    line = ui.Content("  1      return first_long_name + second_long_name")
+    assert ui.hang(line, 34, 10).plain.splitlines() == [
+        "  1      return first_long_name +",
+        "          second_long_name",
+    ]
+    assert ui.hang(ui.Content("x" * 50), 20, 4).plain.replace("\n    ", "") == "x" * 50
+
+
 # --- what is wrong before the first task ---
 
 

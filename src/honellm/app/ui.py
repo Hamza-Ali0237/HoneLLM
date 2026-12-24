@@ -88,6 +88,17 @@ def changed_lines(old: str, new: str) -> set[int]:
     return {i + 1 for kind, _, _, start, end in parts if kind != "equal" for i in range(start, end)}
 
 
+def hang(line: Content, width: int, indent: int) -> Content:
+    """Break a line that is too long, at a space if there is one, and indent what follows."""
+    parts, room = [], max(width, indent + 10)
+    while len(line.plain) > room:
+        cut = line.plain.rfind(" ", indent + 1, room + 1)
+        cut = cut + 1 if cut > 0 else room
+        parts.append(line[:cut].rstrip())
+        line = Content(" " * indent) + line[cut:]
+    return Content("\n").join([*parts, line])
+
+
 class Page(Screen):
     """A full screen with a status bar, and a message when the terminal is too small."""
 
@@ -290,6 +301,13 @@ class Work(Page):
 
     # --- drawing ---
 
+    def on_resize(self, event) -> None:
+        super().on_resize(event)
+        if self.shown and not self.piece:
+            self.call_after_refresh(self.look_at, self.shown)  # long lines are broken for the new width
+        elif self.is_mounted:
+            self.call_after_refresh(self.show_tests)
+
     def tick(self) -> None:
         super().tick()
         self.query_one("#rail", Static).update(self.rail())
@@ -381,10 +399,12 @@ class Work(Page):
         look = self.app.look
         changed = changed_lines(before.code, code) if before else set()
         lines = highlight(code, language="python", theme=look.code()).split("\n")
-        drawn = [
-            Content.assemble(("▎" if i in changed else " ", look.accent), (f"{i:>3}  ", look.dim), line)
-            for i, line in enumerate(lines, 1)
-        ]
+        width, drawn = self.query_one("#source").size.width, []
+        for i, line in enumerate(lines, 1):
+            inner = len(line.plain) - len(line.plain.lstrip())
+            mark = "▎" if i in changed else " "
+            line = Content.assemble((mark, look.accent), (f"{i:>3}  ", look.dim), line)
+            drawn.append(hang(line, width, 6 + inner + 4))
         self.query_one("#source", Static).update(Content("\n").join(drawn))
         if live:
             box = self.query_one("#code")
@@ -416,16 +436,17 @@ class Work(Page):
         self.query_one("#tests", Static).update(Content("\n").join(lines))
 
     def outcome(self, tests: list[str], result) -> list[Content]:
-        look, lines = self.app.look, []
+        look, width, lines = self.app.look, self.query_one("#tests").size.width, []
         if result.error:
             lines += [Content.styled("The code stops before any example runs:", look.text),
                       Content.styled(result.error, look.bad), Content("")]  # fmt: skip
         marks = {"passed": ("✓", look.good), "failed": ("✕", look.bad), "not run": ("○", look.dim)}
         for kind, test, detail in rows(tests, result):
             mark, color = marks[kind]
-            lines.append(Content.assemble((f"{mark} {kind}  ", color), (test, look.text)))
+            line = Content.assemble((f"{mark} {kind}  ", color), (test, look.text))
+            lines.append(hang(line, width, 4))
             if detail:
-                lines.append(Content.styled(f"  {detail}", color))
+                lines.append(hang(Content.styled(f"  {detail}", color), width, 4))
         if result.output.strip():
             lines += [Content(""), Content.styled("The code printed:", look.dim)]
             lines.append(Content.styled(result.output.strip()[:500], look.dim))
