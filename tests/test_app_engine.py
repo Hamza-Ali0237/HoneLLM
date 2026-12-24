@@ -97,6 +97,14 @@ def test_stops_when_the_next_answer_would_be_the_same():
     assert job.status == "repeated" and len(asked) == 2
 
 
+def test_a_cancel_while_the_examples_run_stays_a_cancel():
+    job = Job(make_problem("Add.", TESTS, "add"))
+    for step, _ in solve(job, scripted(GOOD)[0]):
+        if step == "testing":
+            job.status = "cancelled"
+    assert job.status == "cancelled" and not job.attempts
+
+
 def test_without_examples_nothing_is_verified_or_repaired():
     job, _, asked = play([], BAD, GOOD)
     assert job.status == "not verified" and len(asked) == 1 and not job.best.result.error

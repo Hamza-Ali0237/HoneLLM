@@ -447,13 +447,12 @@ class Work(Page):
         return True
 
     def action_cancel(self) -> None:
-        own = self.job.status == "not verified"
-        if not own:
+        if self.job.status == "running":
             self.job.status = "cancelled"
             self.job.seconds = time.monotonic() - self.began
         self.workers.cancel_node(self)
         self.app.client.cancel()
-        self.finish(own=own and bool(self.job.own_lines))
+        self.finish()
 
     def action_back(self) -> None:
         self.app.pop_screen()

@@ -89,6 +89,8 @@ def solve(run: Run, stream: Stream) -> Iterator[tuple[str, object]]:
             yield "piece", piece
         yield "testing", number
         result = try_visible(run.problem, piece.text)
+        if run.status == "cancelled":  # while the examples were running
+            return
         attempt = Attempt(number, piece.text, piece.tokens, piece.finish, piece.speed, result,
                           time.monotonic() - began)  # fmt: skip
         run.attempts.append(attempt)
