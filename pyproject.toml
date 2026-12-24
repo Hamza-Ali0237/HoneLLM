@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "honellm"
 version = "0.1.0"
-description = "Fine-tune a small general model to write better Python, with a repair loop driven by real tests"
+description = "A terminal harness that lets a small local model write a Python function, test it in a sandbox and repair it"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
