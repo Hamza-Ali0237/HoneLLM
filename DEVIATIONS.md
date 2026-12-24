@@ -94,3 +94,19 @@ The overlap checks were repeated on what is left and flagged nothing. The minimu
 This is still over the limit of 10%. A narrower count leaves out answers whose mistake the dataset's solution shares. It gives 6 of 50 before and 4 of 50 (8%, 3.2 to 18.8) after the filter, but it is not the plan's definition and does not decide anything here.
 
 **Decision.** The project owner decided to continue anyway, to train on the 4,610 examples as they are, and to accept the estimated share of wrong answers as a limitation. The filter will not be made stricter again. No model had been trained when this was decided.
+
+## 4. One verdict differed between the two machines, and the recorded verdicts were kept (24 December 2026)
+
+**What was missing.** The test answers were scored on one Linux machine and then all run again on a Mac with `sandbox-exec`. The plan has no rule for a verdict that differs between the two.
+
+**Result.** One of 3,041 checks disagreed. For MBPP/392, conditions B and D end on the same slow program. For B it was cut off at the 60 second limit, on the scoring machine and on the Mac. For D it finished in 45.7 seconds on the scoring machine and was cut off on the Mac.
+
+**Decision, made by the project owner:** the recorded verdicts are kept, so B fails and D passes this problem. The plan scores on one Linux machine, counts timeouts as fails and forbids reruns because of a result. The cost is that D keeps one pass that B missed only by timing. The test results were known when this was decided.
+
+| Option | B passed | D passed | B minus A, points (95% interval) | D minus C, points (95% interval) |
+| --- | --- | --- | --- | --- |
+| **As recorded (kept)** | 303 of 541 | 306 of 541 | +2.2 (+1.1 to +3.5) | +2.6 (+1.3 to +4.1) |
+| Both fail | 303 of 541 | 305 of 541 | +2.2 (+1.1 to +3.5) | +2.4 (+1.1 to +3.7) |
+| Both pass | 304 of 541 | 306 of 541 | +2.4 (+1.3 to +3.7) | +2.6 (+1.3 to +4.1) |
+
+No win, tie or loss changes under any option. C against A, the headline, is not affected at all.
