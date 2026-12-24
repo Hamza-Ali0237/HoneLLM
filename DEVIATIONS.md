@@ -61,3 +61,36 @@ The plan's "all 8,496" problems of the training pool are therefore 8,438. The li
 | F minus B | -7.0 (-13.0 to -1.0) | 0.04 | the same |
 
 **Limit.** Five runs miss asserts that fail only rarely.
+
+## 3. The stop rule for bad tests fired and was overridden (24 December 2026)
+
+**This is an override of a stop rule, decided by the project owner.**
+
+**Rule.** "50 verified answers are read by hand. If more than 10% are wrong for their problem, fix the filter first."
+
+**First reading.** 11 of 50 answers (22%, 95% interval 12.8 to 35.2) were wrong for their problem although they pass all its asserts. The rule fired, and work stopped before training.
+
+**Remedy.** The plan's own remedy was used once: the filter was made stricter. Every answer runs next to the dataset's own solution on the inputs of the asserts and on up to 100 changed ones, and is dropped if it returns, raises or prints something else. The dataset's solution only judges, its text is not used for training. The rule was committed (`d409fc3`) before any answer was run through it and was not changed afterwards. It is described in `src/honellm/differential.py`.
+
+**Calibration** on the first 50: the filter drops 5 of the 6 wrong answers whose mistake the dataset's solution does not share, and 4 of the other 44. These 6 were known when the rule was written, so this is not a blind test.
+
+| Training examples | All | From problems not always solved |
+| --- | --- | --- |
+| Before | 5,945 | 2,808 |
+| Dropped by the stricter filter | 1,329 | 876 |
+| Failed when they were run again | 6 | 6 |
+| **Left** | **4,610** | **1,926** |
+
+The overlap checks were repeated on what is left and flagged nothing. The minimums of 3,000 and 1,000 examples hold. **430 of the 4,610 examples were kept without a comparison with the dataset's solution**, almost all because they use random values, files, the clock or something else besides their arguments.
+
+**Second reading.** 50 new answers, and 20 more from problems that are not always solved, drawn with fixed seeds. By the plan's wording:
+
+| Wrong for the problem | Count | Share | 95% Wilson interval |
+| --- | --- | --- | --- |
+| 50 before the stricter filter | 11 of 50 | 22% | 12.8 to 35.2 |
+| **50 new ones after it** | **6 of 50** | **12%** | **5.6 to 23.8** |
+| 20 new ones, not always solved problems only | 3 of 20 | 15% | 5.2 to 36.0 |
+
+This is still over the limit of 10%. A narrower count leaves out answers whose mistake the dataset's solution shares. It gives 6 of 50 before and 4 of 50 (8%, 3.2 to 18.8) after the filter, but it is not the plan's definition and does not decide anything here.
+
+**Decision.** The project owner decided to continue anyway, to train on the 4,610 examples as they are, and to accept the estimated share of wrong answers as a limitation. The filter will not be made stricter again. No model had been trained when this was decided.
