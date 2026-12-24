@@ -2,6 +2,14 @@
 
 Why the project works the way it does.
 
+## The harness is the main product, the model is an experiment
+
+The project is presented as a small custom harness around a small local model. The terminal app with its sandboxed runs, its repair loop and its plain labels works and can be used. The fine-tune is a documented experiment that ended in a tie with its base model, so it comes second in the README, and nothing calls it an upgrade.
+
+The order changes what comes first, not what is reported. The tie stands in the first lines of the README and of the model card.
+
+**Cost.** The harness itself was not evaluated with users, and it was tested with one model only.
+
 ## Base model: Qwen3-1.7B
 
 Pinned to revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, thinking mode off, Apache 2.0.
@@ -43,6 +51,12 @@ A problem that nobody can pass says nothing about a model, and dropping problems
 
 **Final size of the primary test set: 541 problems**, 163 from HumanEval+ and 378 from MBPP+.
 
+## The gate was overridden
+
+The plan said to stop unless the code reference led the base by 5 points on validation. It did not lead (138 against 145 of 200), and the question was changed from closing that gap to two others: does training on its own verified answers help the base model, and what does the repair loop add? The full record is entry 1 of [DEVIATIONS.md](../DEVIATIONS.md).
+
+On the test set the reference did lead, 342 against 291 of 541. The gate had been measured on problems from the training source, which are another kind of task than the benchmarks. A gate should use problems like those of the final test.
+
 ## What counts as a win
 
 At least 3 points with the whole 95 percent interval above 0. A tie or a loss is reported the same way a win would be.
@@ -50,6 +64,12 @@ At least 3 points with the whole 95 percent interval above 0. A tie or a loss is
 ## The repair loop sees only visible examples
 
 If the loop saw the hidden tests, part of its gain would be the tests leaking. It gets the examples a user would see in the prompt, and nothing else. "Three chances to fix it" means one first answer and up to three repairs.
+
+## The app stops when an answer repeats
+
+Decoding is greedy, so the same request gives the same answer. If a repair returns the same code and the same examples fail, the next request would be identical, and the app stops instead of spending the remaining repairs. The result says so: "Failed after 2 of 4 attempts".
+
+The evaluated loop did not do this. It ran all three repairs, and most of them returned the same code again (477 of 543 for the base). Stopping early saves time and cannot lose a fix as long as decoding stays greedy.
 
 ## Tests in the app
 
@@ -63,9 +83,13 @@ If none of these works on a machine, nothing is run unless that is explicitly al
 
 CI tests the Linux layers. The `sandbox-exec` tests run locally on a Mac, because no hosted macOS runner ever picked the job up.
 
-## Serving
+## Serving: the f16 file, not a compressed one
 
-llama.cpp with `--cache-ram 0`. By default the server keeps finished prompts in RAM and its memory grows with every request.
+The 4-bit file (Q4_K_M, 1.11 GB) was the first choice. On the 200 validation problems it passed 134, against 146 at full precision, and missed the threshold that was set before the run. The prompts and the merged weights were ruled out as the cause, which leaves the compression. A rule fixed in advance then picked the f16 file, which passed 144. Entry 5 of [DEVIATIONS.md](../DEVIATIONS.md) has all numbers.
+
+**Cost.** 3.45 GB instead of 1.11 GB, and about 5.6 tokens per second instead of about 12 on the laptop used here. Q8_0 came close to the rule and was not run on all 200, so it may be good enough. That is not known.
+
+The server runs with `--cache-ram 0`. By default llama.cpp keeps finished prompts in RAM, and its memory grows with every request.
 
 ## Code licence: MIT
 
