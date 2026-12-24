@@ -110,3 +110,25 @@ This is still over the limit of 10%. A narrower count leaves out answers whose m
 | Both pass | 304 of 541 | 306 of 541 | +2.4 (+1.3 to +3.7) | +2.6 (+1.3 to +4.1) |
 
 No win, tie or loss changes under any option. C against A, the headline, is not affected at all.
+
+## 5. The app serves the uncompressed file, not a quantized one (25 December 2026)
+
+**What happened.** The plan does not cover the file format the app runs. The first quantized file, Q4_K_M, was checked on the 200 validation problems before the app was built. It passed 134, the full precision model 146: a difference of -6.0 points (95% interval -12.0 to 0.0). That missed the threshold set before the run: at most 3 problems fewer, and the lower end of the interval above -6 points. This result stays on record in `results/quantized_validation.json`.
+
+**What was ruled out.** The prompts are the same token for token on all 200 problems. The merged model at full precision gives the same 200 answers as the base model with the adapter. A Q4_K_M file made again from that merge is identical to the first one, byte for byte.
+
+**Probe.** 40 validation problems were drawn with a fixed seed and committed (`9dfb930`) before any of these runs. Greedy first answers, on a laptop processor:
+
+| File | Size | Passed | Same code as full precision | Same verdict | Tokens per second | Highest memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| Full precision | | 33 of 40 | | | | |
+| Q4_K_M | 1.11 GB | 29 of 40 | 11 of 40 | 32 of 40 | 14.9 | 2,300 MB |
+| Q5_K_M | 1.26 GB | 27 of 40 | 17 of 40 | 32 of 40 | 12.9 | 1,802 MB |
+| Q8_0 | 1.83 GB | 30 of 40 | 32 of 40 | 37 of 40 | 9.7 | 2,353 MB |
+| f16 | 3.45 GB | 32 of 40 | 39 of 40 | 39 of 40 | 5.7 | 3,887 MB |
+
+The f16 file runs in the same program with the same prompts and stays close to full precision, so the drop comes from the compression.
+
+**Choice.** The rule was fixed before the probe: take the smallest file whose share of same code is within 10 points of the f16 file, run it on all 200 and apply the same threshold. Only f16 qualified. It passed 144 of 200, a difference of -1.0 points (95% interval -2.5 to 0.0), with the same code on 195 and the same verdict on 198. **The app serves the f16 file.** The cost is speed: 5.6 tokens per second, a median of 18.5 seconds per answer and 95 seconds for the slowest.
+
+Q8_0 missed the rule by 3 answers and was not run on all 200, so nothing is claimed about it there. No test problem was used. All numbers are in `results/quantized_files.json`.

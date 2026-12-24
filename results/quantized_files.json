@@ -1,0 +1,147 @@
+{
+  "what": "Which file of the fine-tune is served. Greedy first answers on validation problems only, llama.cpp on a laptop processor. Not in the plan, not a test run.",
+  "full precision": {
+    "passed": 146,
+    "n": 200,
+    "passed of the 40": 33
+  },
+  "one merge": {
+    "model.safetensors sha256": "2390ef2364d18794e211a452242829046b4d9cd931e0342ca02c2362627800ab",
+    "passed": 146,
+    "n": 200
+  },
+  "rule": {
+    "order": [
+      "q4_k_m",
+      "q5_k_m",
+      "q8_0",
+      "f16"
+    ],
+    "probe": "same code as full precision, at most 10 points (4 of 40) below the f16 file",
+    "needed": 35,
+    "allowed": [
+      "f16"
+    ],
+    "threshold on all 200": "at most 3 problems below full precision and the lower end of the 95% paired interval above -6 points"
+  },
+  "probe on 40": {
+    "q4_k_m": {
+      "bytes": 1107408736,
+      "sha256": "e3e15c39b585bb43e56d2dc3f1cf77b6d50dbc13011b78c08228b4db87f31f16",
+      "passed": 29,
+      "hit the token cap": 0,
+      "median tokens per second": 14.9,
+      "median seconds per answer": 9.2,
+      "slowest answer seconds": 20.08,
+      "server memory MB": {
+        "idle": 2199,
+        "highest": 2300
+      },
+      "load seconds": 1.8,
+      "same code": 11,
+      "same verdict": 32
+    },
+    "q5_k_m": {
+      "bytes": 1257879392,
+      "sha256": "0a04ceb0106a8c04711bb44ebfc7be816d4f676517af07303d7ae870b24e2190",
+      "passed": 27,
+      "hit the token cap": 0,
+      "median tokens per second": 12.9,
+      "median seconds per answer": 12.8,
+      "slowest answer seconds": 28.25,
+      "server memory MB": {
+        "idle": 1700,
+        "highest": 1802
+      },
+      "load seconds": 1.3,
+      "same code": 17,
+      "same verdict": 32
+    },
+    "q8_0": {
+      "bytes": 1834426208,
+      "sha256": "669e25c2f195356335d60f0a9e8ca2c36fec319355af7083891a041b8da807e4",
+      "passed": 30,
+      "hit the token cap": 0,
+      "median tokens per second": 9.7,
+      "median seconds per answer": 13.4,
+      "slowest answer seconds": 29.3,
+      "server memory MB": {
+        "idle": 2253,
+        "highest": 2353
+      },
+      "load seconds": 1.2,
+      "same code": 32,
+      "same verdict": 37
+    },
+    "f16": {
+      "bytes": 3447349088,
+      "sha256": "446d662324f089828097b0b5352bbdb839c973459588e2b0cc35feae453157fb",
+      "passed": 32,
+      "hit the token cap": 0,
+      "median tokens per second": 5.7,
+      "median seconds per answer": 18.2,
+      "slowest answer seconds": 53.68,
+      "server memory MB": {
+        "idle": 3789,
+        "highest": 3887
+      },
+      "load seconds": 1.5,
+      "same code": 39,
+      "same verdict": 39
+    }
+  },
+  "all 200": {
+    "f16": {
+      "passed": 144,
+      "hit the token cap": 0,
+      "median tokens per second": 5.6,
+      "median seconds per answer": 18.5,
+      "slowest answer seconds": 95.03,
+      "server memory MB": {
+        "idle": 3792,
+        "highest": 3891
+      },
+      "load seconds": 1.6,
+      "minus full precision": {
+        "difference": -0.01,
+        "ci95": [
+          -0.025000000000000022,
+          0.0
+        ],
+        "only_a": 0,
+        "only_b": 2,
+        "mcnemar_p": 0.5
+      },
+      "same code": 195,
+      "same verdict": 198,
+      "threshold met": true
+    }
+  },
+  "first attempt, q4_k_m on all 200": {
+    "passed": 134,
+    "minus full precision": {
+      "difference": -0.06,
+      "ci95": [
+        -0.12,
+        0.0
+      ],
+      "only_a": 12,
+      "only_b": 24,
+      "mcnemar_p": 0.06524533522315323
+    },
+    "same code": 50
+  },
+  "served": "f16",
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "9dfb930c74c9718fffdeed1af89c3215c34577a1",
+    "code_modified": false
+  }
+}
