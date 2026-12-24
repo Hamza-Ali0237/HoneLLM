@@ -31,14 +31,18 @@ TOPICS = {  # words in the prompt, a problem can count in several
 }
 
 
-CAVEAT = "The validation problems come from the same source as the training pool, and the adapter was chosen on them."
+CAVEAT = (
+    "The validation problems come from the same source as the training pool, and the adapter was chosen "
+    "on them."
+)
 SHOWN = [
     "The two leads differ by more than chance: the interval of their difference is above 0.",
     "The reference leads on both test sources, so neither HumanEval+ nor MBPP+ alone causes it.",
-    "Prompt length and topic do not explain it. The reference is not ahead in any validation group, and it is "
-    "ahead in every test group of more than one problem.",
+    "Prompt length and topic do not explain it. The reference is not ahead in any validation group, "
+    "and it is ahead in every test group of more than one problem.",
     "The sets are different kinds of problem. Validation prompts are long specifications written by a model, "
-    "and everything close to a benchmark was removed from them by design. MBPP+ prompts are one short sentence.",
+    "and everything close to a benchmark was removed from them by design. MBPP+ prompts are mostly one short "
+    "sentence.",
     "On validation the reference passes the visible examples as often as the base and then fails more of the "
     "remaining asserts. On the test set it is already ahead on the visible examples.",
 ]
