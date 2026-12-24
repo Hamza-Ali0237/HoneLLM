@@ -1,0 +1,541 @@
+{"followed": [false, true, false], "hit the token cap": false, "key": 1000, "passed": false, "tokens": 259}
+{"followed": [false], "hit the token cap": false, "key": 1001, "passed": false, "tokens": 334}
+{"followed": [true], "hit the token cap": false, "key": 1005, "passed": true, "tokens": 560}
+{"followed": [true, true], "hit the token cap": false, "key": 1012, "passed": true, "tokens": 151}
+{"followed": [true], "hit the token cap": false, "key": 1019, "passed": true, "tokens": 10}
+{"followed": [true], "hit the token cap": false, "key": 102, "passed": true, "tokens": 100}
+{"followed": [true, true], "hit the token cap": false, "key": 1021, "passed": true, "tokens": 349}
+{"followed": [false, true, false], "hit the token cap": true, "key": 1040, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 1051, "passed": true, "tokens": 166}
+{"followed": [false, false, false], "hit the token cap": false, "key": 1069, "passed": false, "tokens": 398}
+{"followed": [true], "hit the token cap": false, "key": 1072, "passed": true, "tokens": 537}
+{"followed": [false], "hit the token cap": false, "key": 1075, "passed": false, "tokens": 485}
+{"followed": [true], "hit the token cap": false, "key": 1082, "passed": true, "tokens": 233}
+{"followed": [true], "hit the token cap": false, "key": 1087, "passed": true, "tokens": 323}
+{"followed": [true], "hit the token cap": false, "key": 1092, "passed": true, "tokens": 194}
+{"followed": [true], "hit the token cap": false, "key": 1094, "passed": true, "tokens": 334}
+{"followed": [true], "hit the token cap": false, "key": 1098, "passed": true, "tokens": 28}
+{"followed": [true, true], "hit the token cap": false, "key": 1107, "passed": true, "tokens": 33}
+{"followed": [true], "hit the token cap": false, "key": 1108, "passed": true, "tokens": 41}
+{"followed": [true, false], "hit the token cap": false, "key": 1122, "passed": false, "tokens": 13}
+{"followed": [true, true], "hit the token cap": false, "key": 1127, "passed": true, "tokens": 183}
+{"followed": [true], "hit the token cap": false, "key": 1128, "passed": true, "tokens": 92}
+{"followed": [true, true], "hit the token cap": false, "key": 1129, "passed": true, "tokens": 260}
+{"followed": [false], "hit the token cap": false, "key": 1130, "passed": false, "tokens": 267}
+{"followed": [true], "hit the token cap": false, "key": 1131, "passed": true, "tokens": 550}
+{"followed": [true, true], "hit the token cap": false, "key": 1132, "passed": true, "tokens": 195}
+{"followed": [true, true], "hit the token cap": false, "key": 1137, "passed": true, "tokens": 128}
+{"followed": [true, true], "hit the token cap": false, "key": 1139, "passed": true, "tokens": 71}
+{"followed": [false], "hit the token cap": false, "key": 1147, "passed": false, "tokens": 52}
+{"followed": [true], "hit the token cap": false, "key": 1148, "passed": true, "tokens": 90}
+{"followed": [true, true], "hit the token cap": false, "key": 1153, "passed": true, "tokens": 164}
+{"followed": [false], "hit the token cap": false, "key": 1154, "passed": false, "tokens": 1080}
+{"followed": [false], "hit the token cap": false, "key": 1162, "passed": false, "tokens": 56}
+{"followed": [false, true, true], "hit the token cap": false, "key": 1174, "passed": false, "tokens": 53}
+{"followed": [true, true], "hit the token cap": false, "key": 1180, "passed": true, "tokens": 186}
+{"followed": [true], "hit the token cap": false, "key": 1187, "passed": true, "tokens": 22}
+{"followed": [false, true], "hit the token cap": false, "key": 1203, "passed": false, "tokens": 435}
+{"followed": [true, true], "hit the token cap": false, "key": 1216, "passed": true, "tokens": 1115}
+{"followed": [true], "hit the token cap": false, "key": 1217, "passed": true, "tokens": 102}
+{"followed": [true, true, true], "hit the token cap": false, "key": 1219, "passed": true, "tokens": 552}
+{"followed": [true], "hit the token cap": false, "key": 122, "passed": true, "tokens": 380}
+{"followed": [true], "hit the token cap": false, "key": 1220, "passed": true, "tokens": 174}
+{"followed": [true, false], "hit the token cap": false, "key": 1233, "passed": false, "tokens": 177}
+{"followed": [true], "hit the token cap": false, "key": 1236, "passed": true, "tokens": 274}
+{"followed": [true, true], "hit the token cap": false, "key": 1237, "passed": true, "tokens": 439}
+{"followed": [true, false], "hit the token cap": false, "key": 1242, "passed": false, "tokens": 19}
+{"followed": [true], "hit the token cap": false, "key": 1246, "passed": true, "tokens": 203}
+{"followed": [true], "hit the token cap": false, "key": 1248, "passed": true, "tokens": 232}
+{"followed": [true], "hit the token cap": false, "key": 1251, "passed": true, "tokens": 520}
+{"followed": [true], "hit the token cap": false, "key": 1258, "passed": true, "tokens": 1024}
+{"followed": [true], "hit the token cap": true, "key": 1259, "passed": true, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 1262, "passed": true, "tokens": 69}
+{"followed": [true, true], "hit the token cap": true, "key": 1265, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 1268, "passed": true, "tokens": 48}
+{"followed": [true, true], "hit the token cap": false, "key": 127, "passed": true, "tokens": 354}
+{"followed": [true, true], "hit the token cap": false, "key": 1281, "passed": true, "tokens": 80}
+{"followed": [true], "hit the token cap": false, "key": 1286, "passed": true, "tokens": 220}
+{"followed": [true, true], "hit the token cap": false, "key": 1287, "passed": true, "tokens": 74}
+{"followed": [true], "hit the token cap": false, "key": 13, "passed": true, "tokens": 286}
+{"followed": [false, false, false], "hit the token cap": false, "key": 1300, "passed": false, "tokens": 227}
+{"followed": [true, true], "hit the token cap": false, "key": 1305, "passed": true, "tokens": 56}
+{"followed": [true], "hit the token cap": false, "key": 1307, "passed": true, "tokens": 804}
+{"followed": [true, true], "hit the token cap": false, "key": 1314, "passed": true, "tokens": 219}
+{"followed": [true], "hit the token cap": false, "key": 1322, "passed": true, "tokens": 676}
+{"followed": [true, true], "hit the token cap": false, "key": 1325, "passed": true, "tokens": 181}
+{"followed": [true], "hit the token cap": false, "key": 1332, "passed": true, "tokens": 389}
+{"followed": [true, true, false], "hit the token cap": false, "key": 1342, "passed": false, "tokens": 369}
+{"followed": [true, true, true], "hit the token cap": false, "key": 1348, "passed": true, "tokens": 78}
+{"followed": [true, true], "hit the token cap": false, "key": 136, "passed": true, "tokens": 103}
+{"followed": [true], "hit the token cap": false, "key": 1361, "passed": true, "tokens": 259}
+{"followed": [true], "hit the token cap": true, "key": 1367, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 1372, "passed": true, "tokens": 736}
+{"followed": [true, true], "hit the token cap": false, "key": 1375, "passed": true, "tokens": 372}
+{"followed": [false], "hit the token cap": false, "key": 1377, "passed": false, "tokens": 618}
+{"followed": [true, true, true], "hit the token cap": false, "key": 1379, "passed": true, "tokens": 115}
+{"followed": [true], "hit the token cap": false, "key": 1381, "passed": true, "tokens": 238}
+{"followed": [true, true], "hit the token cap": true, "key": 1389, "passed": true, "tokens": 1280}
+{"followed": [true, false, false], "hit the token cap": false, "key": 1392, "passed": false, "tokens": 287}
+{"followed": [false], "hit the token cap": false, "key": 1393, "passed": false, "tokens": 430}
+{"followed": [true, true], "hit the token cap": false, "key": 1402, "passed": true, "tokens": 674}
+{"followed": [true, true, false], "hit the token cap": false, "key": 1418, "passed": false, "tokens": 76}
+{"followed": [true, true, true], "hit the token cap": false, "key": 142, "passed": true, "tokens": 108}
+{"followed": [false, true], "hit the token cap": false, "key": 143, "passed": false, "tokens": 199}
+{"followed": [true, false], "hit the token cap": true, "key": 1436, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 1446, "passed": true, "tokens": 318}
+{"followed": [false, true], "hit the token cap": false, "key": 1466, "passed": false, "tokens": 241}
+{"followed": [true, true], "hit the token cap": false, "key": 1476, "passed": true, "tokens": 23}
+{"followed": [true], "hit the token cap": false, "key": 1477, "passed": true, "tokens": 442}
+{"followed": [true], "hit the token cap": false, "key": 1480, "passed": true, "tokens": 187}
+{"followed": [true, false], "hit the token cap": false, "key": 1481, "passed": false, "tokens": 230}
+{"followed": [false], "hit the token cap": true, "key": 1498, "passed": false, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 1508, "passed": true, "tokens": 21}
+{"followed": [false, true], "hit the token cap": false, "key": 1512, "passed": false, "tokens": 212}
+{"followed": [true, true], "hit the token cap": false, "key": 1516, "passed": true, "tokens": 45}
+{"followed": [true], "hit the token cap": false, "key": 1518, "passed": true, "tokens": 925}
+{"followed": [true, false], "hit the token cap": false, "key": 152, "passed": false, "tokens": 885}
+{"followed": [true], "hit the token cap": false, "key": 1531, "passed": true, "tokens": 452}
+{"followed": [true, false], "hit the token cap": false, "key": 1535, "passed": false, "tokens": 64}
+{"followed": [true], "hit the token cap": false, "key": 1537, "passed": true, "tokens": 203}
+{"followed": [true, true], "hit the token cap": false, "key": 1546, "passed": true, "tokens": 14}
+{"followed": [true], "hit the token cap": false, "key": 1548, "passed": true, "tokens": 736}
+{"followed": [true], "hit the token cap": false, "key": 1551, "passed": true, "tokens": 478}
+{"followed": [false, false], "hit the token cap": false, "key": 1561, "passed": false, "tokens": 20}
+{"followed": [false], "hit the token cap": false, "key": 1566, "passed": false, "tokens": 426}
+{"followed": [true, true, true], "hit the token cap": false, "key": 1571, "passed": true, "tokens": 149}
+{"followed": [false], "hit the token cap": false, "key": 1580, "passed": false, "tokens": 346}
+{"followed": [false, true, false], "hit the token cap": false, "key": 1582, "passed": false, "tokens": 55}
+{"followed": [true], "hit the token cap": false, "key": 1591, "passed": true, "tokens": 117}
+{"followed": [true], "hit the token cap": false, "key": 1592, "passed": true, "tokens": 155}
+{"followed": [true], "hit the token cap": false, "key": 1593, "passed": true, "tokens": 152}
+{"followed": [true, true], "hit the token cap": false, "key": 16, "passed": true, "tokens": 391}
+{"followed": [true, true], "hit the token cap": false, "key": 1601, "passed": true, "tokens": 112}
+{"followed": [true, true], "hit the token cap": false, "key": 1609, "passed": true, "tokens": 209}
+{"followed": [true, true], "hit the token cap": false, "key": 1619, "passed": true, "tokens": 159}
+{"followed": [true], "hit the token cap": false, "key": 1620, "passed": true, "tokens": 178}
+{"followed": [true, true, false], "hit the token cap": false, "key": 1627, "passed": false, "tokens": 76}
+{"followed": [true], "hit the token cap": false, "key": 1629, "passed": true, "tokens": 21}
+{"followed": [true, true], "hit the token cap": false, "key": 163, "passed": true, "tokens": 217}
+{"followed": [true], "hit the token cap": false, "key": 1634, "passed": true, "tokens": 72}
+{"followed": [true], "hit the token cap": false, "key": 164, "passed": true, "tokens": 246}
+{"followed": [false, true], "hit the token cap": false, "key": 1643, "passed": false, "tokens": 1033}
+{"followed": [true], "hit the token cap": false, "key": 1644, "passed": true, "tokens": 368}
+{"followed": [true], "hit the token cap": false, "key": 1645, "passed": true, "tokens": 62}
+{"followed": [true], "hit the token cap": false, "key": 1646, "passed": true, "tokens": 415}
+{"followed": [false, true], "hit the token cap": false, "key": 1653, "passed": false, "tokens": 405}
+{"followed": [true], "hit the token cap": false, "key": 1656, "passed": true, "tokens": 121}
+{"followed": [true, true], "hit the token cap": false, "key": 1658, "passed": true, "tokens": 247}
+{"followed": [true], "hit the token cap": false, "key": 1659, "passed": true, "tokens": 63}
+{"followed": [true], "hit the token cap": false, "key": 1667, "passed": true, "tokens": 469}
+{"followed": [true], "hit the token cap": false, "key": 167, "passed": true, "tokens": 648}
+{"followed": [true, false, true], "hit the token cap": false, "key": 1670, "passed": false, "tokens": 748}
+{"followed": [false], "hit the token cap": false, "key": 1675, "passed": false, "tokens": 10}
+{"followed": [true], "hit the token cap": false, "key": 168, "passed": true, "tokens": 355}
+{"followed": [true], "hit the token cap": false, "key": 1686, "passed": true, "tokens": 482}
+{"followed": [true, false], "hit the token cap": false, "key": 1691, "passed": false, "tokens": 533}
+{"followed": [true, false], "hit the token cap": false, "key": 1705, "passed": false, "tokens": 233}
+{"followed": [true, true], "hit the token cap": false, "key": 1713, "passed": true, "tokens": 678}
+{"followed": [true, true], "hit the token cap": false, "key": 1730, "passed": true, "tokens": 458}
+{"followed": [false], "hit the token cap": false, "key": 1733, "passed": false, "tokens": 582}
+{"followed": [false], "hit the token cap": false, "key": 1738, "passed": false, "tokens": 310}
+{"followed": [true, true], "hit the token cap": false, "key": 1739, "passed": true, "tokens": 91}
+{"followed": [true], "hit the token cap": false, "key": 1746, "passed": true, "tokens": 476}
+{"followed": [true], "hit the token cap": false, "key": 1759, "passed": true, "tokens": 338}
+{"followed": [true], "hit the token cap": false, "key": 1773, "passed": true, "tokens": 428}
+{"followed": [false], "hit the token cap": false, "key": 1776, "passed": false, "tokens": 424}
+{"followed": [true, true], "hit the token cap": false, "key": 1779, "passed": true, "tokens": 481}
+{"followed": [true, true], "hit the token cap": true, "key": 1781, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": true, "key": 179, "passed": true, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 1793, "passed": true, "tokens": 136}
+{"followed": [true], "hit the token cap": false, "key": 1800, "passed": true, "tokens": 381}
+{"followed": [false], "hit the token cap": false, "key": 1802, "passed": false, "tokens": 53}
+{"followed": [false], "hit the token cap": false, "key": 181, "passed": false, "tokens": 432}
+{"followed": [false, true], "hit the token cap": false, "key": 1813, "passed": false, "tokens": 21}
+{"followed": [true, true], "hit the token cap": true, "key": 1823, "passed": true, "tokens": 1280}
+{"followed": [false, true, true], "hit the token cap": false, "key": 1825, "passed": false, "tokens": 109}
+{"followed": [true, false], "hit the token cap": false, "key": 1834, "passed": false, "tokens": 948}
+{"followed": [true, true], "hit the token cap": false, "key": 1837, "passed": true, "tokens": 571}
+{"followed": [true, true], "hit the token cap": false, "key": 1843, "passed": true, "tokens": 9}
+{"followed": [true, false], "hit the token cap": false, "key": 1845, "passed": false, "tokens": 204}
+{"followed": [true], "hit the token cap": false, "key": 1857, "passed": true, "tokens": 68}
+{"followed": [false], "hit the token cap": false, "key": 1858, "passed": false, "tokens": 299}
+{"followed": [false, false], "hit the token cap": false, "key": 1879, "passed": false, "tokens": 803}
+{"followed": [false, false], "hit the token cap": false, "key": 1880, "passed": false, "tokens": 362}
+{"followed": [false, true], "hit the token cap": false, "key": 1883, "passed": false, "tokens": 275}
+{"followed": [true], "hit the token cap": false, "key": 1886, "passed": true, "tokens": 128}
+{"followed": [true], "hit the token cap": false, "key": 1893, "passed": true, "tokens": 402}
+{"followed": [true, false], "hit the token cap": false, "key": 1897, "passed": false, "tokens": 90}
+{"followed": [true, true], "hit the token cap": false, "key": 19, "passed": true, "tokens": 759}
+{"followed": [true], "hit the token cap": false, "key": 1902, "passed": true, "tokens": 76}
+{"followed": [true], "hit the token cap": false, "key": 1906, "passed": true, "tokens": 61}
+{"followed": [true, false, false], "hit the token cap": true, "key": 1908, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 1922, "passed": true, "tokens": 77}
+{"followed": [true], "hit the token cap": false, "key": 1927, "passed": true, "tokens": 293}
+{"followed": [true, true, true], "hit the token cap": true, "key": 1928, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 1934, "passed": true, "tokens": 79}
+{"followed": [true, true], "hit the token cap": false, "key": 1936, "passed": true, "tokens": 92}
+{"followed": [true], "hit the token cap": false, "key": 1939, "passed": true, "tokens": 249}
+{"followed": [true, true], "hit the token cap": false, "key": 1943, "passed": true, "tokens": 221}
+{"followed": [false, true], "hit the token cap": false, "key": 1944, "passed": false, "tokens": 412}
+{"followed": [false], "hit the token cap": false, "key": 1954, "passed": false, "tokens": 568}
+{"followed": [false, false], "hit the token cap": false, "key": 1964, "passed": false, "tokens": 65}
+{"followed": [true, true], "hit the token cap": false, "key": 1967, "passed": true, "tokens": 52}
+{"followed": [false, false, true], "hit the token cap": false, "key": 1980, "passed": false, "tokens": 253}
+{"followed": [true], "hit the token cap": false, "key": 1996, "passed": true, "tokens": 345}
+{"followed": [true], "hit the token cap": false, "key": 1999, "passed": true, "tokens": 316}
+{"followed": [false], "hit the token cap": false, "key": 201, "passed": false, "tokens": 403}
+{"followed": [true], "hit the token cap": false, "key": 2010, "passed": true, "tokens": 299}
+{"followed": [true], "hit the token cap": false, "key": 2015, "passed": true, "tokens": 22}
+{"followed": [false], "hit the token cap": false, "key": 202, "passed": false, "tokens": 4}
+{"followed": [true], "hit the token cap": false, "key": 2023, "passed": true, "tokens": 245}
+{"followed": [false], "hit the token cap": false, "key": 2028, "passed": false, "tokens": 116}
+{"followed": [false], "hit the token cap": false, "key": 2034, "passed": false, "tokens": 460}
+{"followed": [true, true, true], "hit the token cap": false, "key": 2035, "passed": true, "tokens": 128}
+{"followed": [true, true], "hit the token cap": true, "key": 2041, "passed": true, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 2063, "passed": true, "tokens": 150}
+{"followed": [false, true], "hit the token cap": false, "key": 2069, "passed": false, "tokens": 123}
+{"followed": [true], "hit the token cap": false, "key": 2070, "passed": true, "tokens": 386}
+{"followed": [true], "hit the token cap": false, "key": 2071, "passed": true, "tokens": 128}
+{"followed": [true], "hit the token cap": false, "key": 2078, "passed": true, "tokens": 91}
+{"followed": [true, true], "hit the token cap": false, "key": 2084, "passed": true, "tokens": 413}
+{"followed": [true], "hit the token cap": false, "key": 209, "passed": true, "tokens": 677}
+{"followed": [true], "hit the token cap": false, "key": 2097, "passed": true, "tokens": 217}
+{"followed": [true, true], "hit the token cap": false, "key": 2100, "passed": true, "tokens": 41}
+{"followed": [true], "hit the token cap": false, "key": 2107, "passed": true, "tokens": 32}
+{"followed": [true, false], "hit the token cap": false, "key": 2118, "passed": false, "tokens": 360}
+{"followed": [true], "hit the token cap": false, "key": 2136, "passed": true, "tokens": 22}
+{"followed": [true, true], "hit the token cap": false, "key": 2139, "passed": true, "tokens": 242}
+{"followed": [true], "hit the token cap": false, "key": 2142, "passed": true, "tokens": 1031}
+{"followed": [true, true], "hit the token cap": false, "key": 2143, "passed": true, "tokens": 69}
+{"followed": [true, true], "hit the token cap": false, "key": 2162, "passed": true, "tokens": 164}
+{"followed": [true], "hit the token cap": false, "key": 2164, "passed": true, "tokens": 202}
+{"followed": [true, false], "hit the token cap": false, "key": 2169, "passed": false, "tokens": 542}
+{"followed": [true, false], "hit the token cap": false, "key": 218, "passed": false, "tokens": 199}
+{"followed": [false, false], "hit the token cap": false, "key": 2180, "passed": false, "tokens": 505}
+{"followed": [true], "hit the token cap": false, "key": 219, "passed": true, "tokens": 120}
+{"followed": [false], "hit the token cap": false, "key": 2192, "passed": false, "tokens": 8}
+{"followed": [true], "hit the token cap": false, "key": 2195, "passed": true, "tokens": 150}
+{"followed": [true], "hit the token cap": false, "key": 2207, "passed": true, "tokens": 21}
+{"followed": [true], "hit the token cap": false, "key": 2209, "passed": true, "tokens": 415}
+{"followed": [true], "hit the token cap": false, "key": 2215, "passed": true, "tokens": 144}
+{"followed": [true, false, true], "hit the token cap": false, "key": 2216, "passed": false, "tokens": 238}
+{"followed": [true], "hit the token cap": false, "key": 2225, "passed": true, "tokens": 112}
+{"followed": [true], "hit the token cap": false, "key": 2229, "passed": true, "tokens": 563}
+{"followed": [true, true], "hit the token cap": false, "key": 2230, "passed": true, "tokens": 79}
+{"followed": [true], "hit the token cap": false, "key": 2239, "passed": true, "tokens": 10}
+{"followed": [true], "hit the token cap": false, "key": 2243, "passed": true, "tokens": 79}
+{"followed": [true], "hit the token cap": false, "key": 2245, "passed": true, "tokens": 67}
+{"followed": [false, false, true], "hit the token cap": false, "key": 2246, "passed": false, "tokens": 466}
+{"followed": [false], "hit the token cap": false, "key": 2247, "passed": false, "tokens": 349}
+{"followed": [true], "hit the token cap": false, "key": 2250, "passed": true, "tokens": 325}
+{"followed": [true], "hit the token cap": false, "key": 2253, "passed": true, "tokens": 449}
+{"followed": [true], "hit the token cap": false, "key": 2265, "passed": true, "tokens": 535}
+{"followed": [false], "hit the token cap": false, "key": 2266, "passed": false, "tokens": 72}
+{"followed": [true], "hit the token cap": false, "key": 2268, "passed": true, "tokens": 96}
+{"followed": [true], "hit the token cap": false, "key": 227, "passed": true, "tokens": 6}
+{"followed": [true], "hit the token cap": false, "key": 2273, "passed": true, "tokens": 659}
+{"followed": [false, false, true], "hit the token cap": false, "key": 2275, "passed": false, "tokens": 278}
+{"followed": [true, true, true], "hit the token cap": false, "key": 2284, "passed": true, "tokens": 400}
+{"followed": [true], "hit the token cap": false, "key": 2292, "passed": true, "tokens": 516}
+{"followed": [true], "hit the token cap": false, "key": 2299, "passed": true, "tokens": 37}
+{"followed": [true, true], "hit the token cap": false, "key": 2303, "passed": true, "tokens": 907}
+{"followed": [true], "hit the token cap": false, "key": 2304, "passed": true, "tokens": 517}
+{"followed": [true, true], "hit the token cap": false, "key": 2305, "passed": true, "tokens": 28}
+{"followed": [true], "hit the token cap": true, "key": 2309, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 2311, "passed": true, "tokens": 46}
+{"followed": [true], "hit the token cap": false, "key": 2314, "passed": true, "tokens": 14}
+{"followed": [true], "hit the token cap": false, "key": 2323, "passed": true, "tokens": 396}
+{"followed": [true], "hit the token cap": false, "key": 2324, "passed": true, "tokens": 78}
+{"followed": [false], "hit the token cap": false, "key": 2328, "passed": false, "tokens": 234}
+{"followed": [true, false], "hit the token cap": false, "key": 2337, "passed": false, "tokens": 188}
+{"followed": [true], "hit the token cap": false, "key": 2341, "passed": true, "tokens": 17}
+{"followed": [false], "hit the token cap": false, "key": 2350, "passed": false, "tokens": 516}
+{"followed": [false], "hit the token cap": false, "key": 2355, "passed": false, "tokens": 16}
+{"followed": [true], "hit the token cap": false, "key": 2357, "passed": true, "tokens": 511}
+{"followed": [true], "hit the token cap": false, "key": 2359, "passed": true, "tokens": 17}
+{"followed": [true], "hit the token cap": false, "key": 2362, "passed": true, "tokens": 150}
+{"followed": [true, true], "hit the token cap": false, "key": 2372, "passed": true, "tokens": 129}
+{"followed": [false], "hit the token cap": false, "key": 2374, "passed": false, "tokens": 234}
+{"followed": [false, true], "hit the token cap": false, "key": 2380, "passed": false, "tokens": 47}
+{"followed": [true], "hit the token cap": false, "key": 2381, "passed": true, "tokens": 455}
+{"followed": [true], "hit the token cap": false, "key": 2383, "passed": true, "tokens": 29}
+{"followed": [true, true], "hit the token cap": false, "key": 2386, "passed": true, "tokens": 250}
+{"followed": [true, true], "hit the token cap": false, "key": 2391, "passed": true, "tokens": 353}
+{"followed": [true], "hit the token cap": false, "key": 2392, "passed": true, "tokens": 156}
+{"followed": [true, false], "hit the token cap": false, "key": 2395, "passed": false, "tokens": 87}
+{"followed": [true], "hit the token cap": false, "key": 2396, "passed": true, "tokens": 247}
+{"followed": [true], "hit the token cap": false, "key": 2398, "passed": true, "tokens": 164}
+{"followed": [false], "hit the token cap": true, "key": 24, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 240, "passed": true, "tokens": 79}
+{"followed": [true], "hit the token cap": false, "key": 2404, "passed": true, "tokens": 43}
+{"followed": [false, true, true], "hit the token cap": false, "key": 2416, "passed": false, "tokens": 288}
+{"followed": [true], "hit the token cap": false, "key": 2417, "passed": true, "tokens": 112}
+{"followed": [true, true], "hit the token cap": false, "key": 2422, "passed": true, "tokens": 217}
+{"followed": [true], "hit the token cap": false, "key": 2432, "passed": true, "tokens": 176}
+{"followed": [false, false], "hit the token cap": false, "key": 2436, "passed": false, "tokens": 74}
+{"followed": [false, false, true], "hit the token cap": false, "key": 2439, "passed": false, "tokens": 112}
+{"followed": [true], "hit the token cap": false, "key": 2441, "passed": true, "tokens": 109}
+{"followed": [false], "hit the token cap": false, "key": 2447, "passed": false, "tokens": 208}
+{"followed": [true, true], "hit the token cap": false, "key": 2449, "passed": true, "tokens": 202}
+{"followed": [true], "hit the token cap": false, "key": 2457, "passed": true, "tokens": 58}
+{"followed": [true], "hit the token cap": true, "key": 2464, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 2465, "passed": true, "tokens": 140}
+{"followed": [true], "hit the token cap": false, "key": 2467, "passed": true, "tokens": 290}
+{"followed": [true], "hit the token cap": false, "key": 247, "passed": true, "tokens": 354}
+{"followed": [false, true], "hit the token cap": false, "key": 2471, "passed": false, "tokens": 816}
+{"followed": [true], "hit the token cap": false, "key": 2475, "passed": true, "tokens": 50}
+{"followed": [false], "hit the token cap": false, "key": 2482, "passed": false, "tokens": 55}
+{"followed": [true], "hit the token cap": false, "key": 2485, "passed": true, "tokens": 110}
+{"followed": [true, true], "hit the token cap": false, "key": 2497, "passed": true, "tokens": 187}
+{"followed": [true], "hit the token cap": false, "key": 2505, "passed": true, "tokens": 183}
+{"followed": [false], "hit the token cap": false, "key": 251, "passed": false, "tokens": 216}
+{"followed": [true], "hit the token cap": false, "key": 2515, "passed": true, "tokens": 69}
+{"followed": [true], "hit the token cap": false, "key": 2517, "passed": true, "tokens": 17}
+{"followed": [true], "hit the token cap": false, "key": 2531, "passed": true, "tokens": 71}
+{"followed": [true], "hit the token cap": false, "key": 2532, "passed": true, "tokens": 203}
+{"followed": [true], "hit the token cap": true, "key": 2534, "passed": true, "tokens": 1280}
+{"followed": [false, true, true], "hit the token cap": false, "key": 2549, "passed": false, "tokens": 254}
+{"followed": [true], "hit the token cap": false, "key": 2563, "passed": true, "tokens": 35}
+{"followed": [true], "hit the token cap": false, "key": 2567, "passed": true, "tokens": 683}
+{"followed": [true, true, true], "hit the token cap": false, "key": 2571, "passed": true, "tokens": 251}
+{"followed": [true, true], "hit the token cap": false, "key": 2577, "passed": true, "tokens": 132}
+{"followed": [true, true], "hit the token cap": false, "key": 2583, "passed": true, "tokens": 34}
+{"followed": [true], "hit the token cap": false, "key": 2585, "passed": true, "tokens": 255}
+{"followed": [true], "hit the token cap": false, "key": 2589, "passed": true, "tokens": 121}
+{"followed": [true], "hit the token cap": false, "key": 2590, "passed": true, "tokens": 321}
+{"followed": [true, true], "hit the token cap": false, "key": 2591, "passed": true, "tokens": 420}
+{"followed": [false, false, false], "hit the token cap": false, "key": 2596, "passed": false, "tokens": 48}
+{"followed": [true, true], "hit the token cap": false, "key": 260, "passed": true, "tokens": 46}
+{"followed": [true], "hit the token cap": false, "key": 2602, "passed": true, "tokens": 37}
+{"followed": [false, true], "hit the token cap": true, "key": 2605, "passed": false, "tokens": 1280}
+{"followed": [false, true], "hit the token cap": false, "key": 2616, "passed": false, "tokens": 256}
+{"followed": [true], "hit the token cap": false, "key": 2617, "passed": true, "tokens": 88}
+{"followed": [true], "hit the token cap": false, "key": 2622, "passed": true, "tokens": 84}
+{"followed": [true], "hit the token cap": false, "key": 2628, "passed": true, "tokens": 354}
+{"followed": [false, true], "hit the token cap": false, "key": 2637, "passed": false, "tokens": 1109}
+{"followed": [true, false], "hit the token cap": false, "key": 2649, "passed": false, "tokens": 16}
+{"followed": [true, false], "hit the token cap": false, "key": 2653, "passed": false, "tokens": 325}
+{"followed": [false], "hit the token cap": false, "key": 2662, "passed": false, "tokens": 68}
+{"followed": [true], "hit the token cap": false, "key": 2667, "passed": true, "tokens": 13}
+{"followed": [true], "hit the token cap": false, "key": 2674, "passed": true, "tokens": 76}
+{"followed": [true], "hit the token cap": false, "key": 2677, "passed": true, "tokens": 44}
+{"followed": [true, true, true], "hit the token cap": false, "key": 2683, "passed": true, "tokens": 170}
+{"followed": [false], "hit the token cap": true, "key": 2685, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 2691, "passed": true, "tokens": 308}
+{"followed": [true, true, true], "hit the token cap": false, "key": 2704, "passed": true, "tokens": 29}
+{"followed": [true, true], "hit the token cap": false, "key": 2713, "passed": true, "tokens": 100}
+{"followed": [false], "hit the token cap": false, "key": 2716, "passed": false, "tokens": 154}
+{"followed": [true, true], "hit the token cap": false, "key": 2724, "passed": true, "tokens": 394}
+{"followed": [true], "hit the token cap": false, "key": 2728, "passed": true, "tokens": 182}
+{"followed": [true, true], "hit the token cap": false, "key": 2736, "passed": true, "tokens": 377}
+{"followed": [true, false], "hit the token cap": false, "key": 2739, "passed": false, "tokens": 86}
+{"followed": [true], "hit the token cap": false, "key": 2749, "passed": true, "tokens": 779}
+{"followed": [false, true], "hit the token cap": false, "key": 2751, "passed": false, "tokens": 399}
+{"followed": [true], "hit the token cap": false, "key": 2752, "passed": true, "tokens": 113}
+{"followed": [true], "hit the token cap": false, "key": 2759, "passed": true, "tokens": 402}
+{"followed": [true, true], "hit the token cap": false, "key": 2765, "passed": true, "tokens": 235}
+{"followed": [true], "hit the token cap": false, "key": 2768, "passed": true, "tokens": 287}
+{"followed": [true], "hit the token cap": false, "key": 2779, "passed": true, "tokens": 149}
+{"followed": [true], "hit the token cap": false, "key": 2780, "passed": true, "tokens": 89}
+{"followed": [true, false], "hit the token cap": false, "key": 2785, "passed": false, "tokens": 539}
+{"followed": [true, true], "hit the token cap": false, "key": 2787, "passed": true, "tokens": 131}
+{"followed": [true, true, true], "hit the token cap": false, "key": 279, "passed": true, "tokens": 33}
+{"followed": [false], "hit the token cap": false, "key": 2790, "passed": false, "tokens": 310}
+{"followed": [true], "hit the token cap": false, "key": 2798, "passed": true, "tokens": 56}
+{"followed": [true], "hit the token cap": false, "key": 2801, "passed": true, "tokens": 74}
+{"followed": [true], "hit the token cap": false, "key": 2807, "passed": true, "tokens": 134}
+{"followed": [true], "hit the token cap": false, "key": 281, "passed": true, "tokens": 21}
+{"followed": [false], "hit the token cap": false, "key": 2811, "passed": false, "tokens": 439}
+{"followed": [true], "hit the token cap": false, "key": 2817, "passed": true, "tokens": 185}
+{"followed": [false], "hit the token cap": false, "key": 2820, "passed": false, "tokens": 221}
+{"followed": [true], "hit the token cap": false, "key": 2825, "passed": true, "tokens": 131}
+{"followed": [true], "hit the token cap": false, "key": 2828, "passed": true, "tokens": 363}
+{"followed": [true], "hit the token cap": false, "key": 2829, "passed": true, "tokens": 35}
+{"followed": [false], "hit the token cap": false, "key": 2832, "passed": false, "tokens": 163}
+{"followed": [true, false], "hit the token cap": false, "key": 2844, "passed": false, "tokens": 225}
+{"followed": [true], "hit the token cap": false, "key": 2849, "passed": true, "tokens": 203}
+{"followed": [false, true], "hit the token cap": false, "key": 2853, "passed": false, "tokens": 207}
+{"followed": [true], "hit the token cap": false, "key": 2857, "passed": true, "tokens": 1051}
+{"followed": [false], "hit the token cap": false, "key": 2859, "passed": false, "tokens": 67}
+{"followed": [true, false], "hit the token cap": false, "key": 286, "passed": false, "tokens": 154}
+{"followed": [true], "hit the token cap": false, "key": 2870, "passed": true, "tokens": 623}
+{"followed": [true], "hit the token cap": false, "key": 2871, "passed": true, "tokens": 350}
+{"followed": [true], "hit the token cap": false, "key": 288, "passed": true, "tokens": 108}
+{"followed": [false], "hit the token cap": false, "key": 2880, "passed": false, "tokens": 272}
+{"followed": [true, true], "hit the token cap": false, "key": 2887, "passed": true, "tokens": 250}
+{"followed": [true, true], "hit the token cap": false, "key": 2889, "passed": true, "tokens": 130}
+{"followed": [true], "hit the token cap": false, "key": 2904, "passed": true, "tokens": 80}
+{"followed": [true], "hit the token cap": false, "key": 2905, "passed": true, "tokens": 494}
+{"followed": [false, false], "hit the token cap": true, "key": 2908, "passed": false, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 2909, "passed": true, "tokens": 391}
+{"followed": [false, true], "hit the token cap": true, "key": 2912, "passed": false, "tokens": 1280}
+{"followed": [false], "hit the token cap": false, "key": 2918, "passed": false, "tokens": 283}
+{"followed": [true], "hit the token cap": true, "key": 292, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 2921, "passed": true, "tokens": 169}
+{"followed": [true], "hit the token cap": false, "key": 2925, "passed": true, "tokens": 242}
+{"followed": [true], "hit the token cap": false, "key": 2929, "passed": true, "tokens": 127}
+{"followed": [false], "hit the token cap": false, "key": 2941, "passed": false, "tokens": 250}
+{"followed": [false, true, false], "hit the token cap": true, "key": 2943, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 295, "passed": true, "tokens": 418}
+{"followed": [true], "hit the token cap": false, "key": 2957, "passed": true, "tokens": 45}
+{"followed": [true, true, true], "hit the token cap": false, "key": 296, "passed": true, "tokens": 236}
+{"followed": [true], "hit the token cap": false, "key": 2969, "passed": true, "tokens": 223}
+{"followed": [true], "hit the token cap": false, "key": 2977, "passed": true, "tokens": 131}
+{"followed": [true], "hit the token cap": false, "key": 2985, "passed": true, "tokens": 199}
+{"followed": [false], "hit the token cap": false, "key": 2997, "passed": false, "tokens": 258}
+{"followed": [true, true, true], "hit the token cap": false, "key": 30, "passed": true, "tokens": 1082}
+{"followed": [true], "hit the token cap": false, "key": 3001, "passed": true, "tokens": 183}
+{"followed": [false], "hit the token cap": false, "key": 301, "passed": false, "tokens": 475}
+{"followed": [true], "hit the token cap": false, "key": 3025, "passed": true, "tokens": 70}
+{"followed": [true, true], "hit the token cap": false, "key": 3035, "passed": true, "tokens": 93}
+{"followed": [false, true], "hit the token cap": false, "key": 3041, "passed": false, "tokens": 125}
+{"followed": [true], "hit the token cap": false, "key": 3048, "passed": true, "tokens": 379}
+{"followed": [true], "hit the token cap": false, "key": 3057, "passed": true, "tokens": 157}
+{"followed": [false, false], "hit the token cap": true, "key": 3063, "passed": false, "tokens": 1280}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3069, "passed": true, "tokens": 114}
+{"followed": [true], "hit the token cap": false, "key": 3071, "passed": true, "tokens": 792}
+{"followed": [true], "hit the token cap": false, "key": 3073, "passed": true, "tokens": 302}
+{"followed": [false], "hit the token cap": false, "key": 3079, "passed": false, "tokens": 502}
+{"followed": [false], "hit the token cap": false, "key": 3081, "passed": false, "tokens": 323}
+{"followed": [true, false], "hit the token cap": false, "key": 3084, "passed": false, "tokens": 21}
+{"followed": [false, false, true], "hit the token cap": false, "key": 3089, "passed": false, "tokens": 341}
+{"followed": [true], "hit the token cap": false, "key": 3091, "passed": true, "tokens": 649}
+{"followed": [false, false, true], "hit the token cap": false, "key": 3098, "passed": false, "tokens": 295}
+{"followed": [true], "hit the token cap": false, "key": 3109, "passed": true, "tokens": 365}
+{"followed": [true], "hit the token cap": false, "key": 3112, "passed": true, "tokens": 116}
+{"followed": [false, true, true], "hit the token cap": false, "key": 3114, "passed": false, "tokens": 783}
+{"followed": [true], "hit the token cap": false, "key": 3126, "passed": true, "tokens": 655}
+{"followed": [true], "hit the token cap": false, "key": 3130, "passed": true, "tokens": 355}
+{"followed": [true, true], "hit the token cap": false, "key": 3131, "passed": true, "tokens": 588}
+{"followed": [true], "hit the token cap": false, "key": 3150, "passed": true, "tokens": 99}
+{"followed": [true], "hit the token cap": false, "key": 3156, "passed": true, "tokens": 393}
+{"followed": [true], "hit the token cap": false, "key": 3166, "passed": true, "tokens": 112}
+{"followed": [true], "hit the token cap": true, "key": 3186, "passed": true, "tokens": 1280}
+{"followed": [false, true, false], "hit the token cap": true, "key": 3188, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": true, "key": 3191, "passed": true, "tokens": 1280}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3195, "passed": true, "tokens": 28}
+{"followed": [false], "hit the token cap": false, "key": 3198, "passed": false, "tokens": 123}
+{"followed": [true], "hit the token cap": false, "key": 32, "passed": true, "tokens": 52}
+{"followed": [true], "hit the token cap": false, "key": 3203, "passed": true, "tokens": 272}
+{"followed": [true, true], "hit the token cap": true, "key": 3204, "passed": true, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 321, "passed": true, "tokens": 485}
+{"followed": [true], "hit the token cap": false, "key": 322, "passed": true, "tokens": 39}
+{"followed": [true], "hit the token cap": false, "key": 3221, "passed": true, "tokens": 283}
+{"followed": [true], "hit the token cap": false, "key": 3223, "passed": true, "tokens": 639}
+{"followed": [true], "hit the token cap": false, "key": 3224, "passed": true, "tokens": 46}
+{"followed": [true], "hit the token cap": false, "key": 3241, "passed": true, "tokens": 28}
+{"followed": [true, true], "hit the token cap": false, "key": 3243, "passed": true, "tokens": 312}
+{"followed": [false, true], "hit the token cap": false, "key": 3245, "passed": false, "tokens": 113}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3256, "passed": true, "tokens": 106}
+{"followed": [true], "hit the token cap": false, "key": 3263, "passed": true, "tokens": 139}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3272, "passed": true, "tokens": 49}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3276, "passed": true, "tokens": 139}
+{"followed": [true], "hit the token cap": false, "key": 3280, "passed": true, "tokens": 209}
+{"followed": [false, false], "hit the token cap": false, "key": 3281, "passed": false, "tokens": 283}
+{"followed": [false, true], "hit the token cap": false, "key": 3287, "passed": false, "tokens": 521}
+{"followed": [false, true], "hit the token cap": false, "key": 3294, "passed": false, "tokens": 173}
+{"followed": [true, true, true], "hit the token cap": true, "key": 3305, "passed": true, "tokens": 1280}
+{"followed": [false, true], "hit the token cap": false, "key": 331, "passed": false, "tokens": 140}
+{"followed": [false, true, true], "hit the token cap": false, "key": 3311, "passed": false, "tokens": 83}
+{"followed": [true, true], "hit the token cap": false, "key": 3315, "passed": true, "tokens": 427}
+{"followed": [false, true], "hit the token cap": false, "key": 332, "passed": false, "tokens": 44}
+{"followed": [true], "hit the token cap": false, "key": 3323, "passed": true, "tokens": 13}
+{"followed": [true, true], "hit the token cap": false, "key": 3324, "passed": true, "tokens": 743}
+{"followed": [true, false], "hit the token cap": false, "key": 3326, "passed": false, "tokens": 452}
+{"followed": [true, true, false], "hit the token cap": false, "key": 3327, "passed": false, "tokens": 540}
+{"followed": [true], "hit the token cap": false, "key": 3329, "passed": true, "tokens": 948}
+{"followed": [false, true, true], "hit the token cap": true, "key": 3335, "passed": false, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 334, "passed": true, "tokens": 14}
+{"followed": [true, false, true], "hit the token cap": false, "key": 3345, "passed": false, "tokens": 56}
+{"followed": [false, true], "hit the token cap": false, "key": 3350, "passed": false, "tokens": 85}
+{"followed": [true, true], "hit the token cap": false, "key": 3351, "passed": true, "tokens": 165}
+{"followed": [false, true], "hit the token cap": false, "key": 3362, "passed": false, "tokens": 117}
+{"followed": [true, true], "hit the token cap": false, "key": 3367, "passed": true, "tokens": 179}
+{"followed": [true, false], "hit the token cap": false, "key": 3369, "passed": false, "tokens": 102}
+{"followed": [false, true], "hit the token cap": false, "key": 337, "passed": false, "tokens": 322}
+{"followed": [true, true, false], "hit the token cap": false, "key": 3371, "passed": false, "tokens": 163}
+{"followed": [true, true], "hit the token cap": false, "key": 3376, "passed": true, "tokens": 39}
+{"followed": [true, true], "hit the token cap": false, "key": 3380, "passed": true, "tokens": 124}
+{"followed": [false, true], "hit the token cap": false, "key": 3386, "passed": false, "tokens": 97}
+{"followed": [true, true], "hit the token cap": false, "key": 340, "passed": true, "tokens": 32}
+{"followed": [true], "hit the token cap": false, "key": 3401, "passed": true, "tokens": 223}
+{"followed": [true, false], "hit the token cap": false, "key": 3407, "passed": false, "tokens": 92}
+{"followed": [true, true], "hit the token cap": false, "key": 3409, "passed": true, "tokens": 77}
+{"followed": [true, false], "hit the token cap": false, "key": 3414, "passed": false, "tokens": 258}
+{"followed": [true, false, true], "hit the token cap": false, "key": 3415, "passed": false, "tokens": 186}
+{"followed": [true], "hit the token cap": false, "key": 3424, "passed": true, "tokens": 154}
+{"followed": [false], "hit the token cap": true, "key": 3425, "passed": false, "tokens": 1280}
+{"followed": [false], "hit the token cap": false, "key": 3428, "passed": false, "tokens": 171}
+{"followed": [true, false], "hit the token cap": false, "key": 3429, "passed": false, "tokens": 723}
+{"followed": [false], "hit the token cap": false, "key": 343, "passed": false, "tokens": 294}
+{"followed": [false, false], "hit the token cap": false, "key": 3434, "passed": false, "tokens": 254}
+{"followed": [true], "hit the token cap": true, "key": 3439, "passed": true, "tokens": 1280}
+{"followed": [false, true], "hit the token cap": false, "key": 3442, "passed": false, "tokens": 26}
+{"followed": [false], "hit the token cap": false, "key": 3445, "passed": false, "tokens": 85}
+{"followed": [true], "hit the token cap": false, "key": 3453, "passed": true, "tokens": 304}
+{"followed": [true], "hit the token cap": false, "key": 3455, "passed": true, "tokens": 243}
+{"followed": [false, true], "hit the token cap": false, "key": 3456, "passed": false, "tokens": 673}
+{"followed": [false], "hit the token cap": false, "key": 3478, "passed": false, "tokens": 205}
+{"followed": [true, true], "hit the token cap": false, "key": 3479, "passed": true, "tokens": 188}
+{"followed": [true], "hit the token cap": true, "key": 3484, "passed": true, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 349, "passed": true, "tokens": 29}
+{"followed": [true, false], "hit the token cap": false, "key": 3494, "passed": false, "tokens": 234}
+{"followed": [false, true], "hit the token cap": false, "key": 3502, "passed": false, "tokens": 175}
+{"followed": [false, true], "hit the token cap": false, "key": 3505, "passed": false, "tokens": 119}
+{"followed": [true, true], "hit the token cap": false, "key": 3506, "passed": true, "tokens": 374}
+{"followed": [true], "hit the token cap": false, "key": 3513, "passed": true, "tokens": 742}
+{"followed": [true, true], "hit the token cap": false, "key": 3518, "passed": true, "tokens": 149}
+{"followed": [true, true, false], "hit the token cap": true, "key": 3534, "passed": false, "tokens": 1280}
+{"followed": [true], "hit the token cap": false, "key": 3536, "passed": true, "tokens": 258}
+{"followed": [true, false], "hit the token cap": false, "key": 3538, "passed": false, "tokens": 412}
+{"followed": [true], "hit the token cap": false, "key": 3540, "passed": true, "tokens": 72}
+{"followed": [true], "hit the token cap": false, "key": 3549, "passed": true, "tokens": 40}
+{"followed": [true], "hit the token cap": false, "key": 3557, "passed": true, "tokens": 297}
+{"followed": [true], "hit the token cap": false, "key": 3563, "passed": true, "tokens": 34}
+{"followed": [false, true], "hit the token cap": false, "key": 3565, "passed": false, "tokens": 127}
+{"followed": [true], "hit the token cap": true, "key": 3567, "passed": true, "tokens": 1280}
+{"followed": [true, true], "hit the token cap": false, "key": 3569, "passed": true, "tokens": 452}
+{"followed": [true], "hit the token cap": false, "key": 357, "passed": true, "tokens": 388}
+{"followed": [true], "hit the token cap": false, "key": 3572, "passed": true, "tokens": 6}
+{"followed": [true], "hit the token cap": false, "key": 3595, "passed": true, "tokens": 43}
+{"followed": [true], "hit the token cap": false, "key": 3606, "passed": true, "tokens": 406}
+{"followed": [false, true], "hit the token cap": false, "key": 3608, "passed": false, "tokens": 666}
+{"followed": [false], "hit the token cap": false, "key": 3615, "passed": false, "tokens": 80}
+{"followed": [true], "hit the token cap": false, "key": 3617, "passed": true, "tokens": 31}
+{"followed": [false, false], "hit the token cap": false, "key": 3619, "passed": false, "tokens": 153}
+{"followed": [true, true], "hit the token cap": false, "key": 3623, "passed": true, "tokens": 116}
+{"followed": [true], "hit the token cap": false, "key": 3624, "passed": true, "tokens": 291}
+{"followed": [true], "hit the token cap": false, "key": 3629, "passed": true, "tokens": 329}
+{"followed": [true], "hit the token cap": false, "key": 3631, "passed": true, "tokens": 72}
+{"followed": [true, false], "hit the token cap": false, "key": 3633, "passed": false, "tokens": 201}
+{"followed": [true], "hit the token cap": false, "key": 3644, "passed": true, "tokens": 442}
+{"followed": [false], "hit the token cap": true, "key": 3653, "passed": false, "tokens": 1280}
+{"followed": [true, false], "hit the token cap": true, "key": 3669, "passed": false, "tokens": 1280}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3672, "passed": true, "tokens": 30}
+{"followed": [true, true], "hit the token cap": false, "key": 3680, "passed": true, "tokens": 518}
+{"followed": [true], "hit the token cap": false, "key": 3682, "passed": true, "tokens": 143}
+{"followed": [true], "hit the token cap": false, "key": 3690, "passed": true, "tokens": 600}
+{"followed": [true, true], "hit the token cap": false, "key": 3691, "passed": true, "tokens": 58}
+{"followed": [true], "hit the token cap": false, "key": 3697, "passed": true, "tokens": 756}
+{"followed": [true], "hit the token cap": false, "key": 3703, "passed": true, "tokens": 23}
+{"followed": [true, true], "hit the token cap": false, "key": 3709, "passed": true, "tokens": 112}
+{"followed": [true, true], "hit the token cap": false, "key": 371, "passed": true, "tokens": 34}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3710, "passed": true, "tokens": 234}
+{"followed": [true, true, false], "hit the token cap": false, "key": 3718, "passed": false, "tokens": 253}
+{"followed": [true], "hit the token cap": false, "key": 3719, "passed": true, "tokens": 435}
+{"followed": [true, true, true], "hit the token cap": false, "key": 3724, "passed": true, "tokens": 38}
+{"followed": [true], "hit the token cap": false, "key": 3732, "passed": true, "tokens": 962}
+{"followed": [true], "hit the token cap": false, "key": 3739, "passed": true, "tokens": 13}
+{"followed": [false, false], "hit the token cap": false, "key": 374, "passed": false, "tokens": 39}
+{"followed": [true], "hit the token cap": false, "key": 3743, "passed": true, "tokens": 85}
+{"followed": [true, true], "hit the token cap": false, "key": 3744, "passed": true, "tokens": 219}
+{"followed": [true, false], "hit the token cap": false, "key": 3748, "passed": false, "tokens": 42}
+{"followed": [true], "hit the token cap": false, "key": 3749, "passed": true, "tokens": 6}
+{"followed": [true], "hit the token cap": false, "key": 3750, "passed": true, "tokens": 6}
+{"followed": [true], "hit the token cap": false, "key": 3751, "passed": true, "tokens": 79}
+{"followed": [true], "hit the token cap": false, "key": 3752, "passed": true, "tokens": 245}
+{"followed": [true], "hit the token cap": false, "key": 3753, "passed": true, "tokens": 155}
+{"followed": [true], "hit the token cap": false, "key": 3754, "passed": true, "tokens": 150}
+{"followed": [true], "hit the token cap": false, "key": 3755, "passed": true, "tokens": 6}
+{"followed": [true], "hit the token cap": false, "key": 3756, "passed": true, "tokens": 54}
+{"followed": [true], "hit the token cap": false, "key": 3757, "passed": true, "tokens": 6}

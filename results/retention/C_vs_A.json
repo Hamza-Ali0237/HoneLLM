@@ -1,0 +1,69 @@
+{
+  "a_condition": "C",
+  "b_condition": "A",
+  "n": 541,
+  "a": 370,
+  "b": 367,
+  "difference": 0.005545286506469501,
+  "ci95": [
+    -0.01663585951940849,
+    0.027726432532347522
+  ],
+  "only_a": 20,
+  "only_b": 17,
+  "mcnemar_p": 0.7428293587290682,
+  "rule": "retained if the lower end of the interval is above -0.05",
+  "retained": true,
+  "sources": {
+    "ifeval_input_data.jsonl": {
+      "from": "https://huggingface.co/datasets/google/IFEval/resolve/966cd89545d6b6acfd7638bc708b98261ca58e84/",
+      "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+    },
+    "evaluation_lib.py": {
+      "from": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/",
+      "sha256": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c"
+    },
+    "instructions.py": {
+      "from": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/",
+      "sha256": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf"
+    },
+    "instructions_registry.py": {
+      "from": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/",
+      "sha256": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc"
+    },
+    "instructions_util.py": {
+      "from": "https://raw.githubusercontent.com/google-research/google-research/e6890f85757dd84e27ca6df2dd30651dafad28e0/instruction_following_eval/",
+      "sha256": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b"
+    },
+    "punkt_tab.zip": {
+      "from": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers/",
+      "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+    }
+  },
+  "model": [
+    "Qwen/Qwen3-1.7B",
+    "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  ],
+  "adapter": {
+    "run": 2,
+    "epoch": 2,
+    "sha256": {
+      "adapter_config.json": "9f4b894e9e96ab85ba15e33fbcff49e8de87799dfa7d1911be2d8adaf6f93c3e",
+      "adapter_model.safetensors": "23dceaf756d3dad9b7ae20345ef13428a6eba1518900fac18d3410e6b24e64a6"
+    },
+    "trained on": "6f5c5c3de7c25aa285a5467b40bfb2293ec60bc224be45a62f462eaba638ea42",
+    "examples": 4610
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "0c39f7a399354fe3a61c1bc77aa90cb2755743d3",
+    "code_modified": false
+  }
+}
