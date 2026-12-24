@@ -239,7 +239,7 @@
     "The two leads differ by more than chance: the interval of their difference is above 0.",
     "The reference leads on both test sources, so neither HumanEval+ nor MBPP+ alone causes it.",
     "Prompt length and topic do not explain it. The reference is not ahead in any validation group, and it is ahead in every test group of more than one problem.",
-    "The sets are different kinds of problem. Validation prompts are long specifications written by a model, and everything close to a benchmark was removed from them by design. MBPP+ prompts are one short sentence.",
+    "The sets are different kinds of problem. Validation prompts are long specifications written by a model, and everything close to a benchmark was removed from them by design. MBPP+ prompts are mostly one short sentence.",
     "On validation the reference passes the visible examples as often as the base and then fails more of the remaining asserts. On the test set it is already ahead on the visible examples."
   ],
   "what it cannot show": [
@@ -764,7 +764,7 @@
   "provenance": {
     "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
     "eval_plan_modified": false,
-    "code_commit": "06e32b320e59a5af47a07bfb18eae1a002130a3f",
-    "code_modified": true
+    "code_commit": "c0ebad9c8a71d3193a7cd975b83c12df8a37f455",
+    "code_modified": false
   }
 }
