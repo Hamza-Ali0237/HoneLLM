@@ -67,7 +67,7 @@ def configured(name: str, given: str | None, env: str) -> str | None:
 
 def _how(name: str, option: str, env: str) -> str:
     return (f"Give its path in one of these ways:\n\n  honellm {option} PATH\n  export {env}=PATH\n"
-            f'  {name} = "PATH"   in {CONFIG}')  # fmt: skip
+            f'  {name} = "PATH"\n    as a line in {CONFIG}')  # fmt: skip
 
 
 def find_model(given: str | None = None) -> Path:

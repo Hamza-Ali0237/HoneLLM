@@ -192,6 +192,7 @@ class Work(Page):
         Binding("s", "save", "save"),
         Binding("t", "own_tests", "tests"),
         Binding("ctrl+n", "new", "new"),
+        Binding("ctrl+q", "app.quit", show=False, priority=True),  # the footer has no room for it here
         *[Binding(str(i + 1), f"look({i})", show=False) for i in range(ATTEMPTS)],
     ]
     AUTO_FOCUS = "#code"
