@@ -118,7 +118,7 @@ def test_the_same_answer_twice_ends_the_run():
     async def steps(app, pilot, stub):
         await done(app, pilot)
         assert "Failed after 2 of 4 attempts" in text(app, "#activity")
-        assert "passes 1 of 2" in text(app, "#activity")
+        assert "Best attempt: 1 of 2" in text(app, "#activity")
 
     drive([HALF, HALF], steps)
 

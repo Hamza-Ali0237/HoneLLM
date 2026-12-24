@@ -52,13 +52,13 @@ HELP = """\
 You describe one Python function. A 1.7B model on this computer writes it, the code runs in a sandbox \
 on your examples, and the model sees what failed. It gets up to three repairs.
 
-[b]Examples[/b], one per line. Results are compared with ==.
+[b]Examples[/b], one per line, compared with ==.
   add(1, 2) -> 3
   assert add(1, 2) == 3
 
 [b]What a result means[/b]
-  passed        your own examples passed, and nothing else was checked
-  not verified  you gave no examples, so nothing was checked
+  passed        only your examples were checked
+  not verified  nothing was checked
 
 [b]Limits[/b]
 Python only, one function at a time. A model this small makes mistakes, also in code that passes your \
@@ -190,7 +190,7 @@ class Work(Page):
         Binding("escape", "back", "back"),
         Binding("c", "copy", "copy"),
         Binding("s", "save", "save"),
-        Binding("t", "own_tests", "own tests"),
+        Binding("t", "own_tests", "tests"),
         Binding("ctrl+n", "new", "new"),
         *[Binding(str(i + 1), f"look({i})", show=False) for i in range(ATTEMPTS)],
     ]
@@ -370,12 +370,12 @@ class Work(Page):
         if job.status == "error":
             lines.append(Content.styled(job.error, look.text))
         elif job.status == "not verified":
-            state = f"It stops with an error: {best.result.error}" if best.result.error else "It loads."
-            lines.append(Content.styled(f"You gave no examples, so nothing was checked. {state}", look.text))
+            state = f"The code stops: {best.result.error}" if best.result.error else "The code loads."
+            lines.append(Content.styled(f"No examples, so nothing was checked. {state}", look.text))
         elif job.status in ("failed", "repeated"):
-            text = f"The best attempt passes {best.result.n_passed} of {n} of your examples."
+            text = f"Best attempt: {best.result.n_passed} of {n} examples."
             if job.status == "repeated":
-                text = f"The model gave the same answer again, so another repair changes nothing. {text}"
+                text = f"The model repeated its answer, so more repairs change nothing. {text}"
             lines.append(Content.styled(text, look.text))
         if best and any(a.finish == "length" for a in job.attempts):
             lines.append(Content.styled(f"An answer was cut off at {MAX_NEW_TOKENS} tokens.", look.text))
@@ -569,8 +569,9 @@ class History(Dialog):
         )
         status = "failed" if job.status == "repeated" else job.status
         task = " ".join(job.problem.text.split())
-        task = task if len(task) <= 42 else task[:39] + "..."
-        return Content.assemble((f"{status:<14}", color), (f"{task:<44}", look.text),
+        room = min(42, self.app.size.width - 32)
+        task = task if len(task) <= room else task[: room - 3] + "..."
+        return Content.assemble((f"{status:<14}", color), (f"{task:<{room + 2}}", look.text),
                                 (duration(job.seconds), look.dim))  # fmt: skip
 
     @on(OptionList.OptionSelected)

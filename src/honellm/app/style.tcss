@@ -1,5 +1,8 @@
 Page { padding: 1 3 0 3; background: $background; color: $foreground; }
-Page.-narrow { padding: 0 1; }
+Page.-narrow { padding: 0; }
+.-narrow #name, .-narrow #tagline, .-narrow #head, .-narrow #rail, .-narrow #activity, .-narrow .status, .-narrow Footer {
+    padding: 0 1;
+}
 
 /* below the smallest useful size only a short message is left */
 #small { display: none; width: 100%; height: 100%; content-align: center middle; text-align: center; }
@@ -28,6 +31,8 @@ TextArea .text-area--cursor-line { background: $background; }
 Footer { background: $background; padding: 0; }
 FooterKey .footer-key--key { padding: 0 1 0 0; }
 FooterKey .footer-key--description { padding: 0 2 0 0; }
+.-narrow FooterKey .footer-key--description { padding: 0 1 0 0; }
+VerticalScroll, OptionList, TextArea { scrollbar-size-vertical: 1; }
 
 #head { height: 1; margin-bottom: 1; }
 #brand { width: auto; text-style: bold; margin-right: 3; }
@@ -55,7 +60,7 @@ ModalScreen { align: center middle; background: $background 60%; }
     width: 80; max-width: 96%; height: auto; max-height: 96%; padding: 1 2;
     border: round $steel; border-title-color: $steel; border-subtitle-color: $dim; background: $panel;
 }
-.dialog Static { width: 100%; height: auto; }
+.dialog Static { width: 100%; height: auto; padding-right: 1; }
 .dialog Input { border: round $line; background: $panel; margin-top: 1; }
 .dialog Input:focus { border: round $steel; background-tint: $panel 0%; }
 .dialog OptionList { border: none; background: $panel; height: auto; max-height: 16; padding: 0; }
