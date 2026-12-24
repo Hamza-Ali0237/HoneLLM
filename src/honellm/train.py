@@ -167,7 +167,9 @@ def train(model, examples, val, cfg, pad, out, log):
 def load_base(weights):
     name, revision = source("base", weights)
     dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-    return AutoModelForCausalLM.from_pretrained(name, revision=revision, dtype=dtype), name, revision
+    # without use_kernels=False the library would fetch and use other GPU code when training starts
+    model = AutoModelForCausalLM.from_pretrained(name, revision=revision, dtype=dtype, use_kernels=False)
+    return model, name, revision
 
 
 def run(cfg, data, val, out, weights=None, label=""):
