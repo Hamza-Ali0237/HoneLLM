@@ -30,6 +30,12 @@ PACKAGES = [Path(numpy.__file__).parent.parent]
 LOOPS = ("feedback", "retry")
 
 
+def try_visible(problem, text):
+    """Run an answer on the visible examples. The app's repair loop uses this too."""
+    code = problem.program(extract_code(text))
+    return sandbox.run(code, problem.visible, VISIBLE_SECONDS, MEMORY_MB, PACKAGES)
+
+
 def answer(problems, backend, path, kind="first", before=(), workers=4):
     """Rows of all attempts of one kind, appended to `path` round by round. before: first answers."""
     history = defaultdict(list)
@@ -41,7 +47,7 @@ def answer(problems, backend, path, kind="first", before=(), workers=4):
         p, attempt, (text, tokens, finish) = job
         row = {"id": p.id, "attempt": attempt, "text": text, "tokens": tokens, "finish": finish}
         if p.visible:
-            r = sandbox.run(p.program(extract_code(text)), p.visible, VISIBLE_SECONDS, MEMORY_MB, PACKAGES)
+            r = try_visible(p, text)
             row |= {"ok": r.passed, "visible passed": r.n_passed, "status": r.status, "layer": r.layer}
             row["feedback"] = "" if r.passed else feedback(r)
         return row
