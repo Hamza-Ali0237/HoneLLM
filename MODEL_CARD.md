@@ -27,7 +27,7 @@ The weights are not stored in this repository.
 
 4,610 answers that the base model wrote itself, to 3,876 problems from the generic part of [OpenCodeInstruct](https://huggingface.co/datasets/nvidia/OpenCodeInstruct) by NVIDIA (CC BY 4.0). An answer was kept only if it passed all asserts of its problem in two separate runs. No answer of another model was trained on. The problems and asserts were written by larger Qwen models.
 
-**Some of these answers are wrong.** In a sample of 50 read by hand, 6 were wrong for their problem although they pass its asserts: 12%, 95% interval 5.6 to 23.8. In another 20 from harder problems it was 3 (15%, 5.2 to 36.0). Before a stricter filter it was 11 of 50. The plan's limit was 10%, and the project went on knowingly. 430 of the 4,610 examples could not be compared with the dataset's own solution.
+**Some of these answers are wrong.** In a sample of 50 read one by one, 6 were wrong for their problem although they pass its asserts: 12%, 95% interval 5.6 to 23.8. In another 20 from harder problems it was 3 (15%, 5.2 to 36.0). Before a stricter filter it was 11 of 50. The plan's limit was 10%, and the project went on knowingly. 430 of the 4,610 examples could not be compared with the dataset's own solution.
 
 No training problem matches an evaluation problem by shared phrases, function name or behaviour. This does not rule out a similar meaning, or that the base model saw the benchmarks in pretraining. Details: [docs/DATA.md](docs/DATA.md).
 
