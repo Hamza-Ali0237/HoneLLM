@@ -1,0 +1,96 @@
+{
+  "selection": {
+    "problems": 8438,
+    "samples": 190320,
+    "passing samples": 47163,
+    "problems with a verified answer": 5647,
+    "problems that every first sample solves": 4010,
+    "available": {
+      "not always solved": 2845,
+      "always solved": 4009
+    },
+    "examples": 6000,
+    "examples from not always solved": 2845,
+    "problems used": 4781,
+    "examples per problem": {
+      "1": 4069,
+      "2": 372,
+      "3": 173,
+      "4": 167
+    }
+  },
+  "extra filter": {
+    "seed": 13,
+    "changed inputs at most": 100,
+    "runs": 3,
+    "seconds": 0.5,
+    "all": {
+      "answers": 5945,
+      "dropped": 1329,
+      "kept": 4616,
+      "status": {
+        "not checked: uses more than its arguments": 435,
+        "agrees": 4180,
+        "differs": 1329,
+        "not checked: no usable input": 1
+      }
+    },
+    "not always solved": {
+      "answers": 2808,
+      "dropped": 876,
+      "kept": 1932,
+      "status": {
+        "not checked: uses more than its arguments": 261,
+        "agrees": 1671,
+        "differs": 876
+      }
+    },
+    "always solved": {
+      "answers": 3137,
+      "dropped": 453,
+      "kept": 2684,
+      "status": {
+        "agrees": 2509,
+        "not checked: uses more than its arguments": 174,
+        "differs": 453,
+        "not checked: no usable input": 1
+      }
+    }
+  },
+  "second check": {
+    "examples checked": 4616,
+    "layers": {
+      "sandbox-exec": 4616
+    },
+    "fail on the second machine": 6,
+    "status of these": {
+      "failed": 6
+    },
+    "flagged by text rules": 0,
+    "flagged by the behaviour rule": 0,
+    "behaves like": {},
+    "examples kept": 4610
+  },
+  "final": {
+    "examples": 4610,
+    "problems": 3876,
+    "examples per problem": {
+      "1": 3416,
+      "2": 269,
+      "3": 108,
+      "4": 83
+    },
+    "examples from problems not always solved": 1926,
+    "share from problems not always solved": 0.4178
+  },
+  "sha256": {
+    "train.jsonl": "6f5c5c3de7c25aa285a5467b40bfb2293ec60bc224be45a62f462eaba638ea42",
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0"
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "6e5a75515ea4f58176c58e42ee66b850aad8c8cf",
+    "code_modified": false
+  }
+}
