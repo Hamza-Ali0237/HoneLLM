@@ -59,7 +59,7 @@ class Palette:
 FULL = Palette("full", background="#14181D", raised="#1B2027", border="#36404C", text="#D6DCE3",
                dim="#8592A1", steel="#93A9BF", accent="#E3A548", good="#83B994", bad="#E08A7B",
                string="#A8BFA0", number="#C9B58C")  # fmt: skip
-SAFE = Palette("256", background="#1C1C1C", raised="#262626", border="#4E4E4E", text="#D7D7D7",
+SAFE = Palette("256", background="#1C1C1C", raised="#262626", border="#4E4E4E", text="#D0D0D0",
                dim="#949494", steel="#87AFD7", accent="#D7AF5F", good="#87AF87", bad="#D7875F",
                string="#AFAF87", number="#D7AF87")  # fmt: skip
 
