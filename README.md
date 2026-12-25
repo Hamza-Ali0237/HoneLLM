@@ -14,12 +14,27 @@ The bundled model is a LoRA fine-tune of Qwen3-1.7B; in a pre-registered test it
 
 ## Install and run
 
-You need Python 3.11 or newer on macOS or Linux, the `llama-server` program of [llama.cpp](https://github.com/ggml-org/llama.cpp), and the model as a GGUF file. The model file is not published yet.
+You need Python 3.11 or newer on macOS or Linux, the `llama-server` program of [llama.cpp](https://github.com/ggml-org/llama.cpp), and the model as a GGUF file. The model is published at [HumzaAli/honellm-qwen3-1.7b](https://huggingface.co/HumzaAli/honellm-qwen3-1.7b).
 
 ```bash
 git clone https://github.com/Hamza-Ali0237/HoneLLM.git && cd HoneLLM
 pip install -e '.[app]'
-honellm --model path/to/honellm-f16.gguf --server path/to/llama-server
+```
+
+### Get the model
+
+Download the f16 GGUF, about 3.45 GB, from the [Hugging Face page](https://huggingface.co/HumzaAli/honellm-qwen3-1.7b). The `hf` command comes with `pip install huggingface_hub`.
+
+```bash
+hf download HumzaAli/honellm-qwen3-1.7b gguf/honellm-f16.gguf --local-dir models
+```
+
+4-bit files are not provided, because they scored clearly lower on validation ([the numbers](#speed-memory-and-file-size)).
+
+### Run
+
+```bash
+honellm --model models/gguf/honellm-f16.gguf --server path/to/llama-server
 ```
 
 | Option | |

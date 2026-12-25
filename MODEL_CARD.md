@@ -4,12 +4,21 @@
 
 ## Files
 
-The weights are not stored in this repository.
+The files are published at [HumzaAli/honellm-qwen3-1.7b](https://huggingface.co/HumzaAli/honellm-qwen3-1.7b). They are not stored in this repository.
 
 | File | |
 | --- | --- |
-| LoRA adapter | for [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) at revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, 70 MB |
-| `honellm-f16.gguf` | the adapter merged into the base and converted for llama.cpp, 16-bit, 3.45 GB. This is what the app serves |
+| `adapter/` | LoRA adapter for [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) at revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, 70 MB |
+| `gguf/honellm-f16.gguf` | the adapter merged into the base and converted for llama.cpp, 16-bit, 3.45 GB. This is what the app serves |
+| `SHA256SUMS` | checksums |
+| `LICENSE` | Apache License 2.0 |
+
+Run the GGUF file with llama.cpp and switch thinking mode off, as in the test:
+
+```bash
+llama-server -m gguf/honellm-f16.gguf -c 4096 --parallel 1 --cache-ram 0 --jinja
+# in every request: "chat_template_kwargs": {"enable_thinking": false}, "temperature": 0
+```
 
 ## Intended use
 
