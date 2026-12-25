@@ -1,0 +1,143 @@
+{
+  "what": "Q4_K_M version of the fine-tune against the float16 version on the 200 validation problems, greedy first answers. Not in the plan, not a test run, decides nothing.",
+  "problems": {
+    "file": "validation.jsonl",
+    "sha256": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "n": 200
+  },
+  "quantized": {
+    "passed": 134,
+    "n": 200,
+    "pass@1": 0.67,
+    "ci95": [
+      0.6021668471867697,
+      0.7314257417457829
+    ],
+    "hit the token cap": 0
+  },
+  "float16": {
+    "passed": 146,
+    "n": 200,
+    "pass@1": 0.73,
+    "ci95": [
+      0.6645656474709799,
+      0.786765502261297
+    ]
+  },
+  "quantized minus float16": {
+    "difference": -0.06,
+    "ci95": [
+      -0.12,
+      0.0
+    ],
+    "only_a": 12,
+    "only_b": 24,
+    "mcnemar_p": 0.06524533522315323
+  },
+  "first answers": {
+    "same text": 49,
+    "same code": 50,
+    "same verdict": 164,
+    "n": 200
+  },
+  "only quantized passes": [
+    "02683f76d7903caf605b56988940533c",
+    "931e5a7e632bece801c6ae4fe93dbb49",
+    "9d17e33a5079a2862770a3b3f2185873",
+    "00d078b04fe95ef7a5e6091e3d996d86",
+    "abaabed8d5521229a646a27d4bc58680",
+    "a8a40155200ebb61976c9c2e2e04f02e",
+    "e3b054694357c7af1399872015c18444",
+    "24b9e07deb7c66bbbd0ae5d4c8705fb7",
+    "a277ee1ecca50dbc08ca4376bc116ee3",
+    "fcbe6a7def8de462af704dfb6c172f18",
+    "1ce3b26de3846b3ef423c9d630c34d59",
+    "a3e8d2a981551dd6ac0a89f998625419"
+  ],
+  "only float16 passes": [
+    "2d6422e1142197d1e98d5eff9bdb6363",
+    "7a7c184b1fd39389292313aa0b2e3dd4",
+    "63290062b2518b6c6ec59d919d82af6e",
+    "657c05f279b952fd8fc5471ec271168a",
+    "aaffc30ce14953e7c0ff709e5d0a4f21",
+    "e38c23d86cf0c51d3f8e4859990c770d",
+    "7e70a0ed98167cf4b403ef331bbe60dc",
+    "98a42406a6933fbc0aa6ba3b40744253",
+    "01d768d9ddae4ac5e085c38c42975fc2",
+    "03d41ecf2d2eac96c0f73c70c16b1ff1",
+    "747b40ea06e24de9d1c732a63a1b05ec",
+    "ee1db256c07bf5b767b3a5eab7c6a52f",
+    "ea41a977be953b8633236b76f5c72b63",
+    "cef12b14216806fc11973dc6df2b801b",
+    "4a312af8c6263d9db79f8928446e86f0",
+    "73f449cb4e3c31a4d246f24483a98574",
+    "fb25ec1adf7ca5f076631409df244020",
+    "796102a7fe5c9c96276cdef19978cac7",
+    "a457d1234f67e5d6663eeb0d7161a441",
+    "32c0ff9e3b691a32eb58bafa1910218e",
+    "07f557c49be0cfb46be1c4b1af62b506",
+    "084ca1201ad875d091098486cbba4426",
+    "880221b37379f0ad2fb15229fec884ea",
+    "e82d31f74343a7b95ebca1cc2a89395d"
+  ],
+  "isolation while scoring": {
+    "quantized": {
+      "sandbox-exec": 400
+    },
+    "float16": {
+      "none": 400
+    }
+  },
+  "file": {
+    "format": "GGUF Q4_K_M",
+    "bytes": 1107408736,
+    "sha256": "e3e15c39b585bb43e56d2dc3f1cf77b6d50dbc13011b78c08228b4db87f31f16",
+    "llama.cpp": "e412c6f468b7b9e0f16f2540244236f8ad68e9ae",
+    "merged float16 weights sha256": {
+      "model.safetensors": "d321ab1cd5b59a552203a7bf74a86f2a9c5ad99fefdcad96a7e9b7e947f22eed"
+    }
+  },
+  "speed on a laptop": {
+    "processor": "Intel Core i7-4870HQ, 4 threads, no GPU",
+    "server flags": "-c 4096 --parallel 1 --cache-ram 0 -ngl 0 -t 4 --jinja",
+    "answers": 200,
+    "median output tokens": 64.0,
+    "median prompt tokens": 325.5,
+    "median tokens per second": 12.3,
+    "slowest and fastest tenth": [
+      9.0,
+      14.1
+    ],
+    "counted for speed": "129 answers of at least 50 tokens",
+    "median prompt tokens per second": 52.6,
+    "median seconds per answer": 12.6,
+    "slowest answer seconds": 34.67,
+    "server memory MB": {
+      "idle": 2199,
+      "highest": 2300
+    },
+    "load seconds": 2.2
+  },
+  "adapter": {
+    "run": 2,
+    "epoch": 2,
+    "sha256": {
+      "adapter_config.json": "9f4b894e9e96ab85ba15e33fbcff49e8de87799dfa7d1911be2d8adaf6f93c3e",
+      "adapter_model.safetensors": "23dceaf756d3dad9b7ae20345ef13428a6eba1518900fac18d3410e6b24e64a6"
+    },
+    "trained on": "6f5c5c3de7c25aa285a5467b40bfb2293ec60bc224be45a62f462eaba638ea42",
+    "examples": 4610
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "a095304d7ddeafed40bb4cd5543ba5befeb5b1f4",
+    "code_modified": false
+  }
+}

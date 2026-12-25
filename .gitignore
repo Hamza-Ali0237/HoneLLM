@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Data, weights and raw outputs stay outside the repository
+*.parquet
+*.jsonl
+*.safetensors
+*.gguf
+*.pt
+*.bin
+/outputs/
+/provenance.json
+
+# The invented problems are small and ours
+!data/invented.jsonl
+
+# One verdict per problem, without the answers
+!results/**/verdicts.jsonl
+
+.DS_Store

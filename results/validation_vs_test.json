@@ -1,0 +1,770 @@
+{
+  "note": "Exploratory, written after the test results were known. It decides nothing.",
+  "all conditions, validation next to test": {
+    "A": {
+      "validation": {
+        "passed": 145,
+        "n": 200,
+        "pass@1": 0.725,
+        "ci95": [
+          0.6593166058798846,
+          0.7822029971190819
+        ]
+      },
+      "test": {
+        "passed": 291,
+        "n": 541,
+        "pass@1": 0.5378927911275416,
+        "ci95": [
+          0.4957615879125331,
+          0.5794896605592404
+        ]
+      },
+      "invented": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    },
+    "B": {
+      "validation": {
+        "passed": 154,
+        "n": 200,
+        "pass@1": 0.77,
+        "ci95": [
+          0.7069169558159164,
+          0.8229065677828437
+        ]
+      },
+      "test": {
+        "passed": 303,
+        "n": 541,
+        "pass@1": 0.5600739371534196,
+        "ci95": [
+          0.5179684352762798,
+          0.6013323244960441
+        ]
+      },
+      "invented": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    },
+    "B0": {
+      "validation": {
+        "passed": 150,
+        "n": 200,
+        "pass@1": 0.75,
+        "ci95": [
+          0.6856590163422495,
+          0.8049183203232689
+        ]
+      },
+      "test": {
+        "passed": 305,
+        "n": 541,
+        "pass@1": 0.5637707948243993,
+        "ci95": [
+          0.5216776946708722,
+          0.6049646503182101
+        ]
+      },
+      "invented": {
+        "passed": 15,
+        "n": 60,
+        "pass@1": 0.25,
+        "ci95": [
+          0.15776522471268753,
+          0.3723207018044261
+        ]
+      }
+    },
+    "C": {
+      "validation": {
+        "passed": 146,
+        "n": 200,
+        "pass@1": 0.73,
+        "ci95": [
+          0.6645656474709799,
+          0.786765502261297
+        ]
+      },
+      "test": {
+        "passed": 292,
+        "n": 541,
+        "pass@1": 0.5397412199630314,
+        "ci95": [
+          0.4976089847094001,
+          0.5813130563707525
+        ]
+      },
+      "invented": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    },
+    "D": {
+      "validation": {
+        "passed": 154,
+        "n": 200,
+        "pass@1": 0.77,
+        "ci95": [
+          0.7069169558159164,
+          0.8229065677828437
+        ]
+      },
+      "test": {
+        "passed": 306,
+        "n": 541,
+        "pass@1": 0.5656192236598891,
+        "ci95": [
+          0.5235331997007635,
+          0.606779937896698
+        ]
+      },
+      "invented": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    },
+    "D0": {
+      "validation": {
+        "passed": 150,
+        "n": 200,
+        "pass@1": 0.75,
+        "ci95": [
+          0.6856590163422495,
+          0.8049183203232689
+        ]
+      },
+      "test": {
+        "passed": 307,
+        "n": 541,
+        "pass@1": 0.5674676524953789,
+        "ci95": [
+          0.5253892894057821,
+          0.6085946408000587
+        ]
+      },
+      "invented": {
+        "passed": 18,
+        "n": 60,
+        "pass@1": 0.3,
+        "ci95": [
+          0.1989816607185344,
+          0.4250870804951564
+        ]
+      }
+    },
+    "E": {
+      "validation": {
+        "passed": 138,
+        "n": 200,
+        "pass@1": 0.69,
+        "ci95": [
+          0.6228282237882907,
+          0.7500105520775033
+        ]
+      },
+      "test": {
+        "passed": 342,
+        "n": 541,
+        "pass@1": 0.6321626617375231,
+        "ci95": [
+          0.5907294091674875,
+          0.6717322623316251
+        ]
+      },
+      "invented": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    },
+    "F": {
+      "validation": {
+        "passed": 140,
+        "n": 200,
+        "pass@1": 0.7,
+        "ci95": [
+          0.6332093157249852,
+          0.7592525536074295
+        ]
+      },
+      "test": {
+        "passed": 348,
+        "n": 541,
+        "pass@1": 0.6432532347504621,
+        "ci95": [
+          0.6020066481082306,
+          0.6824797790411573
+        ]
+      },
+      "invented": {
+        "passed": 14,
+        "n": 60,
+        "pass@1": 0.23333333333333334,
+        "ci95": [
+          0.14439561680788218,
+          0.35436270481037235
+        ]
+      }
+    }
+  },
+  "validation caveat": "The validation problems come from the same source as the training pool, and the adapter was chosen on them.",
+  "what this shows": [
+    "The two leads differ by more than chance: the interval of their difference is above 0.",
+    "The reference leads on both test sources, so neither HumanEval+ nor MBPP+ alone causes it.",
+    "Prompt length and topic do not explain it. The reference is not ahead in any validation group, and it is ahead in every test group of more than one problem.",
+    "The sets are different kinds of problem. Validation prompts are long specifications written by a model, and everything close to a benchmark was removed from them by design. MBPP+ prompts are mostly one short sentence.",
+    "On validation the reference passes the visible examples as often as the base and then fails more of the remaining asserts. On the test set it is already ahead on the visible examples."
+  ],
+  "what it cannot show": [
+    "Whether the reference knows these public benchmarks from pretraining. It would fit, and so would more practice with short classic tasks. Nothing here can tell the two apart.",
+    "Whether difficulty plays a part. Validation is easier for both models, but on the invented set, the hardest one, neither model leads. 60 problems are too few to settle it."
+  ],
+  "reference minus base": {
+    "validation": {
+      "n": 200,
+      "A": 145,
+      "E": 138,
+      "E minus A": -0.035,
+      "ci95": [
+        -0.09999999999999998,
+        0.025000000000000022
+      ],
+      "only E": 17,
+      "only A": 24
+    },
+    "test": {
+      "n": 541,
+      "A": 291,
+      "E": 342,
+      "E minus A": 0.09426987060998152,
+      "ci95": [
+        0.05360443622920519,
+        0.13493530499075784
+      ],
+      "only E": 87,
+      "only A": 36
+    },
+    "humaneval+": {
+      "n": 163,
+      "A": 89,
+      "E": 102,
+      "E minus A": 0.07975460122699386,
+      "ci95": [
+        0.0,
+        0.1595092024539878
+      ],
+      "only E": 30,
+      "only A": 17
+    },
+    "mbpp+": {
+      "n": 378,
+      "A": 202,
+      "E": 240,
+      "E minus A": 0.10052910052910052,
+      "ci95": [
+        0.05820105820105814,
+        0.14550264550264547
+      ],
+      "only E": 57,
+      "only A": 19
+    },
+    "invented": {
+      "n": 60,
+      "A": 14,
+      "E": 14,
+      "E minus A": 0.0,
+      "ci95": [
+        -0.08333333333333337,
+        0.08333333333333337
+      ],
+      "only E": 4,
+      "only A": 4
+    }
+  },
+  "test lead minus validation lead": {
+    "points": 0.12926987060998152,
+    "ci95": [
+      0.05524029574861368,
+      0.20384473197781885
+    ]
+  },
+  "by prompt length": {
+    "validation": {
+      "up to 20 words": null,
+      "21 to 60 words": {
+        "n": 3,
+        "A": 3,
+        "E": 3,
+        "E minus A": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "only E": 0,
+        "only A": 0
+      },
+      "61 to 110 words": {
+        "n": 103,
+        "A": 80,
+        "E": 76,
+        "E minus A": -0.038834951456310676,
+        "ci95": [
+          -0.11650485436893199,
+          0.03883495145631066
+        ],
+        "only E": 6,
+        "only A": 10
+      },
+      "over 110 words": {
+        "n": 94,
+        "A": 62,
+        "E": 59,
+        "E minus A": -0.031914893617021274,
+        "ci95": [
+          -0.13829787234042556,
+          0.07446808510638292
+        ],
+        "only E": 11,
+        "only A": 14
+      }
+    },
+    "humaneval+": {
+      "up to 20 words": null,
+      "21 to 60 words": {
+        "n": 73,
+        "A": 49,
+        "E": 54,
+        "E minus A": 0.0684931506849315,
+        "ci95": [
+          -0.0273972602739726,
+          0.1643835616438356
+        ],
+        "only E": 9,
+        "only A": 4
+      },
+      "61 to 110 words": {
+        "n": 64,
+        "A": 28,
+        "E": 33,
+        "E minus A": 0.078125,
+        "ci95": [
+          -0.078125,
+          0.234375
+        ],
+        "only E": 16,
+        "only A": 11
+      },
+      "over 110 words": {
+        "n": 26,
+        "A": 12,
+        "E": 15,
+        "E minus A": 0.11538461538461539,
+        "ci95": [
+          -0.07692307692307693,
+          0.3076923076923077
+        ],
+        "only E": 5,
+        "only A": 2
+      }
+    },
+    "mbpp+": {
+      "up to 20 words": {
+        "n": 315,
+        "A": 178,
+        "E": 210,
+        "E minus A": 0.10158730158730159,
+        "ci95": [
+          0.053968253968254,
+          0.14611111111111
+        ],
+        "only E": 45,
+        "only A": 13
+      },
+      "21 to 60 words": {
+        "n": 62,
+        "A": 24,
+        "E": 30,
+        "E minus A": 0.0967741935483871,
+        "ci95": [
+          -0.03225806451612906,
+          0.22580645161290325
+        ],
+        "only E": 12,
+        "only A": 6
+      },
+      "61 to 110 words": {
+        "n": 1,
+        "A": 0,
+        "E": 0,
+        "E minus A": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "only E": 0,
+        "only A": 0
+      },
+      "over 110 words": null
+    }
+  },
+  "by topic": {
+    "validation": {
+      "numbers": {
+        "n": 138,
+        "A": 110,
+        "E": 106,
+        "E minus A": -0.028985507246376812,
+        "ci95": [
+          -0.09420289855072461,
+          0.036231884057971064
+        ],
+        "only E": 9,
+        "only A": 13
+      },
+      "strings": {
+        "n": 85,
+        "A": 56,
+        "E": 53,
+        "E minus A": -0.03529411764705882,
+        "ci95": [
+          -0.12941176470588234,
+          0.05882352941176472
+        ],
+        "only E": 7,
+        "only A": 10
+      },
+      "lists": {
+        "n": 129,
+        "A": 95,
+        "E": 93,
+        "E minus A": -0.015503875968992248,
+        "ci95": [
+          -0.09302325581395343,
+          0.06201550387596899
+        ],
+        "only E": 11,
+        "only A": 13
+      },
+      "dictionaries and records": {
+        "n": 56,
+        "A": 38,
+        "E": 36,
+        "E minus A": -0.03571428571428571,
+        "ci95": [
+          -0.1607142857142857,
+          0.0892857142857143
+        ],
+        "only E": 5,
+        "only A": 7
+      }
+    },
+    "test": {
+      "numbers": {
+        "n": 306,
+        "A": 154,
+        "E": 187,
+        "E minus A": 0.10784313725490197,
+        "ci95": [
+          0.05555555555555547,
+          0.1601307189542484
+        ],
+        "only E": 52,
+        "only A": 19
+      },
+      "strings": {
+        "n": 138,
+        "A": 69,
+        "E": 85,
+        "E minus A": 0.11594202898550725,
+        "ci95": [
+          0.03623188405797095,
+          0.20289855072463764
+        ],
+        "only E": 26,
+        "only A": 10
+      },
+      "lists": {
+        "n": 287,
+        "A": 162,
+        "E": 190,
+        "E minus A": 0.0975609756097561,
+        "ci95": [
+          0.04529616724738672,
+          0.14982578397212554
+        ],
+        "only E": 46,
+        "only A": 18
+      },
+      "dictionaries and records": {
+        "n": 18,
+        "A": 9,
+        "E": 13,
+        "E minus A": 0.2222222222222222,
+        "ci95": [
+          0.05555555555555558,
+          0.4444444444444444
+        ],
+        "only E": 4,
+        "only A": 0
+      }
+    }
+  },
+  "median words in the prompt": {
+    "validation": 108.0,
+    "test": 18.0,
+    "humaneval+": 65.0,
+    "mbpp+": 15.0,
+    "invented": 87.0
+  },
+  "first answers": {
+    "validation": {
+      "A": {
+        "visible examples pass": {
+          "passed": 155,
+          "n": 200,
+          "pass@1": 0.775,
+          "ci95": [
+            0.7122587671141068,
+            0.8273763032179636
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 145,
+          "n": 155,
+          "pass@1": 0.9354838709677419,
+          "ci95": [
+            0.8853221138473646,
+            0.9645819411190846
+          ]
+        }
+      },
+      "E": {
+        "visible examples pass": {
+          "passed": 158,
+          "n": 200,
+          "pass@1": 0.79,
+          "ci95": [
+            0.7283538308774715,
+            0.84071587965453
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 138,
+          "n": 158,
+          "pass@1": 0.8734177215189873,
+          "ci95": [
+            0.8125659692966946,
+            0.9165426337501187
+          ]
+        }
+      }
+    },
+    "test": {
+      "A": {
+        "visible examples pass": {
+          "passed": 326,
+          "n": 515,
+          "pass@1": 0.6330097087378641,
+          "ci95": [
+            0.5905404373988947,
+            0.6735093945004174
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 277,
+          "n": 326,
+          "pass@1": 0.8496932515337423,
+          "ci95": [
+            0.8068391569320019,
+            0.8844020253417313
+          ]
+        }
+      },
+      "E": {
+        "visible examples pass": {
+          "passed": 364,
+          "n": 515,
+          "pass@1": 0.7067961165048544,
+          "ci95": [
+            0.6660642801722527,
+            0.7444657504449259
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 321,
+          "n": 364,
+          "pass@1": 0.8818681318681318,
+          "ci95": [
+            0.8446559972547537,
+            0.911104380722955
+          ]
+        }
+      }
+    },
+    "humaneval+": {
+      "A": {
+        "visible examples pass": {
+          "passed": 91,
+          "n": 137,
+          "pass@1": 0.6642335766423357,
+          "ci95": [
+            0.5816314425651177,
+            0.737876750245686
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 78,
+          "n": 91,
+          "pass@1": 0.8571428571428571,
+          "ci95": [
+            0.7707818634883069,
+            0.9145724189817074
+          ]
+        }
+      },
+      "E": {
+        "visible examples pass": {
+          "passed": 99,
+          "n": 137,
+          "pass@1": 0.7226277372262774,
+          "ci95": [
+            0.642367958742384,
+            0.7907431470678167
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 84,
+          "n": 99,
+          "pass@1": 0.8484848484848485,
+          "ci95": [
+            0.7649588917644641,
+            0.9059767479141092
+          ]
+        }
+      }
+    },
+    "mbpp+": {
+      "A": {
+        "visible examples pass": {
+          "passed": 235,
+          "n": 378,
+          "pass@1": 0.6216931216931217,
+          "ci95": [
+            0.5718108504547335,
+            0.6691268420355949
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 199,
+          "n": 235,
+          "pass@1": 0.8468085106382979,
+          "ci95": [
+            0.7952136322538578,
+            0.8872474478428388
+          ]
+        }
+      },
+      "E": {
+        "visible examples pass": {
+          "passed": 265,
+          "n": 378,
+          "pass@1": 0.701058201058201,
+          "ci95": [
+            0.6530735948738852,
+            0.7449973753275266
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 237,
+          "n": 265,
+          "pass@1": 0.8943396226415095,
+          "ci95": [
+            0.8515296544051187,
+            0.9258802022058799
+          ]
+        }
+      }
+    },
+    "invented": {
+      "A": {
+        "visible examples pass": {
+          "passed": 17,
+          "n": 60,
+          "pass@1": 0.2833333333333333,
+          "ci95": [
+            0.1850682836411917,
+            0.40767285267364
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 14,
+          "n": 17,
+          "pass@1": 0.8235294117647058,
+          "ci95": [
+            0.5897054122922163,
+            0.938088734108536
+          ]
+        }
+      },
+      "E": {
+        "visible examples pass": {
+          "passed": 17,
+          "n": 60,
+          "pass@1": 0.2833333333333333,
+          "ci95": [
+            0.1850682836411917,
+            0.40767285267364
+          ]
+        },
+        "full tests pass if the visible examples do": {
+          "passed": 14,
+          "n": 17,
+          "pass@1": 0.8235294117647058,
+          "ci95": [
+            0.5897054122922163,
+            0.938088734108536
+          ]
+        }
+      }
+    }
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "c0ebad9c8a71d3193a7cd975b83c12df8a37f455",
+    "code_modified": false
+  }
+}

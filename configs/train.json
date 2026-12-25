@@ -1,0 +1,24 @@
+{
+  "seed": 13,
+  "epochs": 2,
+  "batch_size": 16,
+  "micro_batch": 4,
+  "learning_rate": 2e-4,
+  "weight_decay": 0.01,
+  "warmup_share": 0.05,
+  "max_grad_norm": 1.0,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "always_solved": true,
+  "log_every": 10,
+  "checkpoint_every": 50,
+  "runs": {
+    "1": {},
+    "2": { "learning_rate": 1e-4 },
+    "3": { "always_solved": false }
+  }
+}

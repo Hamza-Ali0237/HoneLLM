@@ -1,0 +1,21 @@
+{
+  "kind": "exploratory",
+  "reported": true,
+  "share": 0.0196078431372549,
+  "ci95": [
+    -0.1612903225806451,
+    0.18518518518518434
+  ],
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "c0ebad9c8a71d3193a7cd975b83c12df8a37f455",
+    "code_modified": false
+  }
+}

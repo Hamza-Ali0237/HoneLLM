@@ -1,0 +1,54 @@
+{
+  "a_condition": "F",
+  "b_condition": "E",
+  "kind": "secondary",
+  "n": 200,
+  "a": 140,
+  "b": 138,
+  "difference": 0.01,
+  "ci95": [
+    0.0,
+    0.025000000000000022
+  ],
+  "only_a": 2,
+  "only_b": 0,
+  "mcnemar_p": 0.5,
+  "verdict_for_a": "tie",
+  "smallest win": 0.03,
+  "what the interval shows": "no measurable difference, the interval includes 0",
+  "second scoring": {
+    "different answers run again": {
+      "visible": 551,
+      "full": 455
+    },
+    "layers": {
+      "sandbox-exec": 1006
+    },
+    "verdicts that differ": []
+  },
+  "frozen inputs": {
+    "sha256": "5df3fc3f9f0562577aaf7c978dad235f41a2cbe315496cd879cdab61ceab37a7",
+    "adapter": {
+      "run": 2,
+      "epoch": 2,
+      "sha256": {
+        "adapter_config.json": "9f4b894e9e96ab85ba15e33fbcff49e8de87799dfa7d1911be2d8adaf6f93c3e",
+        "adapter_model.safetensors": "23dceaf756d3dad9b7ae20345ef13428a6eba1518900fac18d3410e6b24e64a6"
+      },
+      "trained on": "6f5c5c3de7c25aa285a5467b40bfb2293ec60bc224be45a62f462eaba638ea42",
+      "examples": 4610
+    }
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "c0ebad9c8a71d3193a7cd975b83c12df8a37f455",
+    "code_modified": false
+  }
+}

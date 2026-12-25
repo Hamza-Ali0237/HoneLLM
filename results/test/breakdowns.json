@@ -1,0 +1,534 @@
+{
+  "note": "Exploratory. Not planned as tests of anything, no verdicts, no correction.",
+  "by part": {
+    "visible examples": {
+      "A": {
+        "passed": 280,
+        "n": 515,
+        "pass@1": 0.5436893203883495,
+        "ci95": [
+          0.5005061760659608,
+          0.5862255205433022
+        ]
+      },
+      "B": {
+        "passed": 292,
+        "n": 515,
+        "pass@1": 0.566990291262136,
+        "ci95": [
+          0.5238563059126561,
+          0.6091322955548807
+        ]
+      },
+      "B0": {
+        "passed": 294,
+        "n": 515,
+        "pass@1": 0.570873786407767,
+        "ci95": [
+          0.5277572133591732,
+          0.6129408722514091
+        ]
+      },
+      "C": {
+        "passed": 280,
+        "n": 515,
+        "pass@1": 0.5436893203883495,
+        "ci95": [
+          0.5005061760659608,
+          0.5862255205433022
+        ]
+      },
+      "D": {
+        "passed": 294,
+        "n": 515,
+        "pass@1": 0.570873786407767,
+        "ci95": [
+          0.5277572133591732,
+          0.6129408722514091
+        ]
+      },
+      "D0": {
+        "passed": 295,
+        "n": 515,
+        "pass@1": 0.5728155339805825,
+        "ci95": [
+          0.5297086622513237,
+          0.6148441654307814
+        ]
+      },
+      "E": {
+        "passed": 324,
+        "n": 515,
+        "pass@1": 0.629126213592233,
+        "ci95": [
+          0.5865956219343178,
+          0.6697447258219484
+        ]
+      },
+      "F": {
+        "passed": 330,
+        "n": 515,
+        "pass@1": 0.6407766990291263,
+        "ci95": [
+          0.598438708681599,
+          0.6810300915038043
+        ]
+      }
+    },
+    "no visible examples": {
+      "A": {
+        "passed": 11,
+        "n": 26,
+        "pass@1": 0.4230769230769231,
+        "ci95": [
+          0.25544443204877254,
+          0.6105138638940871
+        ]
+      },
+      "B": {
+        "passed": 11,
+        "n": 26,
+        "pass@1": 0.4230769230769231,
+        "ci95": [
+          0.25544443204877254,
+          0.6105138638940871
+        ]
+      },
+      "B0": {
+        "passed": 11,
+        "n": 26,
+        "pass@1": 0.4230769230769231,
+        "ci95": [
+          0.25544443204877254,
+          0.6105138638940871
+        ]
+      },
+      "C": {
+        "passed": 12,
+        "n": 26,
+        "pass@1": 0.46153846153846156,
+        "ci95": [
+          0.2875585341413244,
+          0.6454206138301055
+        ]
+      },
+      "D": {
+        "passed": 12,
+        "n": 26,
+        "pass@1": 0.46153846153846156,
+        "ci95": [
+          0.2875585341413244,
+          0.6454206138301055
+        ]
+      },
+      "D0": {
+        "passed": 12,
+        "n": 26,
+        "pass@1": 0.46153846153846156,
+        "ci95": [
+          0.2875585341413244,
+          0.6454206138301055
+        ]
+      },
+      "E": {
+        "passed": 18,
+        "n": 26,
+        "pass@1": 0.6923076923076923,
+        "ci95": [
+          0.500117415261907,
+          0.8349868448809437
+        ]
+      },
+      "F": {
+        "passed": 18,
+        "n": 26,
+        "pass@1": 0.6923076923076923,
+        "ci95": [
+          0.500117415261907,
+          0.8349868448809437
+        ]
+      }
+    },
+    "humaneval+": {
+      "A": {
+        "passed": 89,
+        "n": 163,
+        "pass@1": 0.5460122699386503,
+        "ci95": [
+          0.4693980553209408,
+          0.6205076557689638
+        ]
+      },
+      "B": {
+        "passed": 91,
+        "n": 163,
+        "pass@1": 0.558282208588957,
+        "ci95": [
+          0.48157622093705926,
+          0.6323043464434865
+        ]
+      },
+      "B0": {
+        "passed": 95,
+        "n": 163,
+        "pass@1": 0.5828220858895705,
+        "ci95": [
+          0.5060696274637466,
+          0.6557606524980817
+        ]
+      },
+      "C": {
+        "passed": 89,
+        "n": 163,
+        "pass@1": 0.5460122699386503,
+        "ci95": [
+          0.4693980553209408,
+          0.6205076557689638
+        ]
+      },
+      "D": {
+        "passed": 93,
+        "n": 163,
+        "pass@1": 0.5705521472392638,
+        "ci95": [
+          0.4937999345245835,
+          0.6440554891466036
+        ]
+      },
+      "D0": {
+        "passed": 99,
+        "n": 163,
+        "pass@1": 0.6073619631901841,
+        "ci95": [
+          0.5307491375078881,
+          0.6790308550352229
+        ]
+      },
+      "E": {
+        "passed": 102,
+        "n": 163,
+        "pass@1": 0.6257668711656442,
+        "ci95": [
+          0.5493840677327174,
+          0.6963582092463553
+        ]
+      },
+      "F": {
+        "passed": 103,
+        "n": 163,
+        "pass@1": 0.6319018404907976,
+        "ci95": [
+          0.5556201221207504,
+          0.7021095830036428
+        ]
+      }
+    },
+    "mbpp+": {
+      "A": {
+        "passed": 202,
+        "n": 378,
+        "pass@1": 0.5343915343915344,
+        "ci95": [
+          0.484012472868417,
+          0.5840786141397194
+        ]
+      },
+      "B": {
+        "passed": 212,
+        "n": 378,
+        "pass@1": 0.5608465608465608,
+        "ci95": [
+          0.5104527413272884,
+          0.6100161049178756
+        ]
+      },
+      "B0": {
+        "passed": 210,
+        "n": 378,
+        "pass@1": 0.5555555555555556,
+        "ci95": [
+          0.5051533977127687,
+          0.6048398966849899
+        ]
+      },
+      "C": {
+        "passed": 203,
+        "n": 378,
+        "pass@1": 0.5370370370370371,
+        "ci95": [
+          0.48665017116330944,
+          0.5866786917685297
+        ]
+      },
+      "D": {
+        "passed": 213,
+        "n": 378,
+        "pass@1": 0.5634920634920635,
+        "ci95": [
+          0.5131045432478267,
+          0.6126020789210402
+        ]
+      },
+      "D0": {
+        "passed": 208,
+        "n": 378,
+        "pass@1": 0.5502645502645502,
+        "ci95": [
+          0.4998597170808968,
+          0.599658025469456
+        ]
+      },
+      "E": {
+        "passed": 240,
+        "n": 378,
+        "pass@1": 0.6349206349206349,
+        "ci95": [
+          0.5852539119107878,
+          0.6818726601980543
+        ]
+      },
+      "F": {
+        "passed": 245,
+        "n": 378,
+        "pass@1": 0.6481481481481481,
+        "ci95": [
+          0.5987358554679353,
+          0.6945795962594209
+        ]
+      }
+    }
+  },
+  "first answers that fail a visible example and pass the full tests": {
+    "A": [
+      "MBPP/87",
+      "MBPP/140",
+      "MBPP/737"
+    ],
+    "C": [
+      "MBPP/87",
+      "MBPP/140",
+      "MBPP/737"
+    ],
+    "E": [
+      "MBPP/87",
+      "MBPP/742",
+      "MBPP/787"
+    ]
+  },
+  "loop": {
+    "B": {
+      "problems that entered the loop": 189,
+      "of those, final answer passes all visible examples": 13,
+      "of those, final answer passes the full tests": 15,
+      "fixed on repair": {
+        "1": 10,
+        "2": 2,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "error before any example": {
+          "same code again": 5,
+          "still fails": 1
+        },
+        "exception in an example": {
+          "all examples pass": 5,
+          "same code again": 50,
+          "still fails": 11
+        },
+        "failed example without a value shown": {
+          "same code again": 9
+        },
+        "timeout": {
+          "same code again": 3
+        },
+        "wrong value": {
+          "all examples pass": 8,
+          "same code again": 410,
+          "still fails": 41
+        }
+      }
+    },
+    "D": {
+      "problems that entered the loop": 189,
+      "of those, final answer passes all visible examples": 15,
+      "of those, final answer passes the full tests": 17,
+      "fixed on repair": {
+        "1": 13,
+        "2": 1,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "error before any example": {
+          "same code again": 2,
+          "still fails": 1
+        },
+        "exception in an example": {
+          "all examples pass": 9,
+          "same code again": 46,
+          "still fails": 10
+        },
+        "failed example without a value shown": {
+          "same code again": 6
+        },
+        "timeout": {
+          "same code again": 3
+        },
+        "wrong value": {
+          "all examples pass": 6,
+          "same code again": 401,
+          "still fails": 54
+        }
+      }
+    },
+    "F": {
+      "problems that entered the loop": 151,
+      "of those, final answer passes all visible examples": 7,
+      "of those, final answer passes the full tests": 9,
+      "fixed on repair": {
+        "1": 6,
+        "2": 0,
+        "3": 0
+      },
+      "passed before and failed after": [],
+      "repairs by the feedback they saw": {
+        "error before any example": {
+          "same code again": 3
+        },
+        "exception in an example": {
+          "all examples pass": 7,
+          "same code again": 27
+        },
+        "failed example without a value shown": {
+          "same code again": 11,
+          "still fails": 1
+        },
+        "timeout": {
+          "same code again": 2
+        },
+        "wrong value": {
+          "same code again": 369,
+          "still fails": 19
+        }
+      }
+    }
+  },
+  "retries": {
+    "B0": {
+      "fixed on retry": {
+        "1": 7,
+        "2": 6,
+        "3": 1
+      }
+    },
+    "D0": {
+      "fixed on retry": {
+        "1": 10,
+        "2": 3,
+        "3": 2
+      }
+    }
+  },
+  "first answers of base and fine-tune": {
+    "same text": 427,
+    "same code": 428,
+    "n": 541
+  },
+  "only one of two conditions passes": {
+    "C and A": {
+      "only C": [
+        "HumanEval/18",
+        "HumanEval/70",
+        "HumanEval/102",
+        "HumanEval/110",
+        "HumanEval/142",
+        "MBPP/14",
+        "MBPP/296",
+        "MBPP/472",
+        "MBPP/804"
+      ],
+      "only A": [
+        "HumanEval/2",
+        "HumanEval/73",
+        "HumanEval/89",
+        "HumanEval/96",
+        "HumanEval/137",
+        "MBPP/3",
+        "MBPP/573",
+        "MBPP/605"
+      ]
+    },
+    "B and A": {
+      "only B": [
+        "HumanEval/79",
+        "HumanEval/95",
+        "MBPP/111",
+        "MBPP/240",
+        "MBPP/472",
+        "MBPP/568",
+        "MBPP/578",
+        "MBPP/583",
+        "MBPP/734",
+        "MBPP/745",
+        "MBPP/764",
+        "MBPP/793"
+      ],
+      "only A": []
+    },
+    "D and C": {
+      "only D": [
+        "HumanEval/2",
+        "HumanEval/79",
+        "HumanEval/95",
+        "HumanEval/96",
+        "MBPP/240",
+        "MBPP/392",
+        "MBPP/568",
+        "MBPP/573",
+        "MBPP/583",
+        "MBPP/734",
+        "MBPP/745",
+        "MBPP/764",
+        "MBPP/769",
+        "MBPP/793"
+      ],
+      "only C": []
+    },
+    "D and B": {
+      "only D": [
+        "HumanEval/18",
+        "HumanEval/70",
+        "HumanEval/102",
+        "HumanEval/110",
+        "HumanEval/142",
+        "MBPP/14",
+        "MBPP/296",
+        "MBPP/392",
+        "MBPP/769",
+        "MBPP/804"
+      ],
+      "only B": [
+        "HumanEval/73",
+        "HumanEval/89",
+        "HumanEval/137",
+        "MBPP/3",
+        "MBPP/111",
+        "MBPP/578",
+        "MBPP/605"
+      ]
+    }
+  },
+  "data": {
+    "pool.jsonl": "f31833a66ecccfc94528c9040f520123e11d10d0b5bb9435a7c922bbe97061c0",
+    "validation.jsonl": "22cfabc1373643cf254fc4ceac2dd4fb76980fd8f570e48e05313376a16c0a15",
+    "invented.jsonl": "614f3b6451e95041110a77be8648423db88aa74200c39b7b67777de09b74d5dd",
+    "problems": 60
+  },
+  "provenance": {
+    "eval_plan_commit": "74774c9639471de4fe972ba570577c10968a15f5",
+    "eval_plan_modified": false,
+    "code_commit": "c0ebad9c8a71d3193a7cd975b83c12df8a37f455",
+    "code_modified": false
+  }
+}
